@@ -56,7 +56,7 @@ const INFRASTRUCTURE_STATS = [
 
 const LABORATORIES_DATA = [
     {
-        title: 'Computer Science & IT Labs',
+        title: 'Computer Science & Engineering Labs',
         image: '/assets/images/College Pics/LAB/Computer Lab.jpg',
         alt: 'Computer Science Lab',
         description: 'State-of-the-art computing facilities with latest hardware and software for programming, AI/ML, and software development.',
