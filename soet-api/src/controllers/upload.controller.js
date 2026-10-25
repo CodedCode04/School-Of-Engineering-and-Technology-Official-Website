@@ -1,25 +1,26 @@
-import { createUploadUrl } from '../services/r2.service.js';
-import crypto from 'crypto';
+/**
+ * upload.controller.js
+ * Generic file upload endpoint — receives a file via multer memoryStorage,
+ * uploads to Supabase Storage, and returns the public URL + storageKey.
+ */
+import { uploadFile } from '../services/supabase.service.js';
 
-export const presignUpload = async (req, res, next) => {
+export const uploadSingle = async (req, res, next) => {
     try {
-        const { fileName, contentType, fileSize, folder } = req.body;
-        
-        // Generate a safe unique key
-        const uniqueId = crypto.randomUUID();
-        const extension = fileName.split('.').pop().toLowerCase();
-        
-        // e.g. syllabus/2026/1234-abcd.pdf
-        const year = new Date().getFullYear();
-        const key = `${folder}/${year}/${uniqueId}.${extension}`;
+        if (!req.file) {
+            return res.status(400).json({ error: 'No file provided' });
+        }
 
-        const { uploadUrl, key: finalKey } = await createUploadUrl({
-            key,
-            contentType,
-            maxBytes: fileSize
+        const folder = req.body.folder || 'general';
+
+        const { publicUrl, storageKey } = await uploadFile({
+            buffer: req.file.buffer,
+            mimetype: req.file.mimetype,
+            originalname: req.file.originalname,
+            folder
         });
 
-        res.json({ uploadUrl, key: finalKey });
+        res.json({ url: publicUrl, key: storageKey });
     } catch (error) {
         next(error);
     }

@@ -56,3 +56,31 @@ export const requireApproved = (req, res, next) => {
 };
 
 export const verifyAdmin = [authenticate, authorize('admin')];
+
+/**
+ * optionalAuth – parses the JWT if present but NEVER rejects the request.
+ * Sets req.user if the token is valid; otherwise continues as unauthenticated.
+ * Use on public routes that have role-dependent behaviour (e.g. admin sees all, visitors see subset).
+ */
+export const optionalAuth = async (req, res, next) => {
+    try {
+        let token;
+        const authHeader = req.headers.authorization;
+        if (authHeader && authHeader.startsWith('Bearer ')) {
+            token = authHeader.split(' ')[1];
+        } else if (req.cookies?.accessToken) {
+            token = req.cookies.accessToken;
+        }
+
+        if (token) {
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
+            const user = await User.findById(decoded.id).select('-password');
+            if (user && user.status !== 'blocked') {
+                req.user = user;
+            }
+        }
+    } catch (_) {
+        // Invalid / expired token – treat as unauthenticated, do not reject
+    }
+    next();
+};

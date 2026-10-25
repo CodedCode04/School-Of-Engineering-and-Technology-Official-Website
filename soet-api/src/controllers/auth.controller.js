@@ -52,30 +52,26 @@ export const login = async (req, res, next) => {
         }
 
         const token = jwt.sign(
-            { id: user._id, email: user.email, role: user.role },
+            { id: user._id, email: user.email, role: user.role, name: user.name },
             process.env.JWT_SECRET,
             { expiresIn: '1h' }
         );
 
         const refreshToken = jwt.sign(
-            { id: user._id },
+            { id: user._id, name: user.name, role: user.role },
             process.env.JWT_SECRET,
             { expiresIn: '7d' }
         );
 
-        res.cookie('refreshToken', refreshToken, {
+        const isProduction = process.env.NODE_ENV === 'production';
+        const cookieOptions = {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
-            maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
-        });
-        
-        res.cookie('accessToken', token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
-            maxAge: 60 * 60 * 1000 // 1 hour
-        });
+            secure: isProduction,
+            sameSite: isProduction ? 'none' : 'lax'
+        };
+
+        res.cookie('refreshToken', refreshToken, { ...cookieOptions, maxAge: 7 * 24 * 60 * 60 * 1000 });
+        res.cookie('accessToken', token, { ...cookieOptions, maxAge: 60 * 60 * 1000 });
 
         res.json({ token, user: { id: user._id, email: user.email, name: user.name, role: user.role, status: user.status } });
     } catch (error) {

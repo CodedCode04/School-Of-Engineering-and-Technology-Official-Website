@@ -2,8 +2,20 @@ import { z } from 'zod';
 
 export const loginSchema = z.object({
     body: z.object({
-        email: z.string().email(),
-        password: z.string().min(6)
+        email: z.string().email('Invalid email address'),
+        password: z.string().min(6, 'Password must be at least 6 characters')
+    })
+});
+
+export const registerSchema = z.object({
+    body: z.object({
+        name: z.string().min(2, 'Name must be at least 2 characters').max(100),
+        email: z.string().email('Invalid email address'),
+        password: z.string().min(6, 'Password must be at least 6 characters'),
+        role: z.enum(['hod', 'teacher', 'student', 'alumni'], {
+            errorMap: () => ({ message: 'Invalid role' })
+        }),
+        branch: z.string().optional()
     })
 });
 
@@ -29,18 +41,14 @@ export const noticeSchema = z.object({
     })
 });
 
+// Matches models/Syllabus.js: branch(ObjectId as string), semester, subjectName, subjectCode, content
 export const syllabusSchema = z.object({
     body: z.object({
-        course: z.string().min(1),
-        branch: z.string().min(1),
-        semester: z.number().int().positive(),
-        academicYear: z.string().min(1),
-        title: z.string().min(1),
-        fileKey: z.string().min(1),
-        fileName: z.string().min(1),
-        mimeType: z.string().min(1),
-        fileSize: z.number().positive(),
-        isActive: z.boolean().optional()
+        branch: z.string().min(1, 'Branch is required'),
+        semester: z.coerce.number().int().min(1).max(8),
+        subjectName: z.string().min(1, 'Subject name is required'),
+        subjectCode: z.string().min(1, 'Subject code is required'),
+        content: z.string().optional()
     })
 });
 

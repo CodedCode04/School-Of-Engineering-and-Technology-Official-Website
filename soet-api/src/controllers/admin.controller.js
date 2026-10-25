@@ -1,4 +1,5 @@
 import User from '../models/User.js';
+import StudentProfile from '../models/StudentProfile.js';
 import bcrypt from 'bcryptjs';
 
 // Get users based on role and status
@@ -38,6 +39,13 @@ export const updateUserStatus = async (req, res, next) => {
         
         user.status = status;
         await user.save();
+        
+        if (user.role === 'student' && status === 'approved') {
+            await StudentProfile.findOneAndUpdate(
+                { user: user._id },
+                { verificationStatus: 'verified', verifiedBy: req.user._id, verifiedAt: new Date() }
+            );
+        }
         
         res.json({ message: `User status updated to ${status}`, user });
     } catch (error) {

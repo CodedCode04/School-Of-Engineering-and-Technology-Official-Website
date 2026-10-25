@@ -2,7 +2,28 @@ import express from 'express';
 import { getPortfolio, updateProfileExtras, addAcademicRecord, updateAcademicRecord, deleteAcademicRecord, addAchievement, updateAchievement, deleteAchievement } from '../controllers/student-portfolio.controller.js';
 import { authenticate, authorize, requireApproved } from '../middleware/auth.js';
 import multer from 'multer';
-const upload = multer({ dest: 'uploads/' }); // need to make sure this works for resume/certificate
+
+const portfolioFileFilter = (req, file, cb) => {
+    const allowed = file.fieldname === 'resumeFile'
+        ? ['application/pdf']
+        : ['application/pdf', 'image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+
+    if (allowed.includes(file.mimetype)) {
+        return cb(null, true);
+    }
+    return cb(new Error(
+        file.fieldname === 'resumeFile'
+            ? 'Only PDF files are allowed for resumes'
+            : 'Only PDF and image files are allowed for certificates'
+    ), false);
+};
+
+// Memory storage — files streamed to Cloudinary by the controller
+const upload = multer({
+    storage: multer.memoryStorage(),
+    fileFilter: portfolioFileFilter,
+    limits: { fileSize: 10 * 1024 * 1024 } // 10 MB
+});
 
 const router = express.Router();
 router.use(authenticate, requireApproved, authorize('student'));

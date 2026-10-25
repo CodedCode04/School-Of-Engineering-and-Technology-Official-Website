@@ -6,8 +6,9 @@ import Card from '../components/Card';
 import Button from '../components/Button';
 import { useAuth } from '../context/AuthContext';
 import '../styles/syllabus.css';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 const BREADCRUMBS = [
     { label: 'Home', to: '/' },
@@ -299,7 +300,7 @@ export default function Syllabus() {
                                             <div style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '4px 0' }}>Code: {item.subjectCode} | Sem {item.semester}</div>
                                             {item.file && (
                                                 <a 
-                                                    href={`${API_URL}${item.file}`} 
+                                                    href={resolveAssetUrl(item.file)} 
                                                     target="_blank" 
                                                     rel="noopener noreferrer" 
                                                     style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: 'var(--maroon-700)', fontWeight: 600, textDecoration: 'none', marginTop: '8px' }}

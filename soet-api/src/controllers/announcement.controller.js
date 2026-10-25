@@ -1,7 +1,7 @@
 import Announcement from '../models/Announcement.js';
 import sanitizeHtml from 'sanitize-html';
-import fs from 'fs';
-import path from 'path';
+import { uploadFile, deleteFile } from '../services/supabase.service.js';
+import { escapeRegex, getPagination } from '../utils/pagination.js';
 
 // Sanitize HTML options
 const sanitizeOptions = {
@@ -15,11 +15,10 @@ const sanitizeOptions = {
 
 export const getAnnouncements = async (req, res, next) => {
     try {
-        const { category, branch, search, page = 1, limit = 10, all = false } = req.query;
-        
-        let query = {};
+        const { category, branch, search, all = false } = req.query;
+        const { page, limit, skip } = getPagination(req.query, 10);
 
-        // If not admin/hod asking for 'all', only show published and unexpired
+        let query = {};
         if (!all) {
             query.status = 'published';
             query.$or = [
@@ -32,19 +31,14 @@ export const getAnnouncements = async (req, res, next) => {
 
         if (category) query.category = category;
         if (branch) query.branch = branch;
-        
-        if (search) {
-            query.title = { $regex: search, $options: 'i' };
-        }
+        if (search) query.title = { $regex: escapeRegex(search), $options: 'i' };
 
-        const skip = (parseInt(page) - 1) * parseInt(limit);
-        
         const announcements = await Announcement.find(query)
             .populate('createdBy', 'name role')
             .sort({ isImportant: -1, publishAt: -1 })
             .skip(skip)
-            .limit(parseInt(limit));
-            
+            .limit(limit);
+
         const total = await Announcement.countDocuments(query);
 
         res.json({
@@ -63,9 +57,9 @@ export const getAnnouncements = async (req, res, next) => {
 
 export const getAnnouncementById = async (req, res, next) => {
     try {
-        const announcement = await Announcement.findById(req.params.id).populate('createdBy', 'name role');
+        const announcement = await Announcement.findById(req.params.id)
+            .populate('createdBy', 'name role');
         if (!announcement) return res.status(404).json({ error: 'Announcement not found' });
-        
         res.json(announcement);
     } catch (error) {
         next(error);
@@ -76,23 +70,40 @@ export const createAnnouncement = async (req, res, next) => {
     try {
         const { title, body, category, branch, isImportant, status, publishAt, expiresAt } = req.body;
 
-        // TPO can only create Placement announcements
         if (req.user.role === 'tpo' && category !== 'Placement') {
             return res.status(403).json({ error: 'TPO can only create Placement announcements' });
         }
 
+        // Upload cover image to Supabase
         let coverImage = null;
-        let attachments = [];
+        let coverImageKey = null;
+        if (req.files?.coverImage?.[0]) {
+            const f = req.files.coverImage[0];
+            const result = await uploadFile({
+                buffer: f.buffer,
+                mimetype: f.mimetype,
+                originalname: f.originalname,
+                folder: 'announcements'
+            });
+            coverImage = result.publicUrl;
+            coverImageKey = result.storageKey;
+        }
 
-        if (req.files) {
-            if (req.files.coverImage && req.files.coverImage[0]) {
-                coverImage = '/uploads/' + req.files.coverImage[0].filename;
-            }
-            if (req.files.attachments) {
-                attachments = req.files.attachments.map(file => ({
-                    url: '/uploads/' + file.filename,
-                    name: file.originalname
-                }));
+        // Upload attachments to Supabase
+        let attachments = [];
+        if (req.files?.attachments?.length) {
+            for (const f of req.files.attachments) {
+                const result = await uploadFile({
+                    buffer: f.buffer,
+                    mimetype: f.mimetype,
+                    originalname: f.originalname,
+                    folder: 'announcements'
+                });
+                attachments.push({
+                    url: result.publicUrl,
+                    name: f.originalname,
+                    storageKey: result.storageKey
+                });
             }
         }
 
@@ -102,6 +113,7 @@ export const createAnnouncement = async (req, res, next) => {
             title,
             body: sanitizedBody,
             coverImage,
+            coverImageKey,
             attachments,
             category: category || 'General',
             branch: branch || 'All',
@@ -124,56 +136,65 @@ export const updateAnnouncement = async (req, res, next) => {
         const announcement = await Announcement.findById(req.params.id);
         if (!announcement) return res.status(404).json({ error: 'Announcement not found' });
 
-        // Authorization check
         if (req.user.role === 'tpo' && req.body.category && req.body.category !== 'Placement') {
             return res.status(403).json({ error: 'TPO can only manage Placement announcements' });
         }
         if (req.user.role === 'tpo' && announcement.category !== 'Placement') {
             return res.status(403).json({ error: 'TPO cannot edit non-Placement announcements' });
         }
-        if (req.user.role === 'hod' && announcement.createdBy.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
-           // Allow HOD to edit their own, or maybe any. Let's say HOD can edit any if they are approved. 
-           // But better to restrict to their own branch if we want, but the prompt just says "authorize Admin and approved HOD for write operations".
-        }
 
         const updates = { ...req.body };
-        
-        if (updates.body) {
-            updates.body = sanitizeHtml(updates.body, sanitizeOptions);
-        }
-
-        if (req.files) {
-            if (req.files.coverImage && req.files.coverImage[0]) {
-                updates.coverImage = '/uploads/' + req.files.coverImage[0].filename;
-            }
-            if (req.files.attachments) {
-                // For simplicity, we add new attachments to the existing ones.
-                // A full implementation would allow removing specific attachments.
-                const newAttachments = req.files.attachments.map(file => ({
-                    url: '/uploads/' + file.filename,
-                    name: file.originalname
-                }));
-                updates.attachments = [...(announcement.attachments || []), ...newAttachments];
-            }
-        }
-        
-        // Handle removals if sent (e.g. removedAttachments = JSON string array of URLs)
-        if (req.body.removedAttachments) {
-            try {
-                const toRemove = JSON.parse(req.body.removedAttachments);
-                updates.attachments = (updates.attachments || announcement.attachments).filter(
-                    a => !toRemove.includes(a.url)
-                );
-            } catch(e) {}
-        }
-
+        if (updates.body) updates.body = sanitizeHtml(updates.body, sanitizeOptions);
         if (updates.isImportant !== undefined) {
             updates.isImportant = updates.isImportant === 'true' || updates.isImportant === true;
         }
 
+        // Replace cover image if a new one was uploaded
+        if (req.files?.coverImage?.[0]) {
+            // Delete the old cover image from Supabase
+            if (announcement.coverImageKey) {
+                await deleteFile(announcement.coverImageKey);
+            }
+            const f = req.files.coverImage[0];
+            const result = await uploadFile({
+                buffer: f.buffer,
+                mimetype: f.mimetype,
+                originalname: f.originalname,
+                folder: 'announcements'
+            });
+            updates.coverImage = result.publicUrl;
+            updates.coverImageKey = result.storageKey;
+        }
+
+        // Append new attachments
+        if (req.files?.attachments?.length) {
+            const newAttachments = [];
+            for (const f of req.files.attachments) {
+                const result = await uploadFile({
+                    buffer: f.buffer,
+                    mimetype: f.mimetype,
+                    originalname: f.originalname,
+                    folder: 'announcements'
+                });
+                newAttachments.push({
+                    url: result.publicUrl,
+                    name: f.originalname,
+                    storageKey: result.storageKey
+                });
+            }
+            updates.attachments = [...(announcement.attachments || []), ...newAttachments];
+        }
+
+        // Handle explicit attachment removals (comma-separated storageKeys from client)
+        if (req.body.removeAttachmentKeys) {
+            const keysToRemove = req.body.removeAttachmentKeys.split(',').map(k => k.trim());
+            keysToRemove.forEach(key => deleteFile(key)); // fire and forget
+            const current = updates.attachments || announcement.attachments || [];
+            updates.attachments = current.filter(a => !keysToRemove.includes(a.storageKey));
+        }
+
         Object.assign(announcement, updates);
         await announcement.save();
-        
         res.json(announcement);
     } catch (error) {
         next(error);
@@ -189,7 +210,12 @@ export const deleteAnnouncement = async (req, res, next) => {
             return res.status(403).json({ error: 'TPO cannot delete non-Placement announcements' });
         }
 
-        // Ideally delete files from disk here as well
+        // Delete files from Supabase
+        if (announcement.coverImageKey) await deleteFile(announcement.coverImageKey);
+        for (const att of (announcement.attachments || [])) {
+            if (att.storageKey) await deleteFile(att.storageKey);
+        }
+
         await announcement.deleteOne();
         res.json({ message: 'Announcement deleted successfully' });
     } catch (error) {

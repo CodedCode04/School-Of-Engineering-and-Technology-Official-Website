@@ -1,4 +1,5 @@
 import StudentProfile from '../models/StudentProfile.js';
+import User from '../models/User.js';
 import Notification from '../models/Notification.js';
 import { getIO } from '../socket.js';
 
@@ -86,6 +87,10 @@ export const verifyStudent = async (req, res, next) => {
 
         await profile.save();
 
+        if (status === 'verified') {
+            await User.findByIdAndUpdate(profile.user, { status: 'approved' });
+        }
+
         // Notification Hook
         await sendNotification(profile.user, req.user._id, `Your profile verification has been ${status}.`);
 
@@ -117,6 +122,7 @@ export const bulkVerifyStudents = async (req, res, next) => {
             profile.verifiedBy = req.user._id;
             profile.verifiedAt = new Date();
             await profile.save();
+            await User.findByIdAndUpdate(profile.user, { status: 'approved' });
             await sendNotification(profile.user, req.user._id, `Your profile verification has been verified.`);
         });
 

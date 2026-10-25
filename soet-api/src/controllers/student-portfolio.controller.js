@@ -1,6 +1,7 @@
 import StudentProfile from '../models/StudentProfile.js';
 import AcademicRecord from '../models/AcademicRecord.js';
 import Achievement from '../models/Achievement.js';
+import { uploadImage, uploadRawFile } from '../services/cloudinary.service.js';
 
 export const getPortfolio = async (req, res, next) => {
     try {
@@ -9,11 +10,7 @@ export const getPortfolio = async (req, res, next) => {
         const academics = await AcademicRecord.find({ student: studentId }).sort({ semester: 1 });
         const achievements = await Achievement.find({ student: studentId }).sort({ date: -1 });
         
-        res.json({
-            profile,
-            academics,
-            achievements
-        });
+        res.json({ profile, academics, achievements });
     } catch (error) {
         next(error);
     }
@@ -31,8 +28,10 @@ export const updateProfileExtras = async (req, res, next) => {
         if (linkedin !== undefined) updates.linkedin = linkedin;
         if (github !== undefined) updates.github = github;
 
+        // Upload resume to Cloudinary (raw resource — preserves PDF)
         if (req.file) {
-            updates.resumeFile = '/uploads/' + req.file.filename;
+            const { url } = await uploadRawFile(req.file, 'resumes');
+            updates.resumeFile = url;
         }
 
         const profile = await StudentProfile.findOneAndUpdate(
@@ -47,7 +46,8 @@ export const updateProfileExtras = async (req, res, next) => {
     }
 };
 
-// Academic Records
+// ── Academic Records ──────────────────────────────────────────────────────────
+
 export const addAcademicRecord = async (req, res, next) => {
     try {
         const { semester, sgpa, cgpa, backlogs } = req.body;
@@ -59,10 +59,7 @@ export const addAcademicRecord = async (req, res, next) => {
             backlogs
         });
         await record.save();
-
-        // Update currentCgpa in profile if it's the latest semester
         await updateProfileCurrentCgpa(req.user._id);
-
         res.status(201).json(record);
     } catch (error) {
         next(error);
@@ -77,7 +74,6 @@ export const updateAcademicRecord = async (req, res, next) => {
             { new: true }
         );
         if (!record) return res.status(404).json({ error: 'Record not found' });
-        
         await updateProfileCurrentCgpa(req.user._id);
         res.json(record);
     } catch (error) {
@@ -89,7 +85,6 @@ export const deleteAcademicRecord = async (req, res, next) => {
     try {
         const record = await AcademicRecord.findOneAndDelete({ _id: req.params.id, student: req.user._id });
         if (!record) return res.status(404).json({ error: 'Record not found' });
-        
         await updateProfileCurrentCgpa(req.user._id);
         res.json({ message: 'Record deleted' });
     } catch (error) {
@@ -103,13 +98,20 @@ const updateProfileCurrentCgpa = async (studentId) => {
     await StudentProfile.findOneAndUpdate({ user: studentId }, { currentCgpa });
 };
 
-// Achievements
+// ── Achievements ──────────────────────────────────────────────────────────────
+
 export const addAchievement = async (req, res, next) => {
     try {
         const { title, category, date, description } = req.body;
+
+        // Upload certificate to Cloudinary if provided (auto detects image or PDF)
         let certificateFile = null;
         if (req.file) {
-            certificateFile = '/uploads/' + req.file.filename;
+            const isPdf = req.file.mimetype === 'application/pdf';
+            const result = isPdf
+                ? await uploadRawFile(req.file, 'certificates')
+                : await uploadImage(req.file, 'achievements');
+            certificateFile = result.url;
         }
 
         const achievement = new Achievement({
@@ -130,10 +132,15 @@ export const addAchievement = async (req, res, next) => {
 export const updateAchievement = async (req, res, next) => {
     try {
         const updates = { ...req.body };
+
         if (req.file) {
-            updates.certificateFile = '/uploads/' + req.file.filename;
+            const isPdf = req.file.mimetype === 'application/pdf';
+            const result = isPdf
+                ? await uploadRawFile(req.file, 'certificates')
+                : await uploadImage(req.file, 'achievements');
+            updates.certificateFile = result.url;
         }
-        
+
         const achievement = await Achievement.findOneAndUpdate(
             { _id: req.params.id, student: req.user._id },
             updates,

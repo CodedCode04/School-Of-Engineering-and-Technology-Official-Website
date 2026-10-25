@@ -56,7 +56,7 @@ export default function Contact() {
 
     const submitWithRetry = async (payload, retryCount = 1) => {
         try {
-            return await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/enquiries`, payload, {
+            return await axios.post(`${import.meta.env.VITE_API_BASE_URL || ''}/api/enquiries`, payload, {
                 timeout: 10000 // 10 seconds timeout
             });
         } catch (error) {

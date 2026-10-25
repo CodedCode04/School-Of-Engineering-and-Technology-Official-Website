@@ -27,5 +27,5 @@ export const corsOptions = {
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
-    credentials: false // We use JWT in Authorization header, no cookies needed
+    credentials: true
 };

@@ -1,4 +1,5 @@
 import StudentProfile from '../models/StudentProfile.js';
+import { uploadImage } from '../services/cloudinary.service.js';
 
 export const getProfile = async (req, res, next) => {
     try {
@@ -29,7 +30,8 @@ export const submitProfile = async (req, res, next) => {
             return res.status(400).json({ error: 'Photo is required' });
         }
 
-        const photoPath = '/' + req.file.path.replace(/\\/g, '/'); // normalize slashes
+        // Upload photo to Cloudinary
+        const { url: photoPath } = await uploadImage(req.file, 'profiles');
 
         if (existingProfile) {
             // Update existing profile

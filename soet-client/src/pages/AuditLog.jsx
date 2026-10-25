@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import { getRoleNavItems } from '../utils/dashboardNav';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_BASE_URL || '';
 axios.defaults.withCredentials = true;
 
 export default function AuditLog() {

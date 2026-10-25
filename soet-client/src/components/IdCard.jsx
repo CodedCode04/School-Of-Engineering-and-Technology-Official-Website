@@ -6,14 +6,13 @@ import './IdCard.css';
 import logoCircle from '../assets/id-card/university_logowithcircle.png';
 import logoWatermark from '../assets/id-card/university_logo.png';
 import signature from '../assets/id-card/chief_proctor_signature.png';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 export default function IdCard({ student }) {
   const cardRef = useRef(null);
   const [downloading, setDownloading] = useState(false);
 
-  const photoUrl = student.photo 
-    ? (student.photo.startsWith('http') ? student.photo : `http://localhost:5000${student.photo}`) 
-    : '';
+  const photoUrl = resolveAssetUrl(student.photo);
 
   const downloadPDF = async () => {
     if (!cardRef.current) return;
