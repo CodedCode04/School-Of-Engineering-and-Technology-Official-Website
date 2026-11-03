@@ -101,7 +101,7 @@ export default function Home() {
                     />
                     <div className="resources-grid">
                         <a 
-                            href="https://vikram.mponline.gov.in/" 
+                            href="https://vikram.mponline.gov.in/Portal/Services/VIKRAM/Semfee/SemFeeSubmissionUTD.aspx" 
                             className="resource-tile priority" 
                             target="_blank" 
                             rel="noopener noreferrer"
@@ -139,7 +139,7 @@ export default function Home() {
                         </a>
 
                         <a 
-                            href="https://vikramuniv.ac.in/results/" 
+                            href="https://btechresults.vikramuniv.ac.in/public/index.php" 
                             className="resource-tile" 
                             target="_blank" 
                             rel="noopener noreferrer"
@@ -514,7 +514,7 @@ export default function Home() {
 
                 <div className="society-action-row">
                     <Button 
-                        href="https://www.codedcode.tech" 
+                        href="https://www.codedcode.tech/society" 
                         target="_blank" 
                         rel="noopener noreferrer"
                         variant="cream"

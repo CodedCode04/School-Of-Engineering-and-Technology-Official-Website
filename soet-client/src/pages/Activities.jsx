@@ -1067,7 +1067,7 @@ export default function Activities() {
                     <h3>Ready to Join the Matrix?</h3>
                     <p>Initialize your journey with us and become part of the digital revolution.</p>
                     <div className="cta-buttons">
-                        <a href="https://www.codedcode.tech" target="_blank" rel="noopener noreferrer" className="dark-btn primary">
+                        <a href="https://www.codedcode.tech/society" target="_blank" rel="noopener noreferrer" className="dark-btn primary">
                             <span>Visit Our Universe</span>
                             <i className="fas fa-external-link-alt" aria-hidden="true"></i>
                         </a>

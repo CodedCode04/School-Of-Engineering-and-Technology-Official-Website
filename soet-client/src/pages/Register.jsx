@@ -126,17 +126,25 @@ export default function Register() {
                     />
                 </Field>
 
-                <Field id="reg-branch" label="Branch" required>
+                <Field id="reg-branch" label="Branch / Specialization" required>
                     <Select 
                         id="reg-branch"
                         value={branch} 
                         onChange={e => setBranch(e.target.value)} 
                         required 
-                        placeholder="Select Branch"
+                        placeholder="Select Branch / Program"
                     >
-                        {branches.map(b => (
-                            <option key={b._id} value={b._id}>{b.name} ({b.code})</option>
-                        ))}
+                        {['B.Tech', 'M.Tech', 'M.Tech (Working Professionals)', 'Diploma'].map(prog => {
+                            const group = branches.filter(b => b.program === prog);
+                            if (group.length === 0) return null;
+                            return (
+                                <optgroup key={prog} label={prog}>
+                                    {group.map(b => (
+                                        <option key={b._id} value={b._id}>{b.name} ({b.code})</option>
+                                    ))}
+                                </optgroup>
+                            );
+                        })}
                     </Select>
                 </Field>
 

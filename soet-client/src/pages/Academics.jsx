@@ -31,11 +31,11 @@ const OVERVIEW_STATS = [
     },
     {
         id: 'courses',
-        target: 15,
-        suffix: '+',
-        label: 'Specialized Courses',
+        target: 27,
+        suffix: '',
+        label: 'Approved Programs',
         icon: 'fas fa-graduation-cap',
-        ariaLabel: '15 plus Specialized Courses'
+        ariaLabel: '27 Approved Programs'
     },
     {
         id: 'students',
@@ -449,7 +449,7 @@ export default function Academics() {
                     {/* Primary CTA Button */}
                     <div className="admission-cta-container">
                         <Button
-                            href="https://vikram.mponline.gov.in/Portal/Services/VIKRAM/Entrance/UTD/Admission_Entrance_Form.aspx"
+                            href="https://dte.mponline.gov.in/portal/services/onlinecounselling/counshomepage/home.aspx"
                             target="_blank"
                             rel="noopener noreferrer"
                             variant="primary"

@@ -114,7 +114,7 @@ const AlumniProfileCompletion = ({ onComplete }) => {
 
                         <div style={{ gridColumn: '1 / -1' }}>
                             <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: '#444', marginBottom: '4px' }}>
-                                Branch *
+                                Branch / Program *
                             </label>
                             <select
                                 name="branch"
@@ -124,7 +124,17 @@ const AlumniProfileCompletion = ({ onComplete }) => {
                                 style={{ width: '100%', padding: '8px 10px', border: '1px solid #ccc', borderRadius: '4px' }}
                             >
                                 <option value="">Select Branch</option>
-                                {branches.map(b => <option key={b._id} value={b._id}>{b.name}</option>)}
+                                {['B.Tech', 'M.Tech', 'M.Tech (Working Professionals)', 'Diploma'].map(prog => {
+                                    const group = branches.filter(b => b.program === prog);
+                                    if (group.length === 0) return null;
+                                    return (
+                                        <optgroup key={prog} label={prog}>
+                                            {group.map(b => (
+                                                <option key={b._id} value={b._id}>{b.name} ({b.code})</option>
+                                            ))}
+                                        </optgroup>
+                                    );
+                                })}
                             </select>
                         </div>
 

@@ -15,62 +15,23 @@ const BREADCRUMBS = [
     { label: 'Syllabus', to: null }
 ];
 
-const DEPARTMENTS = [
-    { id: 'all', label: 'All Departments' },
-    { id: 'cse', label: 'Electronics & Computer Science' },
-    { id: 'mechanical', label: 'Mechanical' },
-    { id: 'electrical', label: 'Electrical' },
-    { id: 'civil', label: 'Civil' },
-    { id: 'electronics', label: 'Electronics & Comm.' },
-    { id: 'agricultural', label: 'Agricultural' },
-    { id: 'mtech', label: 'Postgraduate (M.Tech)' }
+const PROGRAM_FILTERS = [
+    { id: 'all', label: 'All Programs' },
+    { id: 'btech', label: 'B.Tech (4 Years)' },
+    { id: 'mtech', label: 'M.Tech (2 Years)' },
+    { id: 'wp', label: 'Working Professionals' },
+    { id: 'diploma', label: 'Diploma Engineering' }
 ];
 
 const BTECH_SYLLABI = [
     {
-        deptId: 'cse',
-        title: 'Electronics & Computer Science',
-        program: 'B.Tech',
-        icon: 'fas fa-laptop-code',
-        semesters: [
-            { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
-            { name: '3rd Semester', url: 'https://drive.google.com/file/d/13QGanvFARUQ2BB-QhrYwtU3gjCvMxr_I/view?usp=drive_link' },
-            { name: '4th Semester', url: 'https://drive.google.com/file/d/1-l9jHprtHbf1EnPjDSeawAvUzJg2ztOc/view?usp=drive_link' },
-            { name: '5th Semester', url: 'https://drive.google.com/file/d/1yN9lYTEITx5EQfeasm08N1jvpk5hHfii/view?usp=drive_link' },
-            { name: '6th Semester', url: 'https://drive.google.com/file/d/1yMuJLiadlAv9RdhUhcLpwNRHRMRQMjWw/view?usp=drive_link' },
-        ]
-    },
-    {
-        deptId: 'mechanical',
-        title: 'Mechanical Engineering',
-        program: 'B.Tech',
-        icon: 'fas fa-cogs',
-        semesters: [
-            { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
-            { name: '3rd Semester', url: 'https://drive.google.com/file/d/1BS2b-X7fiRTQlbdusS6fH34-yPTbBtI0/view?usp=drive_link' },
-            { name: '4th Semester', url: 'https://drive.google.com/file/d/1C50N1eAW9TD1kCnwxfE4LkS738KxbrA1/view?usp=drive_link' },
-            { name: '5th Semester', url: 'https://drive.google.com/file/d/1G_bP2cGglf_vKLEmcV4lsyJlzgGDMsFv/view?usp=drive_link' },
-            { name: '6th Semester', url: 'https://drive.google.com/file/d/1BGe5xjowv32Gj20hr8BdiXpMEfjmRbgZ/view?usp=drive_link' },
-        ]
-    },
-    {
-        deptId: 'electrical',
-        title: 'Electrical Engineering',
-        program: 'B.Tech',
-        icon: 'fas fa-bolt',
-        semesters: [
-            { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
-            { name: '3rd Semester', url: 'https://drive.google.com/file/d/1m8clAaRYgnfDXfjvZm-o3-YTtGXRxEk_/view?usp=drive_link' },
-            { name: '4th Semester', url: 'https://drive.google.com/file/d/1pKG-DP5PMLvMMucV-_Z5ujV2loLFTyNj/view?usp=drive_link' },
-            { name: '5th Semester', url: 'https://drive.google.com/file/d/147MYfYu_jYHBbmu0nnb4mobLdQQuzlC9/view?usp=drive_link' },
-            { name: '6th Semester', url: 'https://drive.google.com/file/d/1I5eyOemd6RyVtLxnDochKEDHv2pYrx24/view?usp=drive_link' },
-        ]
-    },
-    {
-        deptId: 'civil',
+        code: 'BT-CE',
         title: 'Civil Engineering',
         program: 'B.Tech',
+        duration: '4 Years • 8 Semesters',
+        intake: 'Intake: 54 Seats',
         icon: 'fas fa-building',
+        description: 'Structural mechanics, geotechnical engineering, surveying, hydrology, and modern construction management.',
         semesters: [
             { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
             { name: '3rd Semester', url: 'https://drive.google.com/file/d/1FJfQcs4wiJhO21NH46EDs2gynC3YQGYy/view?usp=drive_link' },
@@ -80,10 +41,45 @@ const BTECH_SYLLABI = [
         ]
     },
     {
-        deptId: 'electronics',
+        code: 'BT-ME',
+        title: 'Mechanical Engineering',
+        program: 'B.Tech',
+        duration: '4 Years • 8 Semesters',
+        intake: 'Intake: 54 Seats',
+        icon: 'fas fa-cogs',
+        description: 'Applied thermodynamics, machine design, CAD/CAM, fluid mechanics, robotics, and industrial production.',
+        semesters: [
+            { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
+            { name: '3rd Semester', url: 'https://drive.google.com/file/d/1BS2b-X7fiRTQlbdusS6fH34-yPTbBtI0/view?usp=drive_link' },
+            { name: '4th Semester', url: 'https://drive.google.com/file/d/1C50N1eAW9TD1kCnwxfE4LkS738KxbrA1/view?usp=drive_link' },
+            { name: '5th Semester', url: 'https://drive.google.com/file/d/1G_bP2cGglf_vKLEmcV4lsyJlzgGDMsFv/view?usp=drive_link' },
+            { name: '6th Semester', url: 'https://drive.google.com/file/d/1BGe5xjowv32Gj20hr8BdiXpMEfjmRbgZ/view?usp=drive_link' },
+        ]
+    },
+    {
+        code: 'BT-EE',
+        title: 'Electrical Engineering',
+        program: 'B.Tech',
+        duration: '4 Years • 8 Semesters',
+        intake: 'Intake: 54 Seats',
+        icon: 'fas fa-bolt',
+        description: 'Electrical machines, power systems, control systems, renewable energy integration, and smart grid automation.',
+        semesters: [
+            { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
+            { name: '3rd Semester', url: 'https://drive.google.com/file/d/1m8clAaRYgnfDXfjvZm-o3-YTtGXRxEk_/view?usp=drive_link' },
+            { name: '4th Semester', url: 'https://drive.google.com/file/d/1pKG-DP5PMLvMMucV-_Z5ujV2loLFTyNj/view?usp=drive_link' },
+            { name: '5th Semester', url: 'https://drive.google.com/file/d/147MYfYu_jYHBbmu0nnb4mobLdQQuzlC9/view?usp=drive_link' },
+            { name: '6th Semester', url: 'https://drive.google.com/file/d/1I5eyOemd6RyVtLxnDochKEDHv2pYrx24/view?usp=drive_link' },
+        ]
+    },
+    {
+        code: 'BT-EC',
         title: 'Electronics & Communication',
         program: 'B.Tech',
+        duration: '4 Years • 8 Semesters',
+        intake: 'Intake: 54 Seats',
         icon: 'fas fa-microchip',
+        description: 'Analog and digital electronics, wireless communication, signal processing, VLSI design, and microcontrollers.',
         semesters: [
             { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
             { name: '3rd Semester', url: 'https://drive.google.com/file/d/1dMt_7zw5YtTm-A2X5RMsQLn2aVr8jow5/view?usp=drive_link' },
@@ -93,71 +89,324 @@ const BTECH_SYLLABI = [
         ]
     },
     {
-        deptId: 'agricultural',
-        title: 'Agricultural Engineering',
+        code: 'BT-ECS',
+        title: 'Electronics & Computer Science',
         program: 'B.Tech',
-        icon: 'fas fa-seedling',
+        duration: '4 Years • 8 Semesters',
+        intake: 'Intake: 54 Seats',
+        icon: 'fas fa-laptop-code',
+        description: 'Integrated curriculum uniting computing algorithms, object-oriented systems, data structures, and embedded hardware.',
         semesters: [
             { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
-            { name: 'Other Semesters - Coming Soon', url: null }
+            { name: '3rd Semester', url: 'https://drive.google.com/file/d/13QGanvFARUQ2BB-QhrYwtU3gjCvMxr_I/view?usp=drive_link' },
+            { name: '4th Semester', url: 'https://drive.google.com/file/d/1-l9jHprtHbf1EnPjDSeawAvUzJg2ztOc/view?usp=drive_link' },
+            { name: '5th Semester', url: 'https://drive.google.com/file/d/1yN9lYTEITx5EQfeasm08N1jvpk5hHfii/view?usp=drive_link' },
+            { name: '6th Semester', url: 'https://drive.google.com/file/d/1yMuJLiadlAv9RdhUhcLpwNRHRMRQMjWw/view?usp=drive_link' },
+        ]
+    },
+    {
+        code: 'BT-AG',
+        title: 'Agricultural Engineering',
+        program: 'B.Tech',
+        duration: '4 Years • 8 Semesters',
+        intake: 'Intake: 30 Seats',
+        icon: 'fas fa-seedling',
+        description: 'Soil and water conservation, precision irrigation technology, agricultural machinery, and farm automation systems.',
+        semesters: [
+            { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
+            { name: 'Sem 3-8 Scheme & Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/btech-agri-syllabus.pdf' }
+        ]
+    },
+    {
+        code: 'BT-CSBS',
+        title: 'Computer Science & Business System',
+        program: 'B.Tech',
+        duration: '4 Years • 8 Semesters',
+        intake: 'Intake: 30 Seats',
+        icon: 'fas fa-briefcase',
+        description: 'Industry-oriented program combining computer science, enterprise cloud systems, and financial/business analytics.',
+        semesters: [
+            { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
+            { name: 'Sem 3-8 Scheme & Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/btech-csbs-syllabus.pdf' }
+        ]
+    },
+    {
+        code: 'BT-AIML',
+        title: 'CSE (AI & Machine Learning)',
+        program: 'B.Tech',
+        duration: '4 Years • 8 Semesters',
+        intake: 'Intake: 30 Seats',
+        icon: 'fas fa-brain',
+        description: 'Deep neural architectures, natural language processing, cognitive computing, and computer vision technologies.',
+        semesters: [
+            { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
+            { name: 'Sem 3-8 Scheme & Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/btech-cse-aiml-syllabus.pdf' }
+        ]
+    },
+    {
+        code: 'BT-DT',
+        title: 'Dairy Technology',
+        program: 'B.Tech',
+        duration: '4 Years • 8 Semesters',
+        intake: 'Intake: 30 Seats',
+        icon: 'fas fa-cheese',
+        description: 'Dairy processing plant engineering, microbiology, food preservation protocols, and dairy enterprise management.',
+        semesters: [
+            { name: '1st Year (Common)', url: 'https://drive.google.com/file/d/14dBkEfirmKVeEAVfGV_TuNS4q8tzlhn9/view?usp=drive_link' },
+            { name: 'Sem 3-8 Scheme & Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/btech-dairy-tech-syllabus.pdf' }
         ]
     }
 ];
 
 const MTECH_SYLLABI = [
     {
-        title: 'M.Tech Structural Engineering',
-        subtitle: 'Advanced Structural Analysis & Design',
-        dept: 'Civil Engineering',
-        icon: 'fas fa-building',
-        description: 'Specialized program focusing on advanced structural analysis, earthquake engineering, and modern construction technologies.',
-        semesters: [
-            { name: 'Semester 1-2', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-structural-sem1.pdf' },
-            { name: 'Semester 3-4', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-structural-sem3.pdf' }
-        ]
-    },
-    {
-        title: 'M.Tech Thermal Engineering',
-        subtitle: 'Advanced Thermodynamics & Energy Systems',
-        dept: 'Mechanical Engineering',
-        icon: 'fas fa-thermometer-half',
-        description: 'Advanced studies in heat transfer, computational fluid dynamics, renewable energy systems, and thermal power plants.',
-        semesters: [
-            { name: 'Semester 1-2', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-thermal-sem1.pdf' },
-            { name: 'Semester 3-4', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-thermal-sem3.pdf' }
-        ]
-    },
-    {
-        title: 'M.Tech Power System & Automation',
-        subtitle: 'Smart Grid & Energy Management',
-        dept: 'Electrical Engineering',
-        icon: 'fas fa-bolt',
-        description: 'Cutting-edge program in smart grid technologies, power system protection, and industrial automation.',
-        semesters: [
-            { name: 'Semester 1-2', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-power-sem1.pdf' },
-            { name: 'Semester 3-4', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-power-sem3.pdf' }
-        ]
-    },
-    {
-        title: 'M.Tech Digital Communication',
-        subtitle: 'Advanced Communication Systems',
+        code: 'MT-DC',
+        title: 'Digital Communication',
+        program: 'M.Tech',
         dept: 'Electronics & Communication',
         icon: 'fas fa-wifi',
-        description: 'Comprehensive study of digital signal processing, wireless communication, and 5G technologies.',
+        duration: '2 Years • 4 Semesters',
+        intake: 'Intake: 18 Seats',
+        description: 'Advanced communication theory, digital signal processing, 5G architectures, and MIMO antenna arrays.',
         semesters: [
-            { name: 'Semester 1-2', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-digital-sem1.pdf' },
-            { name: 'Semester 3-4', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-digital-sem3.pdf' }
+            { name: 'Semester 1-2 Scheme', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-digital-sem1.pdf' },
+            { name: 'Semester 3-4 Dissertation', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-digital-sem3.pdf' }
         ]
     },
     {
-        title: 'M.Tech IoT & Sensor Systems',
-        subtitle: 'Internet of Things & Smart Systems',
+        code: 'MT-TE',
+        title: 'Thermal Engineering',
+        program: 'M.Tech',
+        dept: 'Mechanical Engineering',
+        icon: 'fas fa-thermometer-half',
+        duration: '2 Years • 4 Semesters',
+        intake: 'Intake: 18 Seats',
+        description: 'Computational fluid dynamics, advanced heat transfer modeling, and sustainable energy generation systems.',
+        semesters: [
+            { name: 'Semester 1-2 Scheme', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-thermal-sem1.pdf' },
+            { name: 'Semester 3-4 Dissertation', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-thermal-sem3.pdf' }
+        ]
+    },
+    {
+        code: 'MT-PSA',
+        title: 'Power System and Automation',
+        program: 'M.Tech',
+        dept: 'Electrical Engineering',
+        icon: 'fas fa-bolt',
+        duration: '2 Years • 4 Semesters',
+        intake: 'Intake: 18 Seats',
+        description: 'Modern smart grid operations, high-voltage substations, SCADA automation, and power security analytics.',
+        semesters: [
+            { name: 'Semester 1-2 Scheme', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-power-sem1.pdf' },
+            { name: 'Semester 3-4 Dissertation', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-power-sem3.pdf' }
+        ]
+    },
+    {
+        code: 'MT-ET',
+        title: 'Energy Technology',
+        program: 'M.Tech',
+        dept: 'Electrical Engineering',
+        icon: 'fas fa-leaf',
+        duration: '2 Years • 4 Semesters',
+        intake: 'Intake: 18 Seats',
+        description: 'Renewable energy systems, energy auditing, solar thermal technologies, and energy storage engineering.',
+        semesters: [
+            { name: 'Semester 1-2 Scheme', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-energy-sem1.pdf' },
+            { name: 'Semester 3-4 Dissertation', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-energy-sem3.pdf' }
+        ]
+    },
+    {
+        code: 'MT-IoT',
+        title: 'IoT and Sensor Systems',
+        program: 'M.Tech',
         dept: 'Electronics & Computer Science',
         icon: 'fas fa-network-wired',
-        description: 'Innovative program covering IoT architecture, sensor networks, and smart city technologies.',
+        duration: '2 Years • 4 Semesters',
+        intake: 'Intake: 18 Seats',
+        description: 'Smart sensing arrays, edge computing, wireless sensor protocols, and industrial IoT architecture.',
         semesters: [
-            { name: 'Semester 1-2', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-iot-sem1.pdf' },
-            { name: 'Semester 3-4', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-iot-sem3.pdf' }
+            { name: 'Semester 1-2 Scheme', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-iot-sem1.pdf' },
+            { name: 'Semester 3-4 Dissertation', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-iot-sem3.pdf' }
+        ]
+    },
+    {
+        code: 'MT-CC',
+        title: 'Cloud Computing',
+        program: 'M.Tech',
+        dept: 'Electronics & Computer Science',
+        icon: 'fas fa-cloud',
+        duration: '2 Years • 4 Semesters',
+        intake: 'Intake: 18 Seats',
+        description: 'Enterprise cloud infrastructure, container orchestration, microservices, and serverless architectures.',
+        semesters: [
+            { name: 'Semester 1-2 Scheme', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-cloud-sem1.pdf' },
+            { name: 'Semester 3-4 Dissertation', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-cloud-sem3.pdf' }
+        ]
+    },
+    {
+        code: 'MT-AIDS',
+        title: 'Artificial Intelligence and Data Science',
+        program: 'M.Tech',
+        dept: 'Electronics & Computer Science',
+        icon: 'fas fa-brain',
+        duration: '2 Years • 4 Semesters',
+        intake: 'Intake: 18 Seats',
+        description: 'Advanced statistical machine learning, big data technologies, NLP, and computer vision systems.',
+        semesters: [
+            { name: 'Semester 1-2 Scheme', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-ai-ds-sem1.pdf' },
+            { name: 'Semester 3-4 Dissertation', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-ai-ds-sem3.pdf' }
+        ]
+    },
+    {
+        code: 'MT-SE',
+        title: 'Structural Engineering',
+        program: 'M.Tech',
+        dept: 'Civil Engineering',
+        icon: 'fas fa-building',
+        duration: '2 Years • 4 Semesters',
+        intake: 'Intake: 18 Seats',
+        description: 'Advanced structural mechanics, earthquake resistant building design, and finite element modeling.',
+        semesters: [
+            { name: 'Semester 1-2 Scheme', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-structural-sem1.pdf' },
+            { name: 'Semester 3-4 Dissertation', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-structural-sem3.pdf' }
+        ]
+    },
+    {
+        code: 'MT-CPM',
+        title: 'Construction Planning Management',
+        program: 'M.Tech',
+        dept: 'Civil Engineering',
+        icon: 'fas fa-tasks',
+        duration: '2 Years • 4 Semesters',
+        intake: 'Intake: 18 Seats',
+        description: 'Infrastructure project economics, risk management, BIM scheduling, and safety protocols.',
+        semesters: [
+            { name: 'Semester 1-2 Scheme', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-cpm-sem1.pdf' },
+            { name: 'Semester 3-4 Dissertation', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-cpm-sem3.pdf' }
+        ]
+    },
+    {
+        code: 'MT-EV',
+        title: 'Environmental Engineering',
+        program: 'M.Tech',
+        dept: 'Civil Engineering',
+        icon: 'fas fa-recycle',
+        duration: '2 Years • 4 Semesters',
+        intake: 'Intake: 18 Seats',
+        description: 'Environmental impact assessment, air and water pollution control, and industrial wastewater remediation.',
+        semesters: [
+            { name: 'Semester 1-2 Scheme', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-environmental-sem1.pdf' },
+            { name: 'Semester 3-4 Dissertation', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-environmental-sem3.pdf' }
+        ]
+    }
+];
+
+const WORKING_PROFESSIONALS_SYLLABI = [
+    {
+        code: 'MTWP-SE',
+        title: 'Structural Engineering',
+        program: 'M.Tech (Working Professionals)',
+        dept: 'Civil Engineering',
+        icon: 'fas fa-building',
+        duration: '2 Years • Flexible Modular',
+        intake: 'Intake: 18 Seats',
+        description: 'Special modular evening/weekend curriculum tailored for practicing structural design and civil site engineers.',
+        semesters: [
+            { name: 'Modular Scheme & Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-wp-structural.pdf' }
+        ]
+    },
+    {
+        code: 'MTWP-TE',
+        title: 'Thermal Engineering',
+        program: 'M.Tech (Working Professionals)',
+        dept: 'Mechanical Engineering',
+        icon: 'fas fa-thermometer-half',
+        duration: '2 Years • Flexible Modular',
+        intake: 'Intake: 18 Seats',
+        description: 'Tailored courses in industrial refrigeration, power plant optimization, and HVAC system modeling for industry engineers.',
+        semesters: [
+            { name: 'Modular Scheme & Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-wp-thermal.pdf' }
+        ]
+    },
+    {
+        code: 'MTWP-PSA',
+        title: 'Power System and Automation',
+        program: 'M.Tech (Working Professionals)',
+        dept: 'Electrical Engineering',
+        icon: 'fas fa-bolt',
+        duration: '2 Years • Flexible Modular',
+        intake: 'Intake: 18 Seats',
+        description: 'Advanced grid engineering, switchgear protection, and automated substation design for utility professionals.',
+        semesters: [
+            { name: 'Modular Scheme & Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/mtech-wp-power.pdf' }
+        ]
+    }
+];
+
+const DIPLOMA_SYLLABI = [
+    {
+        code: 'DIP-CE',
+        title: 'Civil Engineering',
+        program: 'Diploma',
+        dept: 'Civil Engineering',
+        icon: 'fas fa-building',
+        duration: '3 Years • 6 Semesters',
+        intake: 'Intake: 30 Seats',
+        description: 'Foundational land surveying, material testing, construction supervision, and civil CAD drafting.',
+        semesters: [
+            { name: 'Complete 3-Year Diploma Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/diploma-civil.pdf' }
+        ]
+    },
+    {
+        code: 'DIP-CSE',
+        title: 'Computer Science & Engineering',
+        program: 'Diploma',
+        dept: 'Electronics & Computer Science',
+        icon: 'fas fa-laptop-code',
+        duration: '3 Years • 6 Semesters',
+        intake: 'Intake: 30 Seats',
+        description: 'Programming fundamentals, database management, computer networks, and operating system basics.',
+        semesters: [
+            { name: 'Complete 3-Year Diploma Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/diploma-cse.pdf' }
+        ]
+    },
+    {
+        code: 'DIP-EE',
+        title: 'Electrical Engineering',
+        program: 'Diploma',
+        dept: 'Electrical Engineering',
+        icon: 'fas fa-bolt',
+        duration: '3 Years • 6 Semesters',
+        intake: 'Intake: 30 Seats',
+        description: 'Electrical machines, power installation, industrial wiring, and instrumentation fundamentals.',
+        semesters: [
+            { name: 'Complete 3-Year Diploma Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/diploma-electrical.pdf' }
+        ]
+    },
+    {
+        code: 'DIP-ECE',
+        title: 'Electronics & Communication Engineering',
+        program: 'Diploma',
+        dept: 'Electronics & Communication',
+        icon: 'fas fa-microchip',
+        duration: '3 Years • 6 Semesters',
+        intake: 'Intake: 30 Seats',
+        description: 'Electronic workshop practices, digital electronics, communication fundamentals, and hardware testing.',
+        semesters: [
+            { name: 'Complete 3-Year Diploma Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/diploma-ece.pdf' }
+        ]
+    },
+    {
+        code: 'DIP-ME',
+        title: 'Mechanical Engineering',
+        program: 'Diploma',
+        dept: 'Mechanical Engineering',
+        icon: 'fas fa-cogs',
+        duration: '3 Years • 6 Semesters',
+        intake: 'Intake: 30 Seats',
+        description: 'Machine shop practices, metallurgy, thermodynamics, technical drawing, and manufacturing technology.',
+        semesters: [
+            { name: 'Complete 3-Year Diploma Syllabus', url: 'https://vikramuniv.ac.in/uploads/syllabus/diploma-mechanical.pdf' }
         ]
     }
 ];
@@ -175,7 +424,7 @@ const ACADEMIC_RESOURCES = [
         icon: 'fas fa-file-alt',
         desc: 'Check semester end examination announcements, grade lists, and official notification documents.',
         action: 'Check Results',
-        url: 'https://vikramuniv.ac.in/results/'
+        url: 'https://btechresults.vikramuniv.ac.in/public/index.php'
     },
     {
         title: 'Course Regulations',
@@ -195,14 +444,14 @@ const ACADEMIC_RESOURCES = [
 
 export default function Syllabus() {
     const { user } = useAuth();
-    const [selectedDept, setSelectedDept] = useState('all');
+    const [selectedProgram, setSelectedProgram] = useState('all');
     const [dynamicSyllabi, setDynamicSyllabi] = useState([]);
 
     useEffect(() => {
-        document.title = "Syllabus - SoET | Samrat Vikramaditya Vishwavidyalaya Ujjain";
+        document.title = "Academic Syllabus - SoET | Samrat Vikramaditya Vishwavidyalaya Ujjain";
     }, []);
 
-    // If user is authenticated, attempt to fetch any dynamic uploads without breaking public visitors
+    // If user is authenticated, attempt to fetch dynamic uploads
     useEffect(() => {
         if (user) {
             axios.get(`${API_URL}/api/syllabus`, { withCredentials: true })
@@ -217,61 +466,49 @@ export default function Syllabus() {
         }
     }, [user]);
 
-    const filteredBTech = selectedDept === 'all'
-        ? BTECH_SYLLABI
-        : selectedDept === 'mtech'
-            ? []
-            : BTECH_SYLLABI.filter(item => item.deptId === selectedDept);
-
-    const showMTech = selectedDept === 'all' || selectedDept === 'mtech';
-
-    const getDeptCount = (deptId) => {
-        if (deptId === 'all') return BTECH_SYLLABI.length + MTECH_SYLLABI.length;
-        if (deptId === 'mtech') return MTECH_SYLLABI.length;
-        return BTECH_SYLLABI.filter(b => b.deptId === deptId).length;
+    const getFilterCount = (id) => {
+        if (id === 'all') return BTECH_SYLLABI.length + MTECH_SYLLABI.length + WORKING_PROFESSIONALS_SYLLABI.length + DIPLOMA_SYLLABI.length;
+        if (id === 'btech') return BTECH_SYLLABI.length;
+        if (id === 'mtech') return MTECH_SYLLABI.length;
+        if (id === 'wp') return WORKING_PROFESSIONALS_SYLLABI.length;
+        if (id === 'diploma') return DIPLOMA_SYLLABI.length;
+        return 0;
     };
+
+    const showBTech = selectedProgram === 'all' || selectedProgram === 'btech';
+    const showMTech = selectedProgram === 'all' || selectedProgram === 'mtech';
+    const showWP = selectedProgram === 'all' || selectedProgram === 'wp';
+    const showDiploma = selectedProgram === 'all' || selectedProgram === 'diploma';
 
     return (
         <>
             <PageBanner
-                title="Academic Syllabus"
-                subtitle="Comprehensive curriculum, semester structures, and syllabus downloads for all engineering programs"
+                title="Academic Syllabus & Curricula"
+                subtitle="Complete semester schemes, course outlines, and curriculum downloads for all 27 approved programs"
                 breadcrumbs={BREADCRUMBS}
             />
 
-            {/* Undergraduate (B.Tech) Curriculum Section */}
-            <section className="syllabus-btech-section" id="syllabus-content" aria-labelledby="btech-heading">
+            <section className="syllabus-btech-section" id="syllabus-content" aria-labelledby="syllabus-main-heading">
                 <div className="container">
-                    <SectionHeader
-                        eyebrow="UNDERGRADUATE CURRICULUM"
-                        title="Bachelor of Technology (B.Tech) Syllabi"
-                        subtitle="Semester-wise curricula, course schemes, and laboratory syllabus files designed in accordance with AICTE model curriculum and CBCS standards."
-                        align="left"
-                        id="btech-heading"
-                    />
-
-                    {/* Department Filter Toolbar */}
-                    <Card className="syllabus-toolbar-card" role="region" aria-label="Department filter toolbar">
+                    {/* Program Filter Toolbar */}
+                    <Card className="syllabus-toolbar-card" role="region" aria-label="Program filter toolbar" style={{ marginBottom: '40px' }}>
                         <div className="syllabus-toolbar-inner">
                             <span className="syllabus-toolbar-label">
-                                <i className="fas fa-filter" aria-hidden="true"></i> Filter by Department:
+                                <i className="fas fa-filter" aria-hidden="true"></i> Filter by Program:
                             </span>
-                            <div className="syllabus-toolbar-chips" role="group" aria-label="Department filter buttons">
-                                {DEPARTMENTS.map(dept => {
-                                    const count = getDeptCount(dept.id);
-                                    return (
-                                        <button
-                                            key={dept.id}
-                                            type="button"
-                                            className={`syllabus-chip ${selectedDept === dept.id ? 'active' : ''}`}
-                                            onClick={() => setSelectedDept(dept.id)}
-                                            aria-pressed={selectedDept === dept.id}
-                                        >
-                                            <span>{dept.label}</span>
-                                            <span className="syllabus-chip-count">{count}</span>
-                                        </button>
-                                    );
-                                })}
+                            <div className="syllabus-toolbar-chips" role="group" aria-label="Program filter buttons">
+                                {PROGRAM_FILTERS.map(filter => (
+                                    <button
+                                        key={filter.id}
+                                        type="button"
+                                        className={`syllabus-chip ${selectedProgram === filter.id ? 'active' : ''}`}
+                                        onClick={() => setSelectedProgram(filter.id)}
+                                        aria-pressed={selectedProgram === filter.id}
+                                    >
+                                        <span>{filter.label}</span>
+                                        <span className="syllabus-chip-count">{getFilterCount(filter.id)}</span>
+                                    </button>
+                                ))}
                             </div>
                         </div>
                     </Card>
@@ -315,152 +552,239 @@ export default function Syllabus() {
                         </div>
                     )}
 
-                    {/* B.Tech Syllabus Grid */}
-                    {filteredBTech.length > 0 && (
-                        <div className="syllabus-grid">
-                            {filteredBTech.map(dept => (
-                                <Card key={dept.deptId} className="syllabus-program-card" data-dept={dept.deptId}>
-                                    <div className="syllabus-card-header">
-                                        <div className="syllabus-icon-circle" aria-hidden="true">
-                                            <i className={dept.icon}></i>
-                                        </div>
-                                        <div className="syllabus-card-title-wrap">
-                                            <div className="syllabus-card-badges">
-                                                <span className="syllabus-program-badge">{dept.program}</span>
-                                                <span className="syllabus-dept-badge">{dept.deptId.toUpperCase()}</span>
+                    {/* 1. B.Tech Programs */}
+                    {showBTech && (
+                        <div style={{ marginBottom: '56px' }}>
+                            <SectionHeader
+                                eyebrow="UNDERGRADUATE PROGRAMS (4 YEARS)"
+                                title="Bachelor of Technology (B.Tech) Syllabi"
+                                subtitle="AICTE-aligned 4-year curricula with Choice Based Credit System (CBCS) across 9 engineering specializations."
+                                align="left"
+                            />
+                            <div className="syllabus-grid">
+                                {BTECH_SYLLABI.map(dept => (
+                                    <Card key={dept.code} className="syllabus-program-card">
+                                        <div className="syllabus-card-header">
+                                            <div className="syllabus-icon-circle" aria-hidden="true">
+                                                <i className={dept.icon}></i>
                                             </div>
-                                            <h3 className="syllabus-card-title">{dept.title}</h3>
-                                            <p className="syllabus-card-subtitle">4-Year Degree &bull; 8 Semesters</p>
-                                        </div>
-                                    </div>
-                                    <p className="syllabus-card-desc">
-                                        Full curriculum framework, semester course modules, theory subjects, and laboratory schemes approved by Vikram University.
-                                    </p>
-                                    <div className="syllabus-downloads-wrap">
-                                        <div className="syllabus-downloads-label">
-                                            <i className="fas fa-file-pdf" aria-hidden="true"></i>
-                                            <span>Semester Documents</span>
-                                        </div>
-                                        {dept.semesters.map((sem, sIdx) => sem.url ? (
-                                            <a
-                                                key={sIdx}
-                                                href={sem.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="syllabus-download-row"
-                                                title={`Download ${sem.name} for ${dept.title}`}
-                                            >
-                                                <div className="syllabus-download-left">
-                                                    <i className="fas fa-file-pdf syllabus-pdf-icon" aria-hidden="true"></i>
-                                                    <span className="syllabus-download-name">{sem.name}</span>
+                                            <div className="syllabus-card-title-wrap">
+                                                <div className="syllabus-card-badges">
+                                                    <span className="syllabus-program-badge">{dept.program}</span>
+                                                    <span className="syllabus-dept-badge">{dept.code}</span>
                                                 </div>
-                                                <span className="syllabus-download-action">
-                                                    <i className="fas fa-arrow-down" aria-hidden="true"></i> PDF
-                                                </span>
-                                            </a>
-                                        ) : (
-                                            <div key={sIdx} className="syllabus-download-row disabled" aria-disabled="true">
-                                                <div className="syllabus-download-left">
-                                                    <i className="fas fa-clock syllabus-pdf-icon" aria-hidden="true"></i>
-                                                    <span className="syllabus-download-name">{sem.name}</span>
-                                                </div>
-                                                <span className="syllabus-status-pill">Pending</span>
+                                                <h3 className="syllabus-card-title">{dept.title}</h3>
+                                                <p className="syllabus-card-subtitle">{dept.duration} &bull; {dept.intake}</p>
                                             </div>
-                                        ))}
-                                    </div>
-                                </Card>
-                            ))}
+                                        </div>
+                                        <p className="syllabus-card-desc">{dept.description}</p>
+                                        <div className="syllabus-downloads-wrap">
+                                            <div className="syllabus-downloads-label">
+                                                <i className="fas fa-file-pdf" aria-hidden="true"></i>
+                                                <span>Curriculum & Schemes</span>
+                                            </div>
+                                            {dept.semesters.map((sem, sIdx) => sem.url ? (
+                                                <a
+                                                    key={sIdx}
+                                                    href={sem.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="syllabus-download-row"
+                                                    title={`Download ${sem.name} for ${dept.title}`}
+                                                >
+                                                    <div className="syllabus-download-left">
+                                                        <i className="fas fa-file-pdf syllabus-pdf-icon" aria-hidden="true"></i>
+                                                        <span className="syllabus-download-name">{sem.name}</span>
+                                                    </div>
+                                                    <span className="syllabus-download-action">
+                                                        <i className="fas fa-arrow-down" aria-hidden="true"></i> PDF
+                                                    </span>
+                                                </a>
+                                            ) : (
+                                                <div key={sIdx} className="syllabus-download-row disabled" aria-disabled="true">
+                                                    <div className="syllabus-download-left">
+                                                        <i className="fas fa-clock syllabus-pdf-icon" aria-hidden="true"></i>
+                                                        <span className="syllabus-download-name">{sem.name}</span>
+                                                    </div>
+                                                    <span className="syllabus-status-pill">Pending</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </Card>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 2. M.Tech Programs */}
+                    {showMTech && (
+                        <div style={{ marginBottom: '56px' }}>
+                            <SectionHeader
+                                eyebrow="POSTGRADUATE PROGRAMS (2 YEARS)"
+                                title="Master of Technology (M.Tech) Syllabi"
+                                subtitle="10 advanced engineering specializations with research dissertation and state-of-the-art laboratory coursework (18 seats each)."
+                                align="left"
+                            />
+                            <div className="syllabus-grid">
+                                {MTECH_SYLLABI.map(prog => (
+                                    <Card key={prog.code} className="syllabus-program-card">
+                                        <div className="syllabus-card-header">
+                                            <div className="syllabus-icon-circle indigo-variant" aria-hidden="true">
+                                                <i className={prog.icon}></i>
+                                            </div>
+                                            <div className="syllabus-card-title-wrap">
+                                                <div className="syllabus-card-badges">
+                                                    <span className="syllabus-program-badge">M.Tech</span>
+                                                    <span className="syllabus-dept-badge">{prog.code}</span>
+                                                </div>
+                                                <h3 className="syllabus-card-title">{prog.title}</h3>
+                                                <p className="syllabus-card-subtitle">{prog.duration} &bull; {prog.intake}</p>
+                                            </div>
+                                        </div>
+                                        <p className="syllabus-card-desc">{prog.description}</p>
+                                        <div className="syllabus-downloads-wrap">
+                                            <div className="syllabus-downloads-label">
+                                                <i className="fas fa-file-pdf" aria-hidden="true"></i>
+                                                <span>Curriculum & Research Modules</span>
+                                            </div>
+                                            {prog.semesters.map((sem, sIdx) => (
+                                                <a
+                                                    key={sIdx}
+                                                    href={sem.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="syllabus-download-row"
+                                                    title={`Download ${sem.name} for ${prog.title}`}
+                                                >
+                                                    <div className="syllabus-download-left">
+                                                        <i className="fas fa-file-pdf syllabus-pdf-icon" aria-hidden="true"></i>
+                                                        <span className="syllabus-download-name">{sem.name}</span>
+                                                    </div>
+                                                    <span className="syllabus-download-action">
+                                                        <i className="fas fa-arrow-down" aria-hidden="true"></i> PDF
+                                                    </span>
+                                                </a>
+                                            ))}
+                                        </div>
+                                    </Card>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 3. M.Tech for Working Professionals */}
+                    {showWP && (
+                        <div style={{ marginBottom: '56px' }}>
+                            <SectionHeader
+                                eyebrow="FLEXIBLE INDUSTRY PROGRAMS"
+                                title="M.Tech for Working Professionals"
+                                subtitle="Modular weekend and evening programs enabling practicing engineers to upgrade credentials without career disruption."
+                                align="left"
+                            />
+                            <div className="syllabus-grid">
+                                {WORKING_PROFESSIONALS_SYLLABI.map(prog => (
+                                    <Card key={prog.code} className="syllabus-program-card">
+                                        <div className="syllabus-card-header">
+                                            <div className="syllabus-icon-circle indigo-variant" aria-hidden="true">
+                                                <i className={prog.icon}></i>
+                                            </div>
+                                            <div className="syllabus-card-title-wrap">
+                                                <div className="syllabus-card-badges">
+                                                    <span className="syllabus-program-badge">M.Tech (WP)</span>
+                                                    <span className="syllabus-dept-badge">{prog.code}</span>
+                                                </div>
+                                                <h3 className="syllabus-card-title">{prog.title}</h3>
+                                                <p className="syllabus-card-subtitle">{prog.duration} &bull; {prog.intake}</p>
+                                            </div>
+                                        </div>
+                                        <p className="syllabus-card-desc">{prog.description}</p>
+                                        <div className="syllabus-downloads-wrap">
+                                            <div className="syllabus-downloads-label">
+                                                <i className="fas fa-file-pdf" aria-hidden="true"></i>
+                                                <span>Flexible Modular Scheme</span>
+                                            </div>
+                                            {prog.semesters.map((sem, sIdx) => (
+                                                <a
+                                                    key={sIdx}
+                                                    href={sem.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="syllabus-download-row"
+                                                    title={`Download ${sem.name} for ${prog.title}`}
+                                                >
+                                                    <div className="syllabus-download-left">
+                                                        <i className="fas fa-file-pdf syllabus-pdf-icon" aria-hidden="true"></i>
+                                                        <span className="syllabus-download-name">{sem.name}</span>
+                                                    </div>
+                                                    <span className="syllabus-download-action">
+                                                        <i className="fas fa-arrow-down" aria-hidden="true"></i> PDF
+                                                    </span>
+                                                </a>
+                                            ))}
+                                        </div>
+                                    </Card>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 4. Diploma in Engineering */}
+                    {showDiploma && (
+                        <div style={{ marginBottom: '56px' }}>
+                            <SectionHeader
+                                eyebrow="POLYTECHNIC STUDIES (3 YEARS)"
+                                title="Diploma in Engineering Syllabi"
+                                subtitle="Practical and technical skill-building programs across 5 foundational engineering disciplines (30 seats each)."
+                                align="left"
+                            />
+                            <div className="syllabus-grid">
+                                {DIPLOMA_SYLLABI.map(prog => (
+                                    <Card key={prog.code} className="syllabus-program-card">
+                                        <div className="syllabus-card-header">
+                                            <div className="syllabus-icon-circle" aria-hidden="true">
+                                                <i className={prog.icon}></i>
+                                            </div>
+                                            <div className="syllabus-card-title-wrap">
+                                                <div className="syllabus-card-badges">
+                                                    <span className="syllabus-program-badge">Diploma</span>
+                                                    <span className="syllabus-dept-badge">{prog.code}</span>
+                                                </div>
+                                                <h3 className="syllabus-card-title">{prog.title}</h3>
+                                                <p className="syllabus-card-subtitle">{prog.duration} &bull; {prog.intake}</p>
+                                            </div>
+                                        </div>
+                                        <p className="syllabus-card-desc">{prog.description}</p>
+                                        <div className="syllabus-downloads-wrap">
+                                            <div className="syllabus-downloads-label">
+                                                <i className="fas fa-file-pdf" aria-hidden="true"></i>
+                                                <span>Curriculum Framework</span>
+                                            </div>
+                                            {prog.semesters.map((sem, sIdx) => (
+                                                <a
+                                                    key={sIdx}
+                                                    href={sem.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="syllabus-download-row"
+                                                    title={`Download ${sem.name} for ${prog.title}`}
+                                                >
+                                                    <div className="syllabus-download-left">
+                                                        <i className="fas fa-file-pdf syllabus-pdf-icon" aria-hidden="true"></i>
+                                                        <span className="syllabus-download-name">{sem.name}</span>
+                                                    </div>
+                                                    <span className="syllabus-download-action">
+                                                        <i className="fas fa-arrow-down" aria-hidden="true"></i> PDF
+                                                    </span>
+                                                </a>
+                                            ))}
+                                        </div>
+                                    </Card>
+                                ))}
+                            </div>
                         </div>
                     )}
                 </div>
             </section>
-
-            {/* Postgraduate Programs (M.Tech) Section */}
-            {showMTech && (
-                <section className="syllabus-mtech-section" aria-labelledby="mtech-heading">
-                    <div className="container">
-                        <SectionHeader
-                            eyebrow="POSTGRADUATE STUDIES"
-                            title="Master of Technology (M.Tech) Syllabi"
-                            subtitle="Advanced engineering curricula, research domains, and specialization schemes authorized by Vikram University Ujjain."
-                            align="left"
-                            id="mtech-heading"
-                        />
-
-                        {/* M.Tech Highlights Banner */}
-                        <Card className="mtech-highlights-card">
-                            <div className="mtech-highlights-inner">
-                                <div className="mtech-highlights-text">
-                                    <h3>Master of Technology Curriculum Architecture</h3>
-                                    <p>
-                                        Our M.Tech programs are designed to provide advanced technical knowledge and research competencies in specialized engineering domains, combining rigorous theory with dissertation research.
-                                    </p>
-                                </div>
-                                <div className="mtech-highlights-pills">
-                                    <div className="mtech-pill-item">
-                                        <i className="fas fa-graduation-cap" aria-hidden="true"></i>
-                                        <span>2-Year Full-Time</span>
-                                    </div>
-                                    <div className="mtech-pill-item">
-                                        <i className="fas fa-microscope" aria-hidden="true"></i>
-                                        <span>Research Focused</span>
-                                    </div>
-                                    <div className="mtech-pill-item">
-                                        <i className="fas fa-industry" aria-hidden="true"></i>
-                                        <span>Industry Aligned</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </Card>
-
-                        {/* M.Tech Programs Grid */}
-                        <div className="syllabus-grid">
-                            {MTECH_SYLLABI.map((prog, pIdx) => (
-                                <Card key={pIdx} className="syllabus-program-card">
-                                    <div className="syllabus-card-header">
-                                        <div className="syllabus-icon-circle indigo-variant" aria-hidden="true">
-                                            <i className={prog.icon}></i>
-                                        </div>
-                                        <div className="syllabus-card-title-wrap">
-                                            <div className="syllabus-card-badges">
-                                                <span className="syllabus-program-badge">M.Tech</span>
-                                                <span className="syllabus-dept-badge">{prog.dept}</span>
-                                            </div>
-                                            <h3 className="syllabus-card-title">{prog.title}</h3>
-                                            <p className="syllabus-card-subtitle">{prog.subtitle}</p>
-                                        </div>
-                                    </div>
-                                    <p className="syllabus-card-desc">{prog.description}</p>
-                                    <div className="syllabus-downloads-wrap">
-                                        <div className="syllabus-downloads-label">
-                                            <i className="fas fa-file-pdf" aria-hidden="true"></i>
-                                            <span>Curriculum PDFs</span>
-                                        </div>
-                                        {prog.semesters.map((sem, sIdx) => (
-                                            <a
-                                                key={sIdx}
-                                                href={sem.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="syllabus-download-row"
-                                                title={`Download ${sem.name} for ${prog.title}`}
-                                            >
-                                                <div className="syllabus-download-left">
-                                                    <i className="fas fa-file-pdf syllabus-pdf-icon" aria-hidden="true"></i>
-                                                    <span className="syllabus-download-name">{sem.name}</span>
-                                                </div>
-                                                <span className="syllabus-download-action">
-                                                    <i className="fas fa-arrow-down" aria-hidden="true"></i> PDF
-                                                </span>
-                                            </a>
-                                        ))}
-                                    </div>
-                                </Card>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-            )}
 
             {/* University Academic Resources Section */}
             <section className="syllabus-resources-section" aria-labelledby="resources-heading">

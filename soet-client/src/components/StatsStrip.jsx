@@ -11,11 +11,11 @@ const STATS_DATA = [
     },
     {
         id: 'prog',
-        target: 11,
+        target: 27,
         suffix: '',
-        label: 'B.Tech & M.Tech Programs',
+        label: 'Approved Academic Programs',
         icon: 'fas fa-book',
-        ariaLabel: '11 academic programs'
+        ariaLabel: '27 academic programs'
     },
     {
         id: 'stud',

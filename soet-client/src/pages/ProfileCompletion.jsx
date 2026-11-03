@@ -87,6 +87,38 @@ export default function ProfileCompletion() {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
+    const handleCourseChange = (e) => {
+        const newCourse = e.target.value;
+        if (submitError) setSubmitError('');
+        const currentBranchObj = branches.find(b => b._id === formData.branch);
+        const branchStillValid = currentBranchObj && currentBranchObj.program === newCourse;
+
+        setFormData(prev => ({
+            ...prev,
+            course: newCourse,
+            branch: branchStillValid ? prev.branch : ''
+        }));
+    };
+
+    const handleBranchChange = (e) => {
+        const branchId = e.target.value;
+        if (submitError) setSubmitError('');
+        const selected = branches.find(b => b._id === branchId);
+        let dept = formData.department;
+        if (selected) {
+            dept = selected.name
+                .replace(/^M\.Tech \(WP\) /, '')
+                .replace(/^M\.Tech /, '')
+                .replace(/^Diploma in /, '');
+        }
+        setFormData(prev => ({
+            ...prev,
+            branch: branchId,
+            course: selected?.program || prev.course,
+            department: dept || prev.department
+        }));
+    };
+
     const handlePhotoChange = (e) => {
         const file = e.target.files && e.target.files[0];
         if (submitError) setSubmitError('');
@@ -273,17 +305,60 @@ export default function ProfileCompletion() {
                         </div>
                         <div className="form-field-group">
                             <label htmlFor="studentCourse" className="form-field-label">
-                                Course <span className="form-field-required" aria-hidden="true">*</span>
+                                Course / Program <span className="form-field-required" aria-hidden="true">*</span>
                             </label>
-                            <input
+                            <select
                                 id="studentCourse"
-                                type="text"
                                 name="course"
                                 value={formData.course}
-                                onChange={handleChange}
+                                onChange={handleCourseChange}
                                 required
-                                className="form-input-control"
-                            />
+                                className={`form-select-control ${!formData.course ? 'is-placeholder' : ''}`}
+                            >
+                                <option value="">Select Program</option>
+                                <option value="B.Tech">B.Tech (Bachelor of Technology)</option>
+                                <option value="M.Tech">M.Tech (Master of Technology)</option>
+                                <option value="M.Tech (Working Professionals)">M.Tech (Working Professionals)</option>
+                                <option value="Diploma">Diploma in Engineering</option>
+                            </select>
+                        </div>
+                        <div className="form-field-group">
+                            <label htmlFor="studentBranch" className="form-field-label">
+                                Branch / Specialization <span className="form-field-required" aria-hidden="true">*</span>
+                            </label>
+                            <select
+                                id="studentBranch"
+                                name="branch"
+                                value={formData.branch}
+                                onChange={handleBranchChange}
+                                required
+                                className={`form-select-control ${!formData.branch ? 'is-placeholder' : ''}`}
+                            >
+                                <option value="">Select Branch</option>
+                                {formData.course ? (
+                                    branches
+                                        .filter(b => b.program === formData.course)
+                                        .map(b => (
+                                            <option key={b._id} value={b._id}>
+                                                {b.name} ({b.code})
+                                            </option>
+                                        ))
+                                ) : (
+                                    ['B.Tech', 'M.Tech', 'M.Tech (Working Professionals)', 'Diploma'].map(prog => {
+                                        const progBranches = branches.filter(b => b.program === prog);
+                                        if (progBranches.length === 0) return null;
+                                        return (
+                                            <optgroup key={prog} label={prog}>
+                                                {progBranches.map(b => (
+                                                    <option key={b._id} value={b._id}>
+                                                        {b.name} ({b.code})
+                                                    </option>
+                                                ))}
+                                            </optgroup>
+                                        );
+                                    })
+                                )}
+                            </select>
                         </div>
                         <div className="form-field-group">
                             <label htmlFor="studentDepartment" className="form-field-label">
@@ -296,28 +371,9 @@ export default function ProfileCompletion() {
                                 value={formData.department}
                                 onChange={handleChange}
                                 required
+                                placeholder="Auto-filled or department name"
                                 className="form-input-control"
                             />
-                        </div>
-                        <div className="form-field-group">
-                            <label htmlFor="studentBranch" className="form-field-label">
-                                Branch <span className="form-field-required" aria-hidden="true">*</span>
-                            </label>
-                            <select
-                                id="studentBranch"
-                                name="branch"
-                                value={formData.branch}
-                                onChange={handleChange}
-                                required
-                                className={`form-select-control ${!formData.branch ? 'is-placeholder' : ''}`}
-                            >
-                                <option value="">Select Branch</option>
-                                {branches.map(b => (
-                                    <option key={b._id} value={b._id}>
-                                        {b.name}
-                                    </option>
-                                ))}
-                            </select>
                         </div>
                         <div className="form-field-group">
                             <label htmlFor="studentSessionBatch" className="form-field-label">
