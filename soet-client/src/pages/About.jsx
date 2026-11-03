@@ -668,7 +668,7 @@ export default function About() {
                             <div className="overview-image-frame">
                                 <img
                                     src="/assets/images/College Pics/College/IMG-20241226-WA0009.jpg"
-                                    alt="SoET Campus - School of Engineering and Technology Vikram University"
+                                    alt="SoET Campus - School of Engineering and Technology, Samrat Vikramaditya University, Ujjain"
                                     loading="lazy"
                                     className="overview-campus-img"
                                 />

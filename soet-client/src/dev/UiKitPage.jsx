@@ -165,7 +165,7 @@ export default function UiKitPage() {
                                 icon="fas fa-briefcase"
                                 value="86.4%"
                                 label="Placement Clearance"
-                                trend="Highest in Vikram University"
+                                trend="Highest in Samrat Vikramaditya University, Ujjain"
                             />
                             <StatCard
                                 icon="fas fa-id-card"
@@ -412,7 +412,7 @@ export default function UiKitPage() {
                             }}>
                                 <DashboardLayout
                                     title="Department Administration Console"
-                                    subtitle="School of Engineering & Technology • Vikram University Ujjain"
+                                    subtitle="School of Engineering & Technology • Samrat Vikramaditya University, Ujjain"
                                     activeKey={demoActiveNav}
                                     navItems={[
                                         { key: 'overview', label: 'Dashboard Overview', icon: 'fas fa-home', onClick: () => setDemoActiveNav('overview') },

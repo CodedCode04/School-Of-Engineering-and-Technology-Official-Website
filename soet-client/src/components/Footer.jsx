@@ -139,7 +139,7 @@ export default function Footer() {
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">
                                     <i className="fas fa-map-marker-alt"></i>
                                 </div>
-                                <span>School of Engineering &amp; Technology (SoET), Vikram University Campus, Ujjain (M.P.) – 456010</span>
+                                <span>School of Engineering &amp; Technology (SoET), Samrat Vikramaditya University Campus, Ujjain (M.P.) – 456010</span>
                             </li>
                             <li>
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">

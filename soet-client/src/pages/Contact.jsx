@@ -149,7 +149,7 @@ export default function Contact() {
                                         <p className="contact-info-details">
                                             School of Engineering &amp; Technology (SoET),<br />
                                             Samrat Vikramaditya Vishwavidyalaya,<br />
-                                            Vikram University Campus, Ujjain (M.P.) – 456010
+                                            Samrat Vikramaditya University Campus, Ujjain (M.P.) – 456010
                                         </p>
                                     </div>
                                 </div>

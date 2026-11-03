@@ -9,7 +9,7 @@ import './auth-layout.css';
  * Specs:
  * - Two-column split on lg and above:
  *   - Left panel: Indigo-950 to Indigo-900 gradient, blueprint grid 4-6%,
- *     Vikram University logo asset, bold "SoET" lockup, full college name in white / cream-200.
+ *     Samrat Vikramaditya University, Ujjain logo asset, bold "SoET" lockup, full college name in white / cream-200.
  *   - Right panel: Cream-50 background, vertically centered form Card (max-width 560px, padding 40px desktop / 24px mobile).
  * - Mobile (< 1024px): Left panel collapses into 72px branded top bar.
  * - Card header: h1 in indigo-900, helper sentence in muted text.

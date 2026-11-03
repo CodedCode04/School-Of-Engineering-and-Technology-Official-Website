@@ -792,7 +792,7 @@ export default function Syllabus() {
                     <SectionHeader
                         eyebrow="ACADEMIC PORTALS"
                         title="University Academic Resources"
-                        subtitle="Direct links to Vikram University examination schedules, academic calendar, ordinances, and grading notifications."
+                        subtitle="Direct links to Samrat Vikramaditya University, Ujjain examination schedules, academic calendar, ordinances, and grading notifications."
                         align="left"
                         id="resources-heading"
                     />

@@ -307,7 +307,7 @@ export default function StudentDashboard() {
                         Digital Student ID Card
                     </h3>
                     <p style={{ margin: 0, fontSize: '13px', color: '#6B7280', lineHeight: 1.5 }}>
-                        View and download your official SoET Vikram University verified student ID card in PDF or JPEG.
+                        View and download your official SoET student ID card verified by Samrat Vikramaditya University, Ujjain, in PDF or JPEG.
                     </p>
                 </div>
 
