@@ -1,33 +1,67 @@
-/* ID Card Container Styles */
-.id-card-container {
-    width: 500px;
-    height: 320px;
-    background-color: #fdf6e3; /* Cream background */
-    border-radius: 10px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    position: relative;
-    margin-bottom: 20px;
-    display: block;
-    visibility: visible;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+/* ==========================================================================
+   ID Card Container & Layout Styles
+   Fixed Aspect Ratio (500px x 320px) CR80 Standard
+   Elements vertically centered between header and footer with optical balance.
+   ========================================================================== */
+
+.id-card-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
+.id-card-viewport {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    margin: 0 auto 10px auto;
+}
+
+.id-card-container {
+    width: 500px !important;
+    height: 320px !important;
+    min-width: 500px !important;
+    max-width: 500px !important;
+    min-height: 320px !important;
+    max-height: 320px !important;
+    background-color: #fdfaf2; /* Elegant ivory cream */
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18), 0 3px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(139, 31, 65, 0.2);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+.id-card-container,
+.id-card-container * {
+    box-sizing: border-box;
+}
+
+/* Watermark */
 .id-card-watermark {
     position: absolute;
-    top: 55%;
+    top: 54%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 250px;
-    height: 250px;
+    width: 220px;
+    height: 220px;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    opacity: 0.1;
+    opacity: 0.07;
     z-index: 0;
+    pointer-events: none;
 }
 
+/* Card Front Structure */
 .card-front {
+    width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -35,207 +69,248 @@
     z-index: 1;
 }
 
+/* Header */
 .card-header {
-    background-color: #8B1F41; /* Maroon color */
-    color: white;
-    padding: 8px;
+    background: linear-gradient(135deg, #7A1736 0%, #8B1F41 60%, #9B244A 100%);
+    color: #ffffff;
+    height: 56px;
+    padding: 0 16px;
     display: flex;
     align-items: center;
-    height: 60px;
-    justify-content: center;
+    justify-content: flex-start;
     position: relative;
+    border-bottom: 2.5px solid #D4AF37; /* University Gold Accent */
+    flex-shrink: 0;
 }
 
 .card-logo {
-    width: 50px;
-    height: 50px;
-    position: absolute;
-    left: 20px;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
 }
 
 .university-info {
+    flex: 1;
     text-align: center;
-    width: 100%;
-    padding-left: 30px;
+    padding-right: 44px; /* Balances 44px logo for mathematical center alignment */
 }
 
 .university-name {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 3px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    line-height: 1.15;
+    margin-bottom: 2px;
+    color: #ffffff;
+    text-transform: uppercase;
 }
 
 .university-school {
-    font-size: 12px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.9px;
+    line-height: 1.1;
+    color: #FFE7A0; /* Warm prestige gold */
+    text-transform: uppercase;
 }
 
+/* Card Content Area */
 .card-content {
-    padding: 15px;
-    flex-grow: 1;
+    flex: 1;
     display: flex;
     flex-direction: column;
-}
-
-.card-title-inline {
-    font-size: 16px;
-    font-weight: bold;
-    text-align: center;
-    padding: 3px 0;
-    color: #1a237e;
-    margin-bottom: 8px;
-    margin-top: -8px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
+    padding: 2px 18px 24px 18px;
     position: relative;
-    left: 0;
+    z-index: 2;
 }
 
+/* Student ID Card Subheader Title - Positioned neatly upward under the header */
+.card-title-inline {
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    color: #1a237e;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 2px auto 10px auto;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid rgba(139, 31, 65, 0.45);
+    display: inline-block;
+    align-self: center;
+    line-height: 1.1;
+}
+
+/* Main Content Flex Row */
 .main-content {
     display: flex;
-    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    margin-top: 2px;
 }
 
+/* Details Section (Left Side) */
 .details-section {
-    flex: 3;
-    padding-right: 15px;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .detail-row {
     display: flex;
-    margin-bottom: 8px;
+    align-items: flex-start;
+    margin-bottom: 4.5px;
+    line-height: 1.25;
+}
+
+.detail-row:last-child {
+    margin-bottom: 0;
 }
 
 .detail-label {
-    font-weight: bold;
-    width: 120px;
-    color: #8B1F41; /* Maroon color matching header */
-    font-size: 14px;
+    width: 108px;
+    min-width: 108px;
+    max-width: 108px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8B1F41;
 }
 
 .detail-separator {
-    margin: 0 3px;
-    color: #333;
-    font-size: 14px;
-    font-weight: bold;
+    width: 10px;
+    text-align: center;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #444444;
+    margin-right: 4px;
 }
 
 .detail-value {
-    font-size: 14px;
-    color: #333;
-    font-weight: bold;
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #111827;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
+/* Right Section (Photo, Validity, Signature) */
 .right-section {
-    flex: 2;
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    gap: 5px;
+    justify-content: center;
 }
 
+/* Validity Badge */
+.validity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.validity-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #1a237e;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.validity-date {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #111827;
+}
+
+/* Student Photo */
 .photo-section {
-    text-align: center;
-    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3px;
 }
 
 .photo-placeholder {
     width: 80px;
-    height: 98px;
-    background-color: #f0f0f0;
+    height: 96px;
+    background-color: #f3f4f6;
     border: 2px solid #8B1F41;
-    border-radius: 22px;
-    margin: 0 auto 0 2px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 10px;
-    color: #777;
     overflow: hidden;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .photo-placeholder img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
-.validity {
+.photo-placeholder span {
     font-size: 10px;
-    color: #333;
-    margin-bottom: 8px;
-    margin-top: -15px;
-    text-align: center;
-    width: 100px;
-    margin-left: auto;
-    margin-right: auto;
-    white-space: nowrap;
-    font-weight: bold;
-    position: relative;
-    left: -5px;
+    font-weight: 700;
+    color: #9ca3af;
+    letter-spacing: 1px;
 }
 
-.validity-label {
-    color: #1a237e;
-    font-weight: bold;
-}
-
-.validity-date {
-    color: #333;
-    font-weight: bold;
-}
-
-.card-footer {
-    background-color: #1a237e; /* Dark blue color */
-    height: 30px;
-    width: 100%;
-    position: absolute;
-    bottom: 0;
-}
-
+/* Signature & Designation */
 .signature-section {
-    width: 50%;
-    text-align: center;
-    padding: 5px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     margin-top: 2px;
 }
 
 .signature-img {
-    width: 60px;
-    height: 20px;
-    margin: 0 auto 3px;
+    height: 21px;
+    max-width: 72px;
+    object-fit: contain;
+    margin: 0 auto 2px auto;
     display: block;
+    filter: contrast(1.15);
 }
 
 .signature-title {
-    font-size: 12px;
+    font-size: 10.5px;
+    font-weight: 800;
     color: #1a237e;
-    font-weight: bold;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    text-align: center;
 }
 
-/* Responsive design */
-@media (max-width: 768px) {
-    .id-card-container {
-        width: 90%;
-        max-width: 500px;
-        height: auto;
-        min-height: 320px;
-    }
-}
-
-@media (max-width: 400px) {
-    .id-card-container {
-        width: 95%;
-        height: auto;
-    }
-    
-    .card-content {
-        flex-direction: column;
-    }
-    
-    .photo-section, .details-section {
-        width: 100%;
-    }
+/* Card Bottom Decorative Footer */
+.card-footer {
+    height: 22px;
+    width: 100%;
+    background: linear-gradient(90deg, #0e1654 0%, #1a237e 50%, #0e1654 100%);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    border-top: 2.5px solid #D4AF37; /* University Gold Accent */
 }

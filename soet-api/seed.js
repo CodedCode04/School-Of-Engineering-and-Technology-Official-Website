@@ -3,28 +3,28 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import User from './src/models/User.js';
 import Branch from './src/models/Branch.js';
+import { APPROVED_COURSES } from './src/constants/approvedPrograms.js';
 
 async function seed() {
   try {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to MongoDB');
 
-    // Create Branches
-    const branches = [
-      { name: 'Computer Science and Engineering', code: 'CSE' },
-      { name: 'Information Technology', code: 'IT' },
-      { name: 'Electronics and Communication Engineering', code: 'ECE' },
-      { name: 'Mechanical Engineering', code: 'Mech' },
-      { name: 'Civil Engineering', code: 'Civil' }
-    ];
-
-    for (const branchData of branches) {
-      const existingBranch = await Branch.findOne({ code: branchData.code });
+    // Create Approved Branches
+    for (const branchData of APPROVED_COURSES) {
+      const existingBranch = await Branch.findOne({ 
+        $or: [{ code: branchData.code }, { name: branchData.name }] 
+      });
       if (!existingBranch) {
         await Branch.create(branchData);
-        console.log(`Created branch: ${branchData.code}`);
+        console.log(`Created branch: ${branchData.name} (${branchData.code})`);
       } else {
-        console.log(`Branch already exists: ${branchData.code}`);
+        existingBranch.name = branchData.name;
+        existingBranch.code = branchData.code;
+        existingBranch.program = branchData.program;
+        existingBranch.intake = branchData.intake;
+        existingBranch.duration = branchData.duration;
+        await existingBranch.save();
       }
     }
 

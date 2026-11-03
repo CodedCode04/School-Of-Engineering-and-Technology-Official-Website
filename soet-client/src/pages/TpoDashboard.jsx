@@ -273,7 +273,17 @@ export default function TpoDashboard() {
                             style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }}
                         >
                             <option value="">All Branches</option>
-                            {branches.map(b => <option key={b._id} value={b._id}>{b.name}</option>)}
+                            {['B.Tech', 'M.Tech', 'M.Tech (Working Professionals)', 'Diploma'].map(prog => {
+                                const group = branches.filter(b => b.program === prog);
+                                if (group.length === 0) return null;
+                                return (
+                                    <optgroup key={prog} label={prog}>
+                                        {group.map(b => (
+                                            <option key={b._id} value={b._id}>{b.name} ({b.code})</option>
+                                        ))}
+                                    </optgroup>
+                                );
+                            })}
                         </select>
                     </div>
 
