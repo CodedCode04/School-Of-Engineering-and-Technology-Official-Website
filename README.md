@@ -77,6 +77,18 @@ HTTPS client origins, and the active Cloudinary/Supabase configuration. The
 local development `.env` is intentionally allowed to use development-only
 settings and is not a production deployment configuration.
 
+To securely provision the production Admin, HOD, and TPO accounts, set
+`PROVISION_ADMIN_EMAIL`, `PROVISION_ADMIN_PASSWORD`,
+`PROVISION_HOD_EMAIL`, `PROVISION_HOD_PASSWORD`,
+`PROVISION_HOD_BRANCH_CODE`, `PROVISION_TPO_EMAIL`, and
+`PROVISION_TPO_PASSWORD` in a private environment, then run:
+
+```bash
+npm run provision:production-roles
+```
+
+The command does not create fixed student, teacher, or alumni accounts.
+
 ### 2. Frontend (React)
 
 ```bash

@@ -9,7 +9,9 @@ const required = [
     'PROVISION_ADMIN_PASSWORD',
     'PROVISION_HOD_EMAIL',
     'PROVISION_HOD_PASSWORD',
-    'PROVISION_HOD_BRANCH_CODE'
+    'PROVISION_HOD_BRANCH_CODE',
+    'PROVISION_TPO_EMAIL',
+    'PROVISION_TPO_PASSWORD'
 ];
 
 const missing = required.filter((name) => !process.env[name]?.trim());
@@ -48,6 +50,7 @@ const upsertRole = async ({ email, password, role, branch }) => {
 try {
     validatePassword('PROVISION_ADMIN_PASSWORD');
     validatePassword('PROVISION_HOD_PASSWORD');
+    validatePassword('PROVISION_TPO_PASSWORD');
 
     await mongoose.connect(process.env.MONGODB_URI);
     const branch = await Branch.findOne({ code: process.env.PROVISION_HOD_BRANCH_CODE });
@@ -66,8 +69,13 @@ try {
         role: 'hod',
         branch: branch._id
     });
+    await upsertRole({
+        email: process.env.PROVISION_TPO_EMAIL,
+        password: process.env.PROVISION_TPO_PASSWORD,
+        role: 'tpo'
+    });
 
-    console.log('Production Admin and HOD accounts provisioned successfully.');
+    console.log('Production Admin, HOD, and TPO accounts provisioned successfully.');
 } catch (error) {
     console.error(`Role provisioning failed: ${error.message}`);
     process.exitCode = 1;
