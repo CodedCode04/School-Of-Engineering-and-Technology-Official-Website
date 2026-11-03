@@ -5,24 +5,25 @@ import {
     createMentorshipRequest, getMentorshipRequests, updateMentorshipRequest,
     getSuccessStories, createSuccessStory, updateSuccessStoryStatus
 } from '../controllers/alumni.controller.js';
-import { authenticate, authorize, requireApproved } from '../middleware/auth.js';
+import { authenticate, authorize, requireApproved, optionalAuth } from '../middleware/auth.js';
 import multer from 'multer';
-import path from 'path';
-import fs from 'fs';
 
 const router = express.Router();
 
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        const dir = 'uploads/alumni';
-        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-        cb(null, dir);
-    },
-    filename: (req, file, cb) => {
-        cb(null, Date.now() + path.extname(file.originalname));
+const imageFileFilter = (req, file, cb) => {
+    const allowed = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    if (allowed.includes(file.mimetype)) {
+        return cb(null, true);
     }
+    return cb(new Error('Only JPG, PNG, GIF, and WebP images are allowed'), false);
+};
+
+// Memory storage — photos uploaded directly to Supabase by the controller
+const upload = multer({
+    storage: multer.memoryStorage(),
+    fileFilter: imageFileFilter,
+    limits: { fileSize: 5 * 1024 * 1024 } // 5 MB
 });
-const upload = multer({ storage });
 
 // Profile
 router.get('/profile', authenticate, getProfile);
@@ -42,7 +43,7 @@ router.post('/mentorship', authenticate, authorize('student'), requireApproved, 
 router.put('/mentorship/:id', authenticate, authorize('alumni'), requireApproved, updateMentorshipRequest);
 
 // Success Stories
-router.get('/stories', getSuccessStories);                                              // public: shows published only
+router.get('/stories', optionalAuth, getSuccessStories);   // public (optionalAuth for admin role-check)
 router.post('/stories', authenticate, authorize('alumni'), requireApproved, createSuccessStory);
 router.put('/stories/:id/status', authenticate, authorize('admin'), updateSuccessStoryStatus);
 

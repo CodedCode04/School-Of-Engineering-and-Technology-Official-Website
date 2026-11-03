@@ -1,12 +1,20 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import axios from 'axios';
 import { Turnstile } from '@marsidev/react-turnstile';
 import PageBanner from '../components/PageBanner';
 import Card from '../components/Card';
 import Button from '../components/Button';
+import { getAnnouncements } from '../services/announcement.service.js';
+import { publicApi } from '../services/api.js';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const resolveAssetUrl = (value) => {
+    if (!value || value === '#' || /^(https?:|data:|blob:)/i.test(value)) {
+        return value;
+    }
+
+    const apiOrigin = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '');
+    return apiOrigin ? `${apiOrigin}${value.startsWith('/') ? value : `/${value}`}` : value;
+};
 
 const BREADCRUMBS = [
     { label: 'Home', to: '/' },
@@ -33,7 +41,7 @@ export default function Announcements() {
         setIsFetching(true);
         setFetchError(null);
         try {
-            const res = await axios.get(`${API_URL}/api/announcements`);
+            const res = await getAnnouncements();
             setAnnouncements(res.data?.data || []);
         } catch (error) {
             console.error('Failed to load announcements', error);
@@ -85,7 +93,7 @@ export default function Announcements() {
 
     const submitWithRetry = async (payload, retryCount = 1) => {
         try {
-            return await axios.post(`${API_URL}/api/newsletter`, payload, {
+            return await publicApi.post('/newsletter', payload, {
                 timeout: 10000
             });
         } catch (error) {
@@ -339,7 +347,7 @@ export default function Announcements() {
 
                                             {item.coverImage && (
                                                 <img 
-                                                    src={`${API_URL}${item.coverImage}`} 
+                                                    src={resolveAssetUrl(item.coverImage)} 
                                                     alt={item.title} 
                                                     style={{ maxWidth: '100%', height: '180px', objectFit: 'cover', marginTop: '12px', borderRadius: '8px' }} 
                                                 />
@@ -350,7 +358,7 @@ export default function Announcements() {
                                         {item.attachments && item.attachments.length > 0 && (
                                             <div className="announcement-actions-wrap">
                                                 {item.attachments.map((att, idx) => {
-                                                    const fileHref = att.url?.startsWith('http') || att.url === '#' ? att.url : `${API_URL}${att.url}`;
+                                                    const fileHref = resolveAssetUrl(att.url);
                                                     return (
                                                         <Button
                                                             key={idx}

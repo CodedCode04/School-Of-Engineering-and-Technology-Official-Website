@@ -66,12 +66,23 @@ cp .env.example .env     # fill in your values
 npm run dev              # starts on http://localhost:5000
 ```
 
+Before a production release, configure the secrets in Render and run:
+
+```bash
+npm run validate:production
+```
+
+This check requires a real MongoDB URI, a unique production JWT secret, exact
+HTTPS client origins, and the active Cloudinary/Supabase configuration. The
+local development `.env` is intentionally allowed to use development-only
+settings and is not a production deployment configuration.
+
 ### 2. Frontend (React)
 
 ```bash
 cd soet-client
 npm install
-cp .env.example .env     # set VITE_API_URL
+cp .env.example .env     # set VITE_API_BASE_URL
 npm run dev              # starts on http://localhost:5173
 ```
 
@@ -89,17 +100,20 @@ npm run dev              # starts on http://localhost:5173
 | `JWT_EXPIRES_IN` | No | Token expiry (default `7d`) |
 | `FRONTEND_URL` | No | Allowed CORS origin (default `http://localhost:5173`) |
 | `NODE_ENV` | No | `development` or `production` |
-| `R2_ACCOUNT_ID` | No | Cloudflare R2 account ID (production uploads) |
-| `R2_ACCESS_KEY_ID` | No | Cloudflare R2 key ID |
-| `R2_SECRET_ACCESS_KEY` | No | Cloudflare R2 secret |
-| `R2_BUCKET_NAME` | No | R2 bucket name |
-| `CLOUDFLARE_TURNSTILE_SECRET` | No | Turnstile secret key (form bot protection) |
+| `CLIENT_ORIGINS` | **Yes** | Comma-separated allowed frontend origins |
+| `CLOUDINARY_CLOUD_NAME` | **Yes** | Cloudinary cloud name |
+| `CLOUDINARY_API_KEY` | **Yes** | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | **Yes** | Cloudinary API secret |
+| `SUPABASE_URL` | **Yes** | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | **Yes** | Server-only Supabase service-role key |
+| `SUPABASE_BUCKET` | **Yes** | Public Supabase Storage bucket |
+| `TURNSTILE_SECRET_KEY` | No | Turnstile secret key (form bot protection) |
 
 ### `soet-client/.env`
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `VITE_API_URL` | No | Backend base URL (default `http://localhost:5000`) |
+| `VITE_API_BASE_URL` | **Yes in production** | Backend base URL (default `http://localhost:5000`) |
 | `VITE_TURNSTILE_SITE_KEY` | No | Cloudflare Turnstile site key |
 
 ---
@@ -147,7 +161,6 @@ Authorization: Bearer <jwt_token>
 | DELETE | `/admin/users/:id` | 🔐 Admin | Delete user |
 | POST | `/admin/users/tpo` | 🔐 Admin | Create a TPO account |
 | GET | `/admin/enquiries` | 🔐 Admin | View contact form submissions |
-| POST | `/admin/uploads/presign` | 🔐 Admin | Get R2 presigned upload URL |
 
 ### Branches
 | Method | Path | Auth | Description |
@@ -320,7 +333,7 @@ See [TEST_CHECKLIST.md](./TEST_CHECKLIST.md) for the full manual test plan cover
 
 1. Build command: `npm run build`
 2. Output directory: `dist`
-3. Set `VITE_API_URL` environment variable to Render backend URL
+3. Set `VITE_API_BASE_URL` environment variable to the Render backend URL
 
 ---
 

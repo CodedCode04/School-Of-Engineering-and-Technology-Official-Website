@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import morgan from 'morgan';
+import cookieParser from 'cookie-parser';
 import { corsOptions } from './config/cors.js';
 import routes from './routes/index.js';
 
@@ -19,6 +20,9 @@ app.use(cors(corsOptions));
 
 // HTTP Logging
 app.use(morgan('combined'));
+
+// Cookie Parser
+app.use(cookieParser());
 
 // Body parser with 1mb limit
 app.use(express.json({ limit: '1mb' }));
@@ -51,6 +55,16 @@ app.use('/api', (req, res, next) => {
     next();
 });
 
+// Root API info endpoint
+app.get('/', (req, res) => {
+    res.json({
+        message: 'SOET Backend API is running',
+        health: '/health',
+        api: '/api',
+        frontend: 'http://localhost:5173'
+    });
+});
+
 // Health check endpoint
 app.get('/health', (req, res) => {
     res.json({
@@ -60,8 +74,11 @@ app.get('/health', (req, res) => {
     });
 });
 
-// Serve static uploads
+// Serve static uploads — two directories:
+// /uploads → profiles, syllabus, chat files
+// public/uploads → announcement cover images & attachments
 app.use('/uploads', express.static('uploads'));
+app.use('/uploads', express.static('public/uploads'));
 
 // API Routes
 app.use('/api', routes);
@@ -81,6 +98,9 @@ app.use((err, req, res, next) => {
     }
 
     const statusCode = err.statusCode || 500;
+    if (err.name === 'CastError') {
+        return res.status(400).json({ error: 'Invalid resource identifier' });
+    }
     const response = {
         error: statusCode === 500 ? 'Internal Server Error' : err.message
     };

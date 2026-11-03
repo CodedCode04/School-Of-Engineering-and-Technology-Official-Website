@@ -1,5 +1,5 @@
 import Notice from '../models/Notice.js';
-import { deleteObject } from '../services/r2.service.js';
+import { deleteFile } from '../services/supabase.service.js';
 
 export const getNotices = async (req, res, next) => {
     try {
@@ -78,7 +78,7 @@ export const deleteNotice = async (req, res, next) => {
         if (!notice) return res.status(404).json({ error: 'Notice not found' });
 
         if (notice.attachmentKey) {
-            await deleteObject(notice.attachmentKey).catch(err => console.error('R2 Delete Error:', err));
+            await deleteFile(notice.attachmentKey).catch(err => console.error('Supabase Delete Error:', err));
         }
 
         await notice.deleteOne();

@@ -3,6 +3,7 @@ import JobReferral from '../models/JobReferral.js';
 import MentorshipRequest from '../models/MentorshipRequest.js';
 import SuccessStory from '../models/SuccessStory.js';
 import Notification from '../models/Notification.js';
+import { uploadImage } from '../services/cloudinary.service.js';
 
 // ---- Alumni Profile ----
 export const getProfile = async (req, res, next) => {
@@ -19,9 +20,11 @@ export const submitProfile = async (req, res, next) => {
     try {
         const { enrollmentNo, branch, passingYear, company, role, location, email, phone, linkedin } = req.body;
 
-        let photoPath = '';
+        // Upload photo to Cloudinary
+        let photoUrl = '';
         if (req.file) {
-            photoPath = '/' + req.file.path.replace(/\\/g, '/');
+            const { url } = await uploadImage(req.file, 'alumni');
+            photoUrl = url;
         }
 
         const existingProfile = await AlumniProfile.findOne({ user: req.user._id });
@@ -36,7 +39,7 @@ export const submitProfile = async (req, res, next) => {
             existingProfile.email = email;
             existingProfile.phone = phone;
             existingProfile.linkedin = linkedin;
-            if (photoPath) existingProfile.photo = photoPath;
+            if (photoUrl) existingProfile.photo = photoUrl;
             await existingProfile.save();
             return res.json({ message: 'Profile updated successfully', profile: existingProfile });
         }
@@ -44,7 +47,7 @@ export const submitProfile = async (req, res, next) => {
         const newProfile = await AlumniProfile.create({
             user: req.user._id,
             enrollmentNo, branch, passingYear, company, role, location, email, phone, linkedin,
-            photo: photoPath
+            photo: photoUrl
         });
         res.status(201).json({ message: 'Profile submitted successfully', profile: newProfile });
     } catch (error) {

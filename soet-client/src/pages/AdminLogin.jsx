@@ -19,7 +19,7 @@ export default function AdminLogin() {
 
     const submitWithRetry = async (payload, retryCount = 1) => {
         try {
-            return await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/login`, payload, {
+            return await axios.post(`${import.meta.env.VITE_API_BASE_URL || ''}/api/admin/login`, payload, {
                 timeout: 10000
             });
         } catch (error) {
@@ -148,4 +148,3 @@ export default function AdminLogin() {
         </>
     );
 }
-

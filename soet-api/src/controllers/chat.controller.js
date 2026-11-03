@@ -1,6 +1,7 @@
 import ChatRoom from '../models/ChatRoom.js';
 import Message from '../models/Message.js';
 import StudentProfile from '../models/StudentProfile.js';
+import { getPagination } from '../utils/pagination.js';
 
 export const canAccessRoom = async (user, room) => {
     if (!user) return false;
@@ -99,7 +100,7 @@ export const getRooms = async (req, res, next) => {
 export const getMessages = async (req, res, next) => {
     try {
         const { roomId } = req.params;
-        const { page = 1, limit = 50 } = req.query;
+        const { page, limit, skip } = getPagination(req.query, 50);
         
         const room = await ChatRoom.findById(roomId);
         if (!room) return res.status(404).json({ error: 'Room not found' });
@@ -108,11 +109,10 @@ export const getMessages = async (req, res, next) => {
             return res.status(403).json({ error: 'Access denied to this room' });
         }
         
-        const skip = (parseInt(page) - 1) * parseInt(limit);
         const messages = await Message.find({ room: roomId })
             .sort({ createdAt: -1 })
             .skip(skip)
-            .limit(parseInt(limit))
+            .limit(limit)
             .populate('sender', 'name role');
             
         res.json(messages.reverse());
@@ -181,6 +181,16 @@ export const deleteMessage = async (req, res, next) => {
         
         message.deleted = true;
         await message.save();
+
+        try {
+            const socketModule = await import('../socket.js');
+            const ioInstance = socketModule.getIO();
+            ioInstance.to(message.room.toString()).emit('message_deleted', {
+                messageId: message._id.toString()
+            });
+        } catch (error) {
+            console.error('Socket delete emit error:', error.message);
+        }
         
         res.json({ message: 'Deleted' });
     } catch (error) {

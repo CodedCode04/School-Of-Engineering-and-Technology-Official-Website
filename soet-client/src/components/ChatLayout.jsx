@@ -48,15 +48,14 @@ export default function ChatLayout() {
 
     // Setup Socket connection once per token
     useEffect(() => {
-        const currentToken = token || localStorage.getItem('token');
-        if (!currentToken) return;
+        if (!user) return;
 
         const socketUrl = import.meta.env.VITE_API_BASE_URL ||
-                          import.meta.env.VITE_API_URL ||
                           (window.location.port === '5173' ? 'http://localhost:5000' : window.location.origin);
 
         const newSocket = io(socketUrl, {
-            auth: { token: currentToken },
+            auth: token ? { token } : {},
+            withCredentials: true,
             transports: ['websocket', 'polling']
         });
 
@@ -77,6 +76,12 @@ export default function ChatLayout() {
             }
         });
 
+        newSocket.on('message_deleted', ({ messageId }) => {
+            setMessages(prev => prev.map(message =>
+                message._id === messageId ? { ...message, deleted: true } : message
+            ));
+        });
+
         newSocket.on('chat_error', (err) => {
             toast.error(err.message + (err.reason ? `: ${err.reason}` : ''));
         });
@@ -86,7 +91,7 @@ export default function ChatLayout() {
         return () => {
             newSocket.disconnect();
         };
-    }, [token]);
+    }, [token, user]);
 
     // Handle joining room and loading messages when activeRoom changes
     useEffect(() => {

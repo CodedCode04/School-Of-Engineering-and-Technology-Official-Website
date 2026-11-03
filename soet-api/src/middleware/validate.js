@@ -9,7 +9,7 @@ export const validate = (schema) => (req, res, next) => {
     } catch (error) {
         return res.status(400).json({
             error: 'Validation Error',
-            details: error.errors
+            details: error.issues || error.errors || [{ message: 'Invalid request' }]
         });
     }
 };

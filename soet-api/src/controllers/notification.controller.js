@@ -1,5 +1,6 @@
 import Notification from '../models/Notification.js';
 import { getIO } from '../socket.js';
+import { getPagination } from '../utils/pagination.js';
 
 export const createNotification = async (req, res, next) => {
     try {
@@ -11,9 +12,13 @@ export const createNotification = async (req, res, next) => {
             return res.status(403).json({ error: 'You are not authorized to send notifications' });
         }
 
-        // Additional validation
-        if (role === 'hod' && target.scope === 'branch' && target.branch !== req.user.branch?.toString()) {
-            return res.status(403).json({ error: 'HOD can only target their own branch' });
+        // Normalize branch identifiers: extract ObjectId string from populated object if needed
+        if (role === 'hod' && target.scope === 'branch') {
+            const targetBranchId = target.branch?._id?.toString() || target.branch?.toString();
+            const userBranchId   = req.user.branch?._id?.toString() || req.user.branch?.toString();
+            if (!targetBranchId || targetBranchId !== userBranchId) {
+                return res.status(403).json({ error: 'HOD can only target their own branch' });
+            }
         }
         if (role === 'tpo' && !['all', 'branch', 'role', 'user'].includes(target.scope)) {
             // TPO can target students usually, but we allow them depending on the UI
@@ -51,7 +56,8 @@ export const createNotification = async (req, res, next) => {
 
 export const getNotifications = async (req, res, next) => {
     try {
-        const { unread, page = 1, limit = 20 } = req.query;
+        const { unread } = req.query;
+        const { page, limit, skip } = getPagination(req.query, 20);
 
         const query = {
             $or: [
@@ -69,12 +75,10 @@ export const getNotifications = async (req, res, next) => {
             query.readBy = { $ne: req.user._id };
         }
 
-        const skip = (parseInt(page) - 1) * parseInt(limit);
-
         const notifications = await Notification.find(query)
             .sort({ createdAt: -1 })
             .skip(skip)
-            .limit(parseInt(limit))
+            .limit(limit)
             .populate('sender', 'name role');
 
         const total = await Notification.countDocuments(query);
@@ -92,7 +96,20 @@ export const getNotifications = async (req, res, next) => {
 
 export const markRead = async (req, res, next) => {
     try {
-        const notification = await Notification.findById(req.params.id);
+        const recipientScopes = [
+            { 'target.scope': 'all' },
+            { 'target.scope': 'role', 'target.role': req.user.role },
+            { 'target.scope': 'user', 'target.user': req.user._id }
+        ];
+
+        if (req.user.branch) {
+            recipientScopes.push({ 'target.scope': 'branch', 'target.branch': req.user.branch });
+        }
+
+        const notification = await Notification.findOne({
+            _id: req.params.id,
+            $or: recipientScopes
+        });
         if (!notification) return res.status(404).json({ error: 'Notification not found' });
 
         if (!notification.readBy.includes(req.user._id)) {

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 const AlumniProfileCompletion = ({ onComplete }) => {
     const { user, api } = useAuth();
@@ -143,7 +144,7 @@ const AlumniProfileCompletion = ({ onComplete }) => {
                             </label>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                                 {photoPreview && (
-                                    <img src={photoPreview.startsWith('blob:') ? photoPreview : `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${photoPreview}`}
+                                    <img src={resolveAssetUrl(photoPreview)}
                                         alt="Preview"
                                         style={{ width: '70px', height: '70px', objectFit: 'cover', borderRadius: '50%', border: '2px solid #003366' }}
                                     />

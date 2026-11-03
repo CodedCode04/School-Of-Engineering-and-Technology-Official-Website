@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import { getRoleNavItems } from '../utils/dashboardNav';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 export default function StudentDashboard() {
     const { api, user } = useAuth();
@@ -124,7 +125,7 @@ export default function StudentDashboard() {
                     >
                         {profile?.photo ? (
                             <img
-                                src={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${profile.photo}`}
+                                src={resolveAssetUrl(profile.photo)}
                                 alt={profile.name}
                                 style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }}
                             />
