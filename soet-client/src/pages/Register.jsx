@@ -37,9 +37,13 @@ export default function Register() {
         const fetchBranches = async () => {
             try {
                 const res = await publicApi.get('/branches');
+                if (!Array.isArray(res.data)) {
+                    throw new Error('Branches response was not a list');
+                }
                 setBranches(res.data);
             } catch (error) {
-                console.error('Failed to fetch branches');
+                console.error('Failed to fetch branches', error);
+                setBranches([]);
             }
         };
         fetchBranches();
