@@ -57,11 +57,16 @@ app.use('/api', (req, res, next) => {
 
 // Root API info endpoint
 app.get('/', (req, res) => {
+    const frontend = process.env.CLIENT_ORIGINS
+        ?.split(',')
+        .map(origin => origin.trim())
+        .find(Boolean);
+
     res.json({
         message: 'SOET Backend API is running',
         health: '/health',
         api: '/api',
-        frontend: 'http://localhost:5173'
+        frontend: frontend || null
     });
 });
 
