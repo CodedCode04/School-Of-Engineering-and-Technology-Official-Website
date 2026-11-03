@@ -159,7 +159,7 @@ export default function Header() {
                         </ul>
                         <div className="nav-actions">
                             <Button
-                                href="https://vikram.mponline.gov.in/Portal/Services/VIKRAM/Entrance/UTD/Admission_Entrance_Form.aspx"
+                                href="https://dte.mponline.gov.in/portal/services/onlinecounselling/counshomepage/home.aspx"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 variant="primary"
@@ -258,7 +258,7 @@ export default function Header() {
 
                 <div className="mobile-drawer-footer">
                     <Button
-                        href="https://vikram.mponline.gov.in/Portal/Services/VIKRAM/Entrance/UTD/Admission_Entrance_Form.aspx"
+                        href="https://dte.mponline.gov.in/portal/services/onlinecounselling/counshomepage/home.aspx"
                         target="_blank"
                         rel="noopener noreferrer"
                         variant="primary"

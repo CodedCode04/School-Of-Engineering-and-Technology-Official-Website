@@ -45,18 +45,38 @@ export default function Footer() {
                                 loading="lazy"
                             />
                             <div className="footer-brand-divider" aria-hidden="true"></div>
-                            <img 
-                                src="/assets/images/Code_D_Code Logo.png" 
-                                alt="Code_d_Code Society Logo" 
-                                className="footer-brand-logo"
-                                loading="lazy"
-                            />
+                            <a href="https://www.codedcode.tech/society" target="_blank" rel="noopener noreferrer" title="Code_d_Code Society">
+                                <img 
+                                    src="/assets/images/Code_D_Code Logo.png" 
+                                    alt="Code_d_Code Society Logo" 
+                                    className="footer-brand-logo"
+                                    loading="lazy"
+                                />
+                            </a>
                         </div>
                         <h3 className="footer-brand-heading">School of Engineering &amp; Technology</h3>
                         <p className="footer-brand-desc">
                             Samrat Vikramaditya Vishwavidyalaya, Ujjain. Premier engineering institution committed to technical excellence, research, and holistic student development.
                         </p>
                         <div className="footer-social-links" aria-label="Official Social Media Links">
+                            <a 
+                                href="https://www.instagram.com/soet.vikram/?hl=en" 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                aria-label="Instagram (opens in new tab)"
+                                className="footer-social-btn"
+                            >
+                                <i className="fab fa-instagram" aria-hidden="true"></i>
+                            </a>
+                            <a 
+                                href="https://www.youtube.com/@SoETVikramUniversity" 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                aria-label="YouTube (opens in new tab)"
+                                className="footer-social-btn"
+                            >
+                                <i className="fab fa-youtube" aria-hidden="true"></i>
+                            </a>
                             <a 
                                 href="https://www.facebook.com/share/12J7Pi4TL3T/" 
                                 target="_blank" 
@@ -93,7 +113,7 @@ export default function Footer() {
                         <ul className="footer-nav-list">
                             <li><Link to="/about">About Us</Link></li>
                             <li><Link to="/academics">Academic Programs</Link></li>
-                            <li><a href="https://vikram.mponline.gov.in/" target="_blank" rel="noopener noreferrer">Admissions <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
+                            <li><a href="https://dte.mponline.gov.in/portal/services/onlinecounselling/counshomepage/home.aspx" target="_blank" rel="noopener noreferrer">Admissions (DTE MP) <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
                             <li><Link to="/facilities">Facilities</Link></li>
                             <li><Link to="/activities">Training &amp; Placement</Link></li>
                         </ul>
@@ -104,10 +124,10 @@ export default function Footer() {
                         <h4 className="footer-col-title">Important Links</h4>
                         <ul className="footer-nav-list">
                             <li><a href="https://vikramuniv.ac.in/" target="_blank" rel="noopener noreferrer">University Portal <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
-                            <li><a href="https://vikram.mponline.gov.in/" target="_blank" rel="noopener noreferrer">Online Fee Payment <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
-                            <li><a href="https://vikramuniv.ac.in/results/" target="_blank" rel="noopener noreferrer">Examination Results <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
+                            <li><a href="https://vikram.mponline.gov.in/Portal/Services/VIKRAM/Semfee/SemFeeSubmissionUTD.aspx" target="_blank" rel="noopener noreferrer">Semester Fee Payment <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
+                            <li><a href="https://btechresults.vikramuniv.ac.in/public/index.php" target="_blank" rel="noopener noreferrer">Examination Results <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
                             <li><a href="https://vikramuniv.ac.in/academic-calendar/" target="_blank" rel="noopener noreferrer">Academic Calendar <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
-                            <li><a href="https://www.aicte-india.org/" target="_blank" rel="noopener noreferrer">AICTE Approvals <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
+                            <li><a href="https://www.aicte.gov.in/" target="_blank" rel="noopener noreferrer">AICTE Official Portal <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
                         </ul>
                     </div>
 
@@ -149,7 +169,7 @@ export default function Footer() {
                         &copy; 2026 School of Engineering &amp; Technology, SVVU Ujjain. All rights reserved.
                     </p>
                     <div className="footer-credit">
-                        <a href="https://www.codedcode.tech" target="_blank" rel="noopener noreferrer" className="footer-credit-link">
+                        <a href="https://www.codedcode.tech/society" target="_blank" rel="noopener noreferrer" className="footer-credit-link">
                             Crafted with care by <span className="footer-credit-highlight">Code_d_Code Society</span>
                         </a>
                     </div>

@@ -477,7 +477,7 @@ export default function Contact() {
                     <div className="contact-actions-grid">
                         <Card
                             as="a"
-                            href="https://vikram.mponline.gov.in/"
+                            href="https://vikram.mponline.gov.in/Portal/Services/VIKRAM/Semfee/SemFeeSubmissionUTD.aspx"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="contact-action-card contact-action-card-featured"
@@ -690,13 +690,13 @@ export default function Contact() {
                             </div>
                         </Card>
 
-                        {/* Chemical Engineering */}
+                        {/* Agricultural Engineering */}
                         <Card className="contact-dept-card">
                             <div className="contact-dept-header">
                                 <div className="contact-dept-icon-circle" aria-hidden="true">
-                                    <i className="fas fa-industry"></i>
+                                    <i className="fas fa-seedling"></i>
                                 </div>
-                                <h3 className="contact-dept-title">Chemical Engineering</h3>
+                                <h3 className="contact-dept-title">Agricultural Engineering</h3>
                             </div>
                             <div className="contact-dept-list">
                                 <div className="contact-dept-hod">
@@ -709,7 +709,7 @@ export default function Contact() {
                                 </div>
                                 <div className="contact-dept-row">
                                     <i className="fas fa-envelope contact-dept-icon" aria-hidden="true"></i>
-                                    <a href="mailto:che.hod@vikramuniv.ac.in" className="contact-link">che.hod@vikramuniv.ac.in</a>
+                                    <a href="mailto:ag.hod@vikramuniv.ac.in" className="contact-link">ag.hod@vikramuniv.ac.in</a>
                                 </div>
                             </div>
                         </Card>
