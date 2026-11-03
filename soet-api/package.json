@@ -10,6 +10,7 @@
     "seed": "node scripts/seed-branches-admin.js",
     "seed:chat": "node scripts/seed-chat-rooms.js",
     "seed:test": "node scripts/seed-test-accounts.js",
+    "provision:production-roles": "node scripts/provision-production-roles.js",
     "seed:students": "node scripts/seed-students.js"
   },
   "keywords": [],
