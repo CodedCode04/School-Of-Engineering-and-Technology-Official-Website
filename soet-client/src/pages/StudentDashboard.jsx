@@ -744,7 +744,7 @@ export default function StudentDashboard() {
                                 Explore All Department Curricula & Programs
                             </h3>
                             <p style={{ margin: 0, fontSize: '13px', color: '#6B7280' }}>
-                                Browse schemes, syllabi and reference materials across all approved university programs
+                                Browse schemes, syllabus and reference materials across all approved university programs
                             </p>
                         </div>
 
@@ -802,7 +802,7 @@ export default function StudentDashboard() {
                     {dynamicSyllabi.length > 0 && (
                         <div style={{ background: '#EEF2FF', borderRadius: '12px', padding: '16px 20px', border: '1px solid #C7D2FE', marginBottom: '20px' }}>
                             <div style={{ fontWeight: 700, color: '#312E81', fontSize: '14px', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                <i className="fas fa-cloud-download-alt" style={{ color: '#4F46E5' }}></i> Recently Uploaded Department Notes & Syllabi
+                                <i className="fas fa-cloud-download-alt" style={{ color: '#4F46E5' }}></i> Recently Uploaded Department Notes & Syllabus
                             </div>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '10px' }}>
                                 {dynamicSyllabi.map((item, idx) => (
@@ -833,7 +833,7 @@ export default function StudentDashboard() {
                         </div>
                     )}
 
-                    {/* Syllabi Cards Grid */}
+                    {/* Syllabus Cards Grid */}
                     <div style={{
                         display: 'grid',
                         gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',

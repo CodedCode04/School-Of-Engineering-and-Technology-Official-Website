@@ -6,7 +6,7 @@
  */
 
 /**
- * Fetch syllabi, optionally filtered by branch and semester.
+ * Fetch syllabus records, optionally filtered by branch and semester.
  * @param {import('axios').AxiosInstance} api
  * @param {{ branch?: string, semester?: number, subjectCode?: string }} [params]
  */
