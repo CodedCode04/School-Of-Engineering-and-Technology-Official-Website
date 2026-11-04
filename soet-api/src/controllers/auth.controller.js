@@ -54,13 +54,13 @@ export const login = async (req, res, next) => {
         const token = jwt.sign(
             { id: user._id, email: user.email, role: user.role, name: user.name },
             process.env.JWT_SECRET,
-            { expiresIn: '1h' }
+            { expiresIn: '30d' }
         );
 
         const refreshToken = jwt.sign(
             { id: user._id, name: user.name, role: user.role },
             process.env.JWT_SECRET,
-            { expiresIn: '7d' }
+            { expiresIn: '30d' }
         );
 
         const isProduction = process.env.NODE_ENV === 'production';
@@ -70,8 +70,8 @@ export const login = async (req, res, next) => {
             sameSite: isProduction ? 'none' : 'lax'
         };
 
-        res.cookie('refreshToken', refreshToken, { ...cookieOptions, maxAge: 7 * 24 * 60 * 60 * 1000 });
-        res.cookie('accessToken', token, { ...cookieOptions, maxAge: 60 * 60 * 1000 });
+        res.cookie('refreshToken', refreshToken, { ...cookieOptions, maxAge: 30 * 24 * 60 * 60 * 1000 });
+        res.cookie('accessToken', token, { ...cookieOptions, maxAge: 30 * 24 * 60 * 60 * 1000 });
 
         res.json({ token, user: { id: user._id, email: user.email, name: user.name, role: user.role, status: user.status } });
     } catch (error) {
@@ -91,7 +91,12 @@ export const logout = async (req, res, next) => {
 
 export const me = async (req, res, next) => {
     try {
-        res.json({ user: req.user });
+        const token = jwt.sign(
+            { id: req.user._id, email: req.user.email, role: req.user.role, name: req.user.name },
+            process.env.JWT_SECRET,
+            { expiresIn: '30d' }
+        );
+        res.json({ user: req.user, token });
     } catch (error) {
         next(error);
     }

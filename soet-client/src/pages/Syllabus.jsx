@@ -23,7 +23,7 @@ const PROGRAM_FILTERS = [
     { id: 'diploma', label: 'Diploma Engineering' }
 ];
 
-const BTECH_SYLLABI = [
+export const BTECH_SYLLABI = [
     {
         code: 'BT-CE',
         title: 'Civil Engineering',
@@ -158,7 +158,7 @@ const BTECH_SYLLABI = [
     }
 ];
 
-const MTECH_SYLLABI = [
+export const MTECH_SYLLABI = [
     {
         code: 'MT-DC',
         title: 'Digital Communication',
@@ -301,7 +301,7 @@ const MTECH_SYLLABI = [
     }
 ];
 
-const WORKING_PROFESSIONALS_SYLLABI = [
+export const WORKING_PROFESSIONALS_SYLLABI = [
     {
         code: 'MTWP-SE',
         title: 'Structural Engineering',
@@ -343,7 +343,7 @@ const WORKING_PROFESSIONALS_SYLLABI = [
     }
 ];
 
-const DIPLOMA_SYLLABI = [
+export const DIPLOMA_SYLLABI = [
     {
         code: 'DIP-CE',
         title: 'Civil Engineering',

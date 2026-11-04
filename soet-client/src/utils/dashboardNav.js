@@ -47,12 +47,12 @@ export const getRoleNavItems = (role, activeKey = '') => {
                 { key: 'overview', label: 'Overview', path: '/student-dashboard', icon: 'fas fa-home' },
                 { key: 'portfolio', label: 'Academic & Portfolio', path: '/student/portfolio', icon: 'fas fa-award' },
                 { key: 'docs', label: 'Digital ID Card', path: '/student/docs', icon: 'fas fa-id-card' },
-                { key: 'syllabus', label: 'My Syllabus', path: '/syllabus', icon: 'fas fa-book-open' },
+                { key: 'syllabus', label: 'My Syllabus', path: '/student-dashboard?tab=syllabus', icon: 'fas fa-book-open' },
                 { key: 'alumni-directory', label: 'Alumni Directory', path: '/alumni-directory', icon: 'fas fa-user-graduate' },
                 { key: 'job-referrals', label: 'Job Referrals', path: '/job-referrals', icon: 'fas fa-briefcase' },
                 { key: 'mentorship', label: 'Mentorship Requests', path: '/mentorship-requests', icon: 'fas fa-hands-helping' },
                 { key: 'chat', label: 'Chat Rooms', path: '/chat', icon: 'fas fa-comments', badge: 'Live' },
-                { key: 'announcements', label: 'Announcements', path: '/announcements', icon: 'fas fa-bullhorn' },
+                { key: 'announcements', label: 'Announcements', path: '/student-dashboard?tab=announcements', icon: 'fas fa-bullhorn' },
                 { key: 'notifications', label: 'Notifications', path: '/notifications', icon: 'fas fa-bell' },
             ];
 
