@@ -18,12 +18,6 @@ export const authenticate = async (req, res, next) => {
         }
 
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-        // Security check: ensure refresh tokens cannot be used as access tokens
-        if (decoded.type && decoded.type !== 'access') {
-            return res.status(401).json({ error: 'Unauthorized: Invalid token type' });
-        }
-
         const user = await User.findById(decoded.id).select('-password');
         
         if (!user) {
@@ -80,11 +74,9 @@ export const optionalAuth = async (req, res, next) => {
 
         if (token) {
             const decoded = jwt.verify(token, process.env.JWT_SECRET);
-            if (!decoded.type || decoded.type === 'access') {
-                const user = await User.findById(decoded.id).select('-password');
-                if (user && user.status !== 'blocked') {
-                    req.user = user;
-                }
+            const user = await User.findById(decoded.id).select('-password');
+            if (user && user.status !== 'blocked') {
+                req.user = user;
             }
         }
     } catch (_) {

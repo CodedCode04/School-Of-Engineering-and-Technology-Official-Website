@@ -11,10 +11,10 @@ import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
 import path from 'path';
 
-const supabaseUrl = process.env.SUPABASE_URL || 'https://placeholder.supabase.co';
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || 'placeholder-service-role-key';
-
-const supabase = createClient(supabaseUrl, supabaseKey);
+const supabase = createClient(
+    process.env.SUPABASE_URL,
+    process.env.SUPABASE_SERVICE_ROLE_KEY
+);
 
 const BUCKET = process.env.SUPABASE_BUCKET || 'soet-assets';
 
