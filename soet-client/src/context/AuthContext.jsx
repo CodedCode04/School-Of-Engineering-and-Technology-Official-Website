@@ -57,11 +57,51 @@ export const AuthProvider = ({ children }) => {
             return config;
         });
 
-        // Response interceptor: clear auth state on 401.
+        // Response interceptor: automatically refresh expired access token (1h) using refresh token (7d)
         const resId = apiInstance.interceptors.response.use(
             response => response,
-            error => {
-                if (error.response?.status === 401) {
+            async error => {
+                const originalRequest = error.config;
+                if (
+                    error.response?.status === 401 &&
+                    originalRequest &&
+                    !originalRequest._retry &&
+                    !originalRequest.url?.includes('/auth/login') &&
+                    !originalRequest.url?.includes('/auth/refresh')
+                ) {
+                    originalRequest._retry = true;
+                    try {
+                        const refreshRes = await apiInstance.post('/auth/refresh');
+                        const refreshedToken = refreshRes.data?.token;
+                        if (refreshedToken) {
+                            tokenRef.current = refreshedToken;
+                            setToken(refreshedToken);
+                            try {
+                                localStorage.setItem('soet_token', refreshedToken);
+                                if (refreshRes.data?.user) {
+                                    setUser(refreshRes.data.user);
+                                    localStorage.setItem('soet_user', JSON.stringify(refreshRes.data.user));
+                                }
+                            } catch {}
+                            originalRequest.headers.Authorization = `Bearer ${refreshedToken}`;
+                            return apiInstance(originalRequest);
+                        }
+                    } catch (refreshErr) {
+                        try {
+                            localStorage.removeItem('soet_token');
+                            localStorage.removeItem('soet_user');
+                        } catch {}
+                        setToken(null);
+                        setUser(null);
+                        return Promise.reject(refreshErr);
+                    }
+                }
+
+                // If error is 401 and refresh also failed or wasn't applicable
+                if (
+                    error.response?.status === 401 &&
+                    (!originalRequest || originalRequest._retry || originalRequest.url?.includes('/auth/refresh'))
+                ) {
                     try {
                         localStorage.removeItem('soet_token');
                         localStorage.removeItem('soet_user');
@@ -69,6 +109,7 @@ export const AuthProvider = ({ children }) => {
                     setToken(null);
                     setUser(null);
                 }
+
                 return Promise.reject(error);
             }
         );
@@ -79,7 +120,7 @@ export const AuthProvider = ({ children }) => {
         };
     }, []);
 
-    // On app boot: call /auth/me to validate and refresh user data.
+    // On app boot: validate user and transparently refresh access token if needed.
     useEffect(() => {
         const loadUser = async () => {
             try {
@@ -101,8 +142,22 @@ export const AuthProvider = ({ children }) => {
                     } catch {}
                 }
             } catch (err) {
-                // If 401 or 403, invalid/expired session — clear out
-                if (err.response?.status === 401 || err.response?.status === 403) {
+                // If /auth/me returns 401 (e.g. 1h access token expired), try /auth/refresh with 7d refresh cookie
+                if (err.response?.status === 401) {
+                    try {
+                        const refreshRes = await apiInstance.post('/auth/refresh');
+                        if (refreshRes.data?.user && refreshRes.data?.token) {
+                            setUser(refreshRes.data.user);
+                            setToken(refreshRes.data.token);
+                            try {
+                                localStorage.setItem('soet_token', refreshRes.data.token);
+                                localStorage.setItem('soet_user', JSON.stringify(refreshRes.data.user));
+                            } catch {}
+                            return;
+                        }
+                    } catch (_) {
+                        // Refresh token expired or invalid
+                    }
                     try {
                         localStorage.removeItem('soet_token');
                         localStorage.removeItem('soet_user');

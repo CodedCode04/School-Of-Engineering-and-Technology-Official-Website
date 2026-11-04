@@ -2,7 +2,7 @@ import express from 'express';
 
 // Controllers
 import { createEnquiry, getEnquiries } from '../controllers/enquiry.controller.js';
-import { login, register, logout, me } from '../controllers/auth.controller.js';
+import { login, register, logout, me, refresh } from '../controllers/auth.controller.js';
 import { uploadSingle } from '../controllers/upload.controller.js';
 import { getProfile, submitProfile } from '../controllers/student.controller.js';
 import { getPendingStudents, getVerifiedStudents, verifyStudent, bulkVerifyStudents } from '../controllers/staff.controller.js';
@@ -53,6 +53,7 @@ router.post('/newsletter', verifyTurnstile, (req, res) => res.json({ success: tr
 // ── Auth Routes ───────────────────────────────────────────────────────────────
 router.post('/auth/register', validate(registerSchema), register);
 router.post('/auth/login',    validate(loginSchema),    login);
+router.post('/auth/refresh',  refresh);
 router.post('/auth/logout',   logout);
 router.get('/auth/me',        authenticate, me);
 

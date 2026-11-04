@@ -36,6 +36,9 @@ export const initSocket = (server) => {
         }
         try {
             const decoded = jwt.verify(token, process.env.JWT_SECRET);
+            if (decoded.type && decoded.type !== 'access') {
+                return next(new Error('Authentication error: invalid token type'));
+            }
             socket.user = decoded;
             next();
         } catch (err) {
