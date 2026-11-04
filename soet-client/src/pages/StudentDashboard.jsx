@@ -769,7 +769,16 @@ export default function StudentDashboard() {
                     </div>
 
                     {/* Program Filter Chips */}
-                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '20px' }}>
+                    <div style={{
+                        display: 'flex',
+                        gap: '8px',
+                        overflowX: 'auto',
+                        flexWrap: 'nowrap',
+                        paddingBottom: '6px',
+                        marginBottom: '20px',
+                        WebkitOverflowScrolling: 'touch',
+                        scrollbarWidth: 'none'
+                    }}>
                         {[
                             { id: 'all', label: 'All Programs' },
                             { id: 'btech', label: 'B.Tech (4 Years)' },
@@ -782,6 +791,8 @@ export default function StudentDashboard() {
                                 type="button"
                                 onClick={() => setSelectedProgram(prog.id)}
                                 style={{
+                                    flexShrink: 0,
+                                    whiteSpace: 'nowrap',
                                     padding: '7px 14px',
                                     borderRadius: '20px',
                                     border: selectedProgram === prog.id ? '1px solid #1E1760' : '1px solid #E5E7EB',

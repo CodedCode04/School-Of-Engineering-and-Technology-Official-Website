@@ -491,11 +491,16 @@ export default function Syllabus() {
             <section className="syllabus-btech-section" id="syllabus-content" aria-labelledby="syllabus-main-heading">
                 <div className="container">
                     {/* Program Filter Toolbar */}
-                    <Card className="syllabus-toolbar-card" role="region" aria-label="Program filter toolbar" style={{ marginBottom: '40px' }}>
+                    <Card className="syllabus-toolbar-card" role="region" aria-label="Program filter toolbar">
                         <div className="syllabus-toolbar-inner">
-                            <span className="syllabus-toolbar-label">
-                                <i className="fas fa-filter" aria-hidden="true"></i> Filter by Program:
-                            </span>
+                            <div className="syllabus-toolbar-label-wrap">
+                                <span className="syllabus-toolbar-label">
+                                    <i className="fas fa-filter" aria-hidden="true"></i> Filter by Program:
+                                </span>
+                                <span className="syllabus-toolbar-hint">
+                                    <i className="fas fa-arrows-alt-h" aria-hidden="true"></i> Swipe
+                                </span>
+                            </div>
                             <div className="syllabus-toolbar-chips" role="group" aria-label="Program filter buttons">
                                 {PROGRAM_FILTERS.map(filter => (
                                     <button
