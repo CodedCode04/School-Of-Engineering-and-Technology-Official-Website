@@ -1,0 +1,8 @@
+{
+  "name": "school-of-engineering-and-technology-official-website",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix soet-client run build",
+    "test": "npm --prefix soet-api test"
+  }
+}
