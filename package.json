@@ -1,0 +1,10 @@
+{
+  "name": "school-of-engineering-and-technology-official-website",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix soet-client ci && npm --prefix soet-client run build && rm -rf dist && mkdir -p dist && cp -R soet-client/dist/. dist/"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
