@@ -1000,25 +1000,89 @@ h1, h2, h3, h4, h5, h6 {
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(20, 16, 58, 0.82);
+    background: linear-gradient(180deg, rgba(20, 16, 58, 0.72) 0%, rgba(20, 16, 58, 0.94) 100%);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    padding: 16px 20px;
+    padding: 14px 18px 16px 18px;
     color: var(--white);
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    box-sizing: border-box;
+    z-index: 5;
 }
 
 .hero-glass-overlay h3 {
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--white);
-    margin-bottom: 2px;
+    margin: 0 0 3px 0;
+    line-height: 1.25;
 }
 
 .hero-glass-overlay p {
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.92);
     margin: 0;
+    line-height: 1.4;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+    .hero-image-frame {
+        aspect-ratio: 16 / 11;
+        min-height: 230px;
+        border-radius: 14px;
+    }
+
+    .hero-glass-overlay {
+        padding: 10px 14px 14px 14px;
+    }
+
+    .hero-glass-overlay h3 {
+        font-size: 0.95rem;
+        margin: 0 0 2px 0;
+        line-height: 1.2;
+    }
+
+    .hero-glass-overlay p {
+        font-size: 11.5px;
+        line-height: 1.35;
+        color: rgba(255, 255, 255, 0.95);
+    }
+
+    .hero-section {
+        padding-bottom: calc(var(--space-48) + 80px);
+    }
+
+    .stats-strip-wrapper.stats-strip-overlap {
+        margin-top: -36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-image-frame {
+        aspect-ratio: 4 / 3;
+        min-height: 210px;
+        border-radius: 12px;
+    }
+
+    .hero-glass-overlay {
+        padding: 8px 12px 12px 12px;
+    }
+
+    .hero-glass-overlay h3 {
+        font-size: 0.9rem;
+        margin: 0 0 2px 0;
+    }
+
+    .hero-glass-overlay p {
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    .stats-strip-wrapper.stats-strip-overlap {
+        margin-top: -24px;
+    }
 }
 
 /* ========================================

@@ -79,6 +79,8 @@ export default function App() {
           <Route path="/hod-dashboard" element={<ProtectedRoute allowedRoles={['hod']}><HodDashboard /></ProtectedRoute>} />
           <Route path="/teacher-dashboard" element={<ProtectedRoute allowedRoles={['teacher']}><TeacherDashboard /></ProtectedRoute>} />
           <Route path="/student-dashboard" element={<ProtectedRoute allowedRoles={['student']}><StudentDashboard /></ProtectedRoute>} />
+          <Route path="/student/syllabus" element={<Navigate to="/student-dashboard?tab=syllabus" replace />} />
+          <Route path="/student/announcements" element={<Navigate to="/student-dashboard?tab=announcements" replace />} />
           <Route path="/student/docs" element={<ProtectedRoute allowedRoles={['student']}><StudentDocs /></ProtectedRoute>} />
           <Route path="/student/portfolio" element={<ProtectedRoute allowedRoles={['student']}><StudentPortfolio /></ProtectedRoute>} />
           <Route path="/tpo-dashboard" element={<ProtectedRoute allowedRoles={['tpo']}><TpoDashboard /></ProtectedRoute>} />

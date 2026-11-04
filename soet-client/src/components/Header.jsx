@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Button from './Button';
+import { useAuth } from '../context/AuthContext';
+import { getRoleDashboardRoute } from '../utils/dashboardNav';
 import '../styles/mobile.css';
 
 export default function Header() {
+    const { user } = useAuth();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const location = useLocation();
@@ -51,6 +54,8 @@ export default function Header() {
         setIsMobileMenuOpen(prev => !prev);
     };
 
+    const dashboardPath = user ? getRoleDashboardRoute(user.role) : '/login';
+
     return (
         <>
             {/* 1. TOP UTILITY BAR (40px, non-sticky, indigo-950) */}
@@ -90,14 +95,30 @@ export default function Header() {
                             </Link>
                             <span className="utility-divider" aria-hidden="true"></span>
                         </div>
-                        <Link 
-                            to="/login" 
-                            className="portal-login-btn" 
-                            aria-label="Portal Login"
-                        >
-                            <i className="fas fa-sign-in-alt" aria-hidden="true"></i>
-                            <span>Portal Login</span>
-                        </Link>
+                        {user ? (
+                            <Link 
+                                to={dashboardPath} 
+                                className="portal-login-btn" 
+                                style={{
+                                    background: '#10B981',
+                                    borderColor: '#10B981',
+                                    color: '#ffffff'
+                                }}
+                                aria-label={`Go to ${user.name || 'User'} Dashboard`}
+                            >
+                                <i className="fas fa-user-circle" aria-hidden="true"></i>
+                                <span>{user.name || 'Dashboard'}</span>
+                            </Link>
+                        ) : (
+                            <Link 
+                                to="/login" 
+                                className="portal-login-btn" 
+                                aria-label="Portal Login"
+                            >
+                                <i className="fas fa-sign-in-alt" aria-hidden="true"></i>
+                                <span>Portal Login</span>
+                            </Link>
+                        )}
                     </div>
                 </div>
             </div>
@@ -250,9 +271,15 @@ export default function Header() {
                         <NavLink to="/syllabus" className="mobile-drawer-link">
                             <span><i className="fas fa-book-open" style={{ marginRight: '8px' }}></i>Syllabus</span>
                         </NavLink>
-                        <NavLink to="/login" className="mobile-drawer-link">
-                            <span><i className="fas fa-sign-in-alt" style={{ marginRight: '8px' }}></i>Portal Login</span>
-                        </NavLink>
+                        {user ? (
+                            <NavLink to={dashboardPath} className="mobile-drawer-link">
+                                <span><i className="fas fa-user-circle" style={{ marginRight: '8px', color: '#10B981' }}></i>{user.name || 'Dashboard'}</span>
+                            </NavLink>
+                        ) : (
+                            <NavLink to="/login" className="mobile-drawer-link">
+                                <span><i className="fas fa-sign-in-alt" style={{ marginRight: '8px' }}></i>Portal Login</span>
+                            </NavLink>
+                        )}
                     </div>
                 </div>
 

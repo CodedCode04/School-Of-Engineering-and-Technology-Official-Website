@@ -23,7 +23,7 @@ const PROGRAM_FILTERS = [
     { id: 'diploma', label: 'Diploma Engineering' }
 ];
 
-const BTECH_SYLLABI = [
+export const BTECH_SYLLABI = [
     {
         code: 'BT-CE',
         title: 'Civil Engineering',
@@ -158,7 +158,7 @@ const BTECH_SYLLABI = [
     }
 ];
 
-const MTECH_SYLLABI = [
+export const MTECH_SYLLABI = [
     {
         code: 'MT-DC',
         title: 'Digital Communication',
@@ -301,7 +301,7 @@ const MTECH_SYLLABI = [
     }
 ];
 
-const WORKING_PROFESSIONALS_SYLLABI = [
+export const WORKING_PROFESSIONALS_SYLLABI = [
     {
         code: 'MTWP-SE',
         title: 'Structural Engineering',
@@ -343,7 +343,7 @@ const WORKING_PROFESSIONALS_SYLLABI = [
     }
 ];
 
-const DIPLOMA_SYLLABI = [
+export const DIPLOMA_SYLLABI = [
     {
         code: 'DIP-CE',
         title: 'Civil Engineering',
@@ -491,11 +491,16 @@ export default function Syllabus() {
             <section className="syllabus-btech-section" id="syllabus-content" aria-labelledby="syllabus-main-heading">
                 <div className="container">
                     {/* Program Filter Toolbar */}
-                    <Card className="syllabus-toolbar-card" role="region" aria-label="Program filter toolbar" style={{ marginBottom: '40px' }}>
+                    <Card className="syllabus-toolbar-card" role="region" aria-label="Program filter toolbar">
                         <div className="syllabus-toolbar-inner">
-                            <span className="syllabus-toolbar-label">
-                                <i className="fas fa-filter" aria-hidden="true"></i> Filter by Program:
-                            </span>
+                            <div className="syllabus-toolbar-label-wrap">
+                                <span className="syllabus-toolbar-label">
+                                    <i className="fas fa-filter" aria-hidden="true"></i> Filter by Program:
+                                </span>
+                                <span className="syllabus-toolbar-hint">
+                                    <i className="fas fa-arrows-alt-h" aria-hidden="true"></i> Swipe
+                                </span>
+                            </div>
                             <div className="syllabus-toolbar-chips" role="group" aria-label="Program filter buttons">
                                 {PROGRAM_FILTERS.map(filter => (
                                     <button
@@ -557,7 +562,7 @@ export default function Syllabus() {
                         <div style={{ marginBottom: '56px' }}>
                             <SectionHeader
                                 eyebrow="UNDERGRADUATE PROGRAMS (4 YEARS)"
-                                title="Bachelor of Technology (B.Tech) Syllabi"
+                                title="Bachelor of Technology (B.Tech) Syllabus"
                                 subtitle="AICTE-aligned 4-year curricula with Choice Based Credit System (CBCS) across 9 engineering specializations."
                                 align="left"
                             />
@@ -621,7 +626,7 @@ export default function Syllabus() {
                         <div style={{ marginBottom: '56px' }}>
                             <SectionHeader
                                 eyebrow="POSTGRADUATE PROGRAMS (2 YEARS)"
-                                title="Master of Technology (M.Tech) Syllabi"
+                                title="Master of Technology (M.Tech) Syllabus"
                                 subtitle="10 advanced engineering specializations with research dissertation and state-of-the-art laboratory coursework (18 seats each)."
                                 align="left"
                             />
@@ -733,7 +738,7 @@ export default function Syllabus() {
                         <div style={{ marginBottom: '56px' }}>
                             <SectionHeader
                                 eyebrow="POLYTECHNIC STUDIES (3 YEARS)"
-                                title="Diploma in Engineering Syllabi"
+                                title="Diploma in Engineering Syllabus"
                                 subtitle="Practical and technical skill-building programs across 5 foundational engineering disciplines (30 seats each)."
                                 align="left"
                             />
