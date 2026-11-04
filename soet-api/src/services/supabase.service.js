@@ -14,7 +14,14 @@ import path from 'path';
 const supabaseUrl = process.env.SUPABASE_URL || 'https://placeholder.supabase.co';
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || 'placeholder-service-role-key';
 
-const supabase = createClient(supabaseUrl, supabaseKey);
+let supabaseClient;
+const getSupabaseClient = () => {
+    if (!supabaseClient) {
+        supabaseClient = createClient(supabaseUrl, supabaseKey);
+    }
+
+    return supabaseClient;
+};
 
 const BUCKET = process.env.SUPABASE_BUCKET || 'soet-assets';
 
@@ -43,6 +50,8 @@ const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20 MB
  * @returns {Promise<{ publicUrl: string, storageKey: string }>}
  */
 export const uploadFile = async ({ buffer, mimetype, originalname, folder = 'general' }) => {
+    const supabase = getSupabaseClient();
+
     if (!ALLOWED_MIME_TYPES.has(mimetype)) {
         throw new Error(`File type "${mimetype}" is not allowed`);
     }
@@ -77,6 +86,7 @@ export const uploadFile = async ({ buffer, mimetype, originalname, folder = 'gen
  */
 export const deleteFile = async (storageKey) => {
     if (!storageKey) return;
+    const supabase = getSupabaseClient();
     const { error } = await supabase.storage.from(BUCKET).remove([storageKey]);
     if (error) {
         console.error(`Supabase cleanup failed for ${storageKey}:`, error.message);
@@ -91,6 +101,7 @@ export const deleteFile = async (storageKey) => {
  */
 export const getPublicUrl = (storageKey) => {
     if (!storageKey) return null;
+    const supabase = getSupabaseClient();
     const { data } = supabase.storage.from(BUCKET).getPublicUrl(storageKey);
     return data.publicUrl;
 };
