@@ -185,7 +185,7 @@ export default function Footer() {
                     <div className="footer-meta">
                         <span>Visitors: <strong id="visitor-count">{visitorCount.toLocaleString()}</strong></span>
                         <span className="footer-meta-sep" aria-hidden="true">•</span>
-                        <span>Updated: June 11, 2026</span>
+                        <span>Updated: November 5, 2026</span>
                     </div>
                 </div>
             </div>
