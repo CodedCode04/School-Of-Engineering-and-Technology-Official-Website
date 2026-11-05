@@ -1,10 +1,37 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import PageBanner from '../components/PageBanner';
 import SubNav from '../components/SubNav';
 import SectionHeader from '../components/SectionHeader';
 import StatsStrip from '../components/StatsStrip';
 import Card from '../components/Card';
 import Button from '../components/Button';
+import SEO from '../components/SEO';
+import FAQSection from '../components/FAQSection';
+
+const ACADEMICS_FAQS = [
+    {
+        question: 'Which engineering programmes does SOET provide?',
+        answer: 'SOET provides engineering education across undergraduate and postgraduate disciplines. Current programme availability, eligibility, and admission instructions are published on the Academics page and official admission portal.',
+    },
+    {
+        question: 'How do I apply for admission to SOET?',
+        answer: 'Review the eligibility information on this page and use the official DTE Madhya Pradesh counselling portal linked in the admission section. Applicants should follow the current official notification for deadlines and documents.',
+    },
+    {
+        question: 'Where can I verify current eligibility and admission requirements?',
+        answer: 'Eligibility and admission requirements can change by programme and academic session. Verify the current requirements in the official DTE Madhya Pradesh or Vikram University notice before applying.',
+    },
+];
+
+const ACADEMICS_FAQ_SCHEMA = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: ACADEMICS_FAQS.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+};
 
 const BREADCRUMBS = [
     { label: 'Home', to: '/' },
@@ -176,15 +203,37 @@ const ELIGIBILITY_MTECH = [
 ];
 
 export default function Academics() {
-    useEffect(() => {
-        document.title = "Academics - SoET | Samrat Vikramaditya Vishwavidyalaya Ujjain";
-    }, []);
-
     return (
         <>
+            <SEO
+                title="Engineering Programs & Admissions | SOET Ujjain"
+                description="Explore B.Tech, M.Tech, and Diploma engineering programs, eligibility, course structure, and admission guidance at SOET, Vikram University, Ujjain."
+                keywords="SOET programs, engineering courses Ujjain, B.Tech SOET, M.Tech SOET, SOET admissions"
+                canonicalUrl="/academics"
+                schemaData={[
+                    {
+                        '@context': 'https://schema.org',
+                        '@type': 'CollectionPage',
+                        name: 'Engineering Programs and Admissions at SOET Ujjain',
+                        url: 'https://soet.ac.in/academics',
+                        isPartOf: {
+                            '@type': 'WebSite',
+                            name: 'SOET - School of Engineering and Technology',
+                        },
+                        breadcrumb: {
+                            '@type': 'BreadcrumbList',
+                            itemListElement: [
+                                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://soet.ac.in/' },
+                                { '@type': 'ListItem', position: 2, name: 'Academics', item: 'https://soet.ac.in/academics' },
+                            ],
+                        },
+                    },
+                    ACADEMICS_FAQ_SCHEMA,
+                ]}
+            />
             {/* Page Banner */}
             <PageBanner
-                title="Academic Programs"
+                title="SOET Engineering Programs & Admissions"
                 subtitle="Comprehensive Engineering Education for Tomorrow's Leaders"
                 breadcrumbs={BREADCRUMBS}
             />
@@ -223,7 +272,7 @@ export default function Academics() {
                                 <div className="academics-image-frame">
                                     <img
                                         src="/assets/images/College Pics/College/IMG-20241226-WA0010.jpg"
-                                        alt="Academic Excellence - SoET Engineering Campus"
+                                        alt="SOET Vikram University academic engineering campus"
                                         className="academics-campus-img"
                                         loading="lazy"
                                     />
@@ -463,6 +512,12 @@ export default function Academics() {
                     </div>
                 </div>
             </section>
+
+            <FAQSection
+                id="academics-faq"
+                subtitle="Clear answers about programmes, eligibility, and the SOET admission process."
+                items={ACADEMICS_FAQS}
+            />
 
     {/* Footer */}
     

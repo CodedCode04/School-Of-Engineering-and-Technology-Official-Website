@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Turnstile } from '@marsidev/react-turnstile';
@@ -6,6 +6,7 @@ import PageBanner from '../components/PageBanner';
 import SectionHeader from '../components/SectionHeader';
 import Card from '../components/Card';
 import Button from '../components/Button';
+import SEO from '../components/SEO';
 
 const BREADCRUMBS = [
     { label: 'Home', to: '/' },
@@ -28,10 +29,6 @@ export default function Contact() {
     const [turnstileToken, setTurnstileToken] = useState('');
     const [touched, setTouched] = useState({});
     const turnstileRef = useRef(null);
-
-    useEffect(() => {
-        document.title = "Contact - SoET | Samrat Vikramaditya Vishwavidyalaya Ujjain";
-    }, []);
 
     const handleInputChange = (e) => {
         const { name, value, type, checked } = e.target;
@@ -118,9 +115,82 @@ export default function Contact() {
 
     return (
         <>
+            <SEO
+                title="Contact SOET Ujjain | Vikram University"
+                description="Get the official address, phone, email, directions, and enquiry contact details for the School of Engineering and Technology, Vikram University, Ujjain."
+                keywords="contact SOET Ujjain, SOET Vikram University address, engineering college Ujjain contact"
+                canonicalUrl="/contact"
+                schemaData={[
+                    {
+                        '@context': 'https://schema.org',
+                        '@type': 'ContactPage',
+                        name: 'Contact SOET Ujjain',
+                        url: 'https://soet.ac.in/contact',
+                    },
+                    {
+                        '@context': 'https://schema.org',
+                        '@type': 'LocalBusiness',
+                        '@id': 'https://soet.ac.in/#localbusiness',
+                        name: 'School of Engineering and Technology (SOET), Vikram University',
+                        url: 'https://soet.ac.in/contact',
+                        telephone: '+91-9893295134',
+                        email: 'contact@soet.ac.in',
+                        contactPoint: [
+                            {
+                                '@type': 'ContactPoint',
+                                contactType: 'general enquiries',
+                                email: 'contact@soet.ac.in',
+                            },
+                            {
+                                '@type': 'ContactPoint',
+                                contactType: 'placements and internships',
+                                email: 'tpo@soet.ac.in',
+                            },
+                            {
+                                '@type': 'ContactPoint',
+                                contactType: 'results and verification',
+                                email: 'admin@soet.ac.in',
+                            },
+                        ],
+                        address: {
+                            '@type': 'PostalAddress',
+                            streetAddress: 'Samrat Vikramaditya University Campus, Dewas Road',
+                            addressLocality: 'Ujjain',
+                            addressRegion: 'Madhya Pradesh',
+                            postalCode: '456010',
+                            addressCountry: 'IN',
+                        },
+                        openingHoursSpecification: [
+                            {
+                                '@type': 'OpeningHoursSpecification',
+                                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                                opens: '09:00',
+                                closes: '17:00',
+                            },
+                            {
+                                '@type': 'OpeningHoursSpecification',
+                                dayOfWeek: 'Saturday',
+                                opens: '09:00',
+                                closes: '13:00',
+                            },
+                        ],
+                        areaServed: [
+                            { '@type': 'City', name: 'Ujjain' },
+                            { '@type': 'AdministrativeArea', name: 'Madhya Pradesh' },
+                        ],
+                        sameAs: [
+                            'https://www.instagram.com/soet.vikram/',
+                            'https://www.youtube.com/@SoETVikramUniversity',
+                            'https://www.facebook.com/share/12J7Pi4TL3T/',
+                            'https://x.com/vuujjain',
+                            'https://www.linkedin.com/company/vikramuniversity/',
+                        ],
+                    },
+                ]}
+            />
             {/* Page Banner */}
             <PageBanner
-                title="Contact Us"
+                title="Contact SOET Ujjain"
                 subtitle="Get in touch with us for admissions, inquiries, and information"
                 breadcrumbs={BREADCRUMBS}
             />
@@ -190,9 +260,14 @@ export default function Contact() {
                                     <div className="contact-info-text">
                                         <h3 className="contact-info-title">Email Address</h3>
                                         <p className="contact-info-details">
-                                            <a href="mailto:soetvikramujn@gmail.com" className="contact-link">
-                                                soetvikramujn@gmail.com
-                                            </a>
+                                            <span>General enquiries:</span>{' '}
+                                            <a href="mailto:contact@soet.ac.in" className="contact-link">contact@soet.ac.in</a><br />
+                                            <span>Placement &amp; internships:</span>{' '}
+                                            <a href="mailto:tpo@soet.ac.in" className="contact-link">tpo@soet.ac.in</a><br />
+                                            <span>Results &amp; verification:</span>{' '}
+                                            <a href="mailto:admin@soet.ac.in" className="contact-link">admin@soet.ac.in</a><br />
+                                            <span>Legacy/general support:</span>{' '}
+                                            <a href="mailto:soetvikramujn@gmail.com" className="contact-link">soetvikramujn@gmail.com</a>
                                         </p>
                                     </div>
                                 </div>
@@ -458,6 +533,9 @@ export default function Contact() {
                                     >
                                         {isLoading ? 'Sending...' : 'Send Message'}
                                     </Button>
+                                    <p className="contact-form-trust-note">
+                                        Your information is used only to respond to this enquiry. We typically reply within one working day.
+                                    </p>
                                 </form>
                             </Card>
                         </div>
@@ -499,18 +577,20 @@ export default function Contact() {
 
                         <Card
                             as="a"
-                            href="#"
+                            href="https://wa.me/919893295134?text=Hello%20SOET%20Admissions%2C%20I%20would%20like%20more%20information."
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="contact-action-card"
-                            aria-label="Download Brochure - Get detailed information about programs"
+                            aria-label="WhatsApp SOET Admissions - Chat with the admissions team"
                         >
                             <div className="contact-action-card-header">
                                 <div className="contact-action-icon-circle" aria-hidden="true">
-                                    <i className="fas fa-file-download"></i>
+                                    <i className="fab fa-whatsapp"></i>
                                 </div>
                             </div>
                             <div className="contact-action-body">
-                                <h3 className="contact-action-title">Download Brochure</h3>
-                                <p className="contact-action-desc">Get detailed information about programs</p>
+                                <h3 className="contact-action-title">WhatsApp Admissions</h3>
+                                <p className="contact-action-desc">Chat with the admissions team</p>
                             </div>
                             <div className="contact-action-footer">
                                 <i className="fas fa-arrow-right contact-action-arrow" aria-hidden="true"></i>

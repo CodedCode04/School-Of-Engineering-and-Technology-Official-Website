@@ -1,16 +1,56 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../components/Button';
 import StatsStrip from '../components/StatsStrip';
 import SectionHeader from '../components/SectionHeader';
+import SEO from '../components/SEO';
+import FAQSection from '../components/FAQSection';
+
+const HOME_FAQS = [
+    {
+        question: 'What is SOET Ujjain?',
+        answer: 'SOET is the School of Engineering and Technology at Vikram University, also known as Samrat Vikramaditya Vishwavidyalaya, in Ujjain, Madhya Pradesh.',
+    },
+    {
+        question: 'Where is SOET located?',
+        answer: 'SOET is located at the Samrat Vikramaditya Vishwavidyalaya campus on Dewas Road, Ujjain, Madhya Pradesh 456010, India.',
+    },
+    {
+        question: 'What information is available on the SOET website?',
+        answer: 'The website provides information about engineering programmes, admissions, faculty, laboratories, facilities, activities, announcements, syllabus, and official contact channels.',
+    },
+    {
+        question: 'How can I contact SOET for placement or internship assistance?',
+        answer: 'For placement and internship assistance, email the Training and Placement Office at tpo@soet.ac.in.',
+    },
+];
+
+const HOME_FAQ_SCHEMA = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQS.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+};
 
 export default function Home() {
-    useEffect(() => {
-        document.title = "Home - SoET | Samrat Vikramaditya Vishwavidyalaya Ujjain";
-    }, []);
-
     return (
         <>
+            <SEO
+                canonicalUrl="/"
+                schemaData={[
+                    {
+                        '@context': 'https://schema.org',
+                        '@type': 'WebPage',
+                        name: 'SOET - School of Engineering and Technology, Vikram University',
+                        description: 'Official overview of SOET engineering education, programmes, facilities, and student support in Ujjain.',
+                        url: 'https://soet.ac.in/',
+                    },
+                    HOME_FAQ_SCHEMA,
+                ]}
+            />
             {/* ========================================
                  HERO SECTION
                  55/45 split, vertically centered, blueprint grid
@@ -24,7 +64,7 @@ export default function Home() {
                                 <span>AICTE Approved | Academic Year 2026-27</span>
                             </div>
                             <h1 className="hero-title">
-                                Build Your Future with <span className="hero-title-accent">SoET Ujjain</span>
+                                School of Engineering and Technology (SOET) - <span className="hero-title-accent">Vikram University</span>
                             </h1>
                             <p className="hero-description">
                                 School of Engineering &amp; Technology (SoET), Samrat Vikramaditya Vishwavidyalaya Ujjain – Your premier destination for quality engineering education, industry exposure, and holistic development.
@@ -70,7 +110,7 @@ export default function Home() {
                             <div className="hero-image-frame">
                                 <img 
                                     src="/assets/images/College Pics/College/IMG-20241226-WA0011.jpg" 
-                                    alt="SoET Campus building - A modern engineering education facility at Samrat Vikramaditya Vishwavidyalaya Ujjain" 
+                                    alt="SOET Vikram University campus building - modern engineering education facility in Ujjain" 
                                     className="hero-campus-photo"
                                     loading="lazy"
                                 />
@@ -410,7 +450,7 @@ export default function Home() {
                     <div className="bento-card bento-main">
                         <img 
                             src="/assets/images/College Pics/College/IMG-20241226-WA0010.jpg" 
-                            alt="SoET main academic building exterior view showing modern architecture" 
+                            alt="SOET Vikram University main academic building exterior" 
                             loading="lazy" 
                         />
                         <div className="bento-glass-bar">
@@ -420,7 +460,7 @@ export default function Home() {
                     <div className="bento-card">
                         <img 
                             src="/assets/images/College Pics/LAB/Computer Lab.jpg" 
-                            alt="Computer laboratory featuring latest computers and software for programming" 
+                            alt="SOET Vikram University computer laboratory for engineering students" 
                             loading="lazy" 
                         />
                         <div className="bento-glass-bar">
@@ -430,7 +470,7 @@ export default function Home() {
                     <div className="bento-card">
                         <img 
                             src="/assets/images/College Pics/LAB/Electronics Lab.jpg" 
-                            alt="Electronics laboratory with modern equipment and workstations for students" 
+                            alt="SOET Vikram University electronics laboratory with modern equipment" 
                             loading="lazy" 
                         />
                         <div className="bento-glass-bar">
@@ -440,7 +480,7 @@ export default function Home() {
                     <div className="bento-card">
                         <img 
                             src="/assets/images/College Pics/LAB/Civil Lab.jpg" 
-                            alt="Civil engineering laboratory with testing equipment and materials" 
+                            alt="SOET Vikram University civil engineering laboratory" 
                             loading="lazy" 
                         />
                         <div className="bento-glass-bar">
@@ -450,7 +490,7 @@ export default function Home() {
                     <div className="bento-card">
                         <img 
                             src="/assets/images/College Pics/LAB/Mechenical Lab.jpg" 
-                            alt="Mechanical engineering laboratory with machines and tools for hands-on learning" 
+                            alt="SOET Vikram University mechanical engineering laboratory" 
                             loading="lazy" 
                         />
                         <div className="bento-glass-bar">
@@ -483,7 +523,7 @@ export default function Home() {
                         <div className="society-logo-wrapper">
                             <img 
                                 src="/assets/images/Code_D_Code Logo.png" 
-                                alt="Code_d_Code Society Logo" 
+                                alt="Code_d_Code Society logo at SOET Vikram University" 
                                 className="society-logo-img"
                                 loading="lazy"
                             />
@@ -527,6 +567,12 @@ export default function Home() {
             </div>
         </div>
     </section>
+
+    <FAQSection
+        id="home-faq"
+        subtitle="Direct answers about SOET Ujjain, programmes, location, and support."
+        items={HOME_FAQS}
+    />
     </>
     );
 }

@@ -4,6 +4,7 @@ import SubNav from '../components/SubNav';
 import SectionHeader from '../components/SectionHeader';
 import StatsStrip from '../components/StatsStrip';
 import Card from '../components/Card';
+import SEO from '../components/SEO';
 
 const BREADCRUMBS = [
     { label: 'Home', to: '/' },
@@ -315,6 +316,12 @@ export default function Facilities() {
 
     return (
         <>
+            <SEO
+                title="Facilities & Laboratories | SOET Ujjain"
+                description="Explore laboratories, campus infrastructure, technology, safety, and student facilities at SOET, Vikram University, Ujjain."
+                keywords="SOET facilities, engineering laboratories Ujjain, SOET campus, Vikram University facilities"
+                canonicalUrl="/facilities"
+            />
             {/* Page Banner */}
             <PageBanner
                 title="World-Class Facilities"
@@ -579,6 +586,7 @@ export default function Facilities() {
                         src={activeLightboxItem.image}
                         alt={activeLightboxItem.alt}
                         className="facilities-lightbox-img"
+                        loading="eager"
                     />
                 </div>
                 <div className="facilities-lightbox-caption">
