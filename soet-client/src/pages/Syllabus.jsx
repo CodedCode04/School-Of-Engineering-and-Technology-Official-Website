@@ -7,6 +7,7 @@ import Button from '../components/Button';
 import { useAuth } from '../context/AuthContext';
 import '../styles/syllabus.css';
 import { resolveAssetUrl } from '../utils/assetUrl';
+import SEO from '../components/SEO';
 
 const API_URL = import.meta.env.VITE_API_BASE_URL || '';
 
@@ -482,6 +483,12 @@ export default function Syllabus() {
 
     return (
         <>
+            <SEO
+                title="Engineering Syllabus | SOET Ujjain"
+                description="Access B.Tech, M.Tech, Diploma, and working professional engineering syllabi for SOET, Vikram University, Ujjain."
+                keywords="SOET syllabus, B.Tech syllabus Ujjain, M.Tech syllabus, Vikram University syllabus"
+                canonicalUrl="/syllabus"
+            />
             <PageBanner
                 title="Academic Syllabus & Curricula"
                 subtitle="Complete semester schemes, course outlines, and curriculum downloads for all 27 approved programs"

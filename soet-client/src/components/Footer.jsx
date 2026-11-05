@@ -40,7 +40,7 @@ export default function Footer() {
                         <div className="footer-brand-logos">
                             <img 
                                 src="/assets/images/Vikram-university_Logo.png" 
-                                alt="Samrat Vikramaditya Vishwavidyalaya Logo" 
+                                alt="SOET Vikram University logo - Samrat Vikramaditya Vishwavidyalaya" 
                                 className="footer-brand-logo"
                                 loading="lazy"
                             />
@@ -48,7 +48,7 @@ export default function Footer() {
                             <a href="https://www.codedcode.tech/society" target="_blank" rel="noopener noreferrer" title="Code_d_Code Society">
                                 <img 
                                     src="/assets/images/Code_D_Code Logo.png" 
-                                    alt="Code_d_Code Society Logo" 
+                                    alt="Code_d_Code Society logo at SOET Vikram University" 
                                     className="footer-brand-logo"
                                     loading="lazy"
                                 />
@@ -128,6 +128,10 @@ export default function Footer() {
                             <li><a href="https://btechresults.vikramuniv.ac.in/public/index.php" target="_blank" rel="noopener noreferrer">Examination Results <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
                             <li><a href="https://vikramuniv.ac.in/academic-calendar/" target="_blank" rel="noopener noreferrer">Academic Calendar <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
                             <li><a href="https://www.aicte.gov.in/" target="_blank" rel="noopener noreferrer">AICTE Official Portal <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
+                            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+                            <li><Link to="/terms-and-conditions">Terms &amp; Conditions</Link></li>
+                            <li><Link to="/refund-and-payment-policy">Refund &amp; Payment Policy</Link></li>
+                            <li><Link to="/sitemap">Website Sitemap</Link></li>
                         </ul>
                     </div>
 
@@ -139,13 +143,18 @@ export default function Footer() {
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">
                                     <i className="fas fa-map-marker-alt"></i>
                                 </div>
-                                <span>School of Engineering &amp; Technology (SoET), Samrat Vikramaditya University Campus, Ujjain (M.P.) – 456010</span>
+                                <span>School of Engineering &amp; Technology (SOET), Samrat Vikramaditya University Campus, Dewas Road, Ujjain, Madhya Pradesh 456010, India</span>
                             </li>
                             <li>
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">
                                     <i className="fas fa-envelope"></i>
                                 </div>
-                                <a href="mailto:soetvikramujn@gmail.com">soetvikramujn@gmail.com</a>
+                                <span>
+                                    <a href="mailto:contact@soet.ac.in">General: contact@soet.ac.in</a><br />
+                                    <a href="mailto:tpo@soet.ac.in">Placement &amp; internships: tpo@soet.ac.in</a><br />
+                                    <a href="mailto:admin@soet.ac.in">Results &amp; verification: admin@soet.ac.in</a><br />
+                                    <a href="mailto:soetvikramujn@gmail.com">Additional support: soetvikramujn@gmail.com</a>
+                                </span>
                             </li>
                             <li>
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">

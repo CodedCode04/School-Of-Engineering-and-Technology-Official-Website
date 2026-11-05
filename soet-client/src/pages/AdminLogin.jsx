@@ -87,7 +87,7 @@ export default function AdminLogin() {
                 <div className="container">
                     <div className="admin-login-container">
                         <div className="login-header">
-                            <img src="/assets/images/Vikram-university_Logo.png" alt="SoET Logo" />
+                            <img src="/assets/images/Vikram-university_Logo.png" alt="SOET Vikram University logo" loading="eager" />
                             <h1><i className="fas fa-user-shield"></i> Admin Login</h1>
                             <p>School of Engineering and Technology</p>
                             <p style={{ fontSize: '0.9rem', color: '#999', marginTop: '5px' }}>Samrat Vikramaditya Vishwavidyalaya, Ujjain</p>

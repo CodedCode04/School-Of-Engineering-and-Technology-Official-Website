@@ -43,6 +43,7 @@ export default function FormPageLayout({
                             className="form-page-logo-img"
                             width="44"
                             height="44"
+                            loading="eager"
                         />
                         <span className="form-page-brand-name">SoET</span>
                         <span className="form-page-brand-divider" aria-hidden="true"></span>

@@ -34,7 +34,7 @@ export default function AuthLayout({
                     <Link to="/" className="soet-auth-logo-row" aria-label="SoET Home">
                         <img
                             src="/assets/images/Vikram-university_Logo.png"
-                            alt="Samrat Vikramaditya Vishwavidyalaya Logo"
+                            alt="SOET Vikram University logo"
                             className="soet-auth-logo-img"
                             width="56"
                             height="56"

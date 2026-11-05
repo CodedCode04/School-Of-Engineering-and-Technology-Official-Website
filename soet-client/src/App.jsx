@@ -16,6 +16,10 @@ import Contact from './pages/Contact';
 import Facilities from './pages/Facilities';
 import Syllabus from './pages/Syllabus';
 import NotFound from './pages/NotFound';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsConditions from './pages/TermsConditions';
+import RefundPaymentPolicy from './pages/RefundPaymentPolicy';
+import Sitemap from './pages/Sitemap';
 
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -61,6 +65,10 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/facilities" element={<Facilities />} />
             <Route path="/syllabus" element={<Syllabus />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-and-conditions" element={<TermsConditions />} />
+            <Route path="/refund-and-payment-policy" element={<RefundPaymentPolicy />} />
+            <Route path="/sitemap" element={<Sitemap />} />
             <Route path="*" element={<NotFound />} />
           </Route>
 

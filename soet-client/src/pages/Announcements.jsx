@@ -6,6 +6,7 @@ import Card from '../components/Card';
 import Button from '../components/Button';
 import { getAnnouncements } from '../services/announcement.service.js';
 import { publicApi } from '../services/api.js';
+import SEO from '../components/SEO';
 
 const resolveAssetUrl = (value) => {
     if (!value || value === '#' || /^(https?:|data:|blob:)/i.test(value)) {
@@ -154,6 +155,12 @@ export default function Announcements() {
 
     return (
         <>
+            <SEO
+                title="Announcements & Notices | SOET Ujjain"
+                description="Read the latest academic announcements, admissions notices, events, results, and placement updates from SOET, Vikram University, Ujjain."
+                keywords="SOET announcements, SOET notices, Vikram University engineering notices, SOET Ujjain news"
+                canonicalUrl="/announcements"
+            />
             {/* Page Banner */}
             <PageBanner
                 title="Announcements"
@@ -349,6 +356,9 @@ export default function Announcements() {
                                                 <img 
                                                     src={resolveAssetUrl(item.coverImage)} 
                                                     alt={item.title} 
+                                                    loading="lazy"
+                                                    width="640"
+                                                    height="360"
                                                     style={{ maxWidth: '100%', height: '180px', objectFit: 'cover', marginTop: '12px', borderRadius: '8px' }} 
                                                 />
                                             )}

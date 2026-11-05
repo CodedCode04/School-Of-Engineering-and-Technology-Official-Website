@@ -11,12 +11,26 @@ import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
 import path from 'path';
 
-const supabase = createClient(
-    process.env.SUPABASE_URL,
-    process.env.SUPABASE_SERVICE_ROLE_KEY
-);
-
 const BUCKET = process.env.SUPABASE_BUCKET || 'soet-assets';
+let supabaseClient;
+
+const getSupabaseClient = () => {
+    if (supabaseClient) {
+        return supabaseClient;
+    }
+
+    const url = process.env.SUPABASE_URL?.trim();
+    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+
+    if (!url || !serviceRoleKey) {
+        throw new Error(
+            'Supabase Storage is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY before using file storage.'
+        );
+    }
+
+    supabaseClient = createClient(url, serviceRoleKey);
+    return supabaseClient;
+};
 
 // Allowed MIME types for security
 const ALLOWED_MIME_TYPES = new Set([
@@ -54,6 +68,7 @@ export const uploadFile = async ({ buffer, mimetype, originalname, folder = 'gen
     const year = new Date().getFullYear();
     const storageKey = `${folder}/${year}/${crypto.randomUUID()}.${ext}`;
 
+    const supabase = getSupabaseClient();
     const { error } = await supabase.storage
         .from(BUCKET)
         .upload(storageKey, buffer, {
@@ -77,6 +92,7 @@ export const uploadFile = async ({ buffer, mimetype, originalname, folder = 'gen
  */
 export const deleteFile = async (storageKey) => {
     if (!storageKey) return;
+    const supabase = getSupabaseClient();
     const { error } = await supabase.storage.from(BUCKET).remove([storageKey]);
     if (error) {
         console.error(`Supabase cleanup failed for ${storageKey}:`, error.message);
@@ -91,6 +107,7 @@ export const deleteFile = async (storageKey) => {
  */
 export const getPublicUrl = (storageKey) => {
     if (!storageKey) return null;
+    const supabase = getSupabaseClient();
     const { data } = supabase.storage.from(BUCKET).getPublicUrl(storageKey);
     return data.publicUrl;
 };
