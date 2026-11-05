@@ -1,0 +1,4 @@
+SOET frontend deployment marker
+Build: seo-geo-overhaul-2026-11-05
+Expected source: CodedCode04/School-Of-Engineering-and-Technology-Official-Website
+Expected project root: soet-client
