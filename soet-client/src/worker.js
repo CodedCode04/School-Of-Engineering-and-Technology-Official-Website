@@ -9,11 +9,11 @@ export default {
       return Response.redirect(url, 301);
     }
 
-    const isHtmlNavigation =
+    const isPageRoute =
       ["GET", "HEAD"].includes(request.method) &&
-      request.headers.get("Accept")?.includes("text/html");
+      !url.pathname.split("/").pop()?.includes(".");
 
-    if (isHtmlNavigation && url.pathname !== "/") {
+    if (isPageRoute && url.pathname !== "/") {
       const shellUrl = new URL("/", request.url);
       return env.ASSETS.fetch(new Request(shellUrl, request));
     }
