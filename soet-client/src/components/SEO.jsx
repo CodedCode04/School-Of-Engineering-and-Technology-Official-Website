@@ -1,15 +1,18 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
-const DEFAULT_TITLE = 'SOET - School of Engineering and Technology | Vikram University, Ujjain';
-const DEFAULT_DESCRIPTION = 'Official website of School of Engineering and Technology (SOET) at Vikram University, Ujjain. Explore B.Tech, M.Tech programs, faculty, research, and admissions.';
+const DEFAULT_TITLE = 'SOET | School of Engineering & Technology, Vikram University';
+const DEFAULT_DESCRIPTION = 'SOET is the official School of Engineering & Technology at Vikram University (Samrat Vikramaditya Vishwavidyalaya), Ujjain. Explore B.Tech, M.Tech programs, faculty & admissions.';
 const DEFAULT_KEYWORDS = 'SOET, SOET Ujjain, SOET Vikram University, School of Engineering and Technology, Vikram University, engineering college Ujjain';
+const SITE_URL = 'https://soet.ac.in';
 
-const getSiteUrl = () => import.meta.env.VITE_SITE_URL || (
-    typeof window !== 'undefined' ? window.location.origin : 'https://soet.ac.in'
-);
+const getSiteUrl = () => SITE_URL;
 
-const toAbsoluteUrl = (value) => new URL(value, getSiteUrl()).toString();
+const toAbsoluteUrl = (value) => {
+    const url = new URL(value, SITE_URL);
+    const pathname = url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '');
+    return `${SITE_URL}${pathname}${url.search}${url.hash}`;
+};
 
 const getInstitutionSchema = () => {
     const siteUrl = getSiteUrl().replace(/\/$/, '');
@@ -18,14 +21,16 @@ const getInstitutionSchema = () => {
         '@graph': [
             {
                 '@type': 'CollegeOrUniversity',
-                '@id': `${siteUrl}/#institution`,
-                name: 'SOET - School of Engineering and Technology, Vikram University',
-                alternateName: ['SOET', 'SOET Ujjain', 'School of Engineering and Technology Ujjain'],
+                '@id': `${siteUrl}/#organization`,
+                name: 'SOET - School of Engineering & Technology, Vikram University',
+                alternateName: 'SOET Vikram University',
                 url: `${siteUrl}/`,
+                logo: `${siteUrl}/assets/images/Vikram-university_Logo.png`,
                 parentOrganization: {
                     '@type': 'CollegeOrUniversity',
-                    name: 'Vikram University',
-                    url: 'https://vikramuniv.ac.in',
+                    name: 'Vikram University, Ujjain',
+                    alternateName: 'Samrat Vikramaditya Vishwavidyalaya',
+                    url: 'https://vikramuniv.ac.in/',
                 },
                 address: {
                     '@type': 'PostalAddress',
@@ -38,15 +43,17 @@ const getInstitutionSchema = () => {
             {
                 '@type': 'WebSite',
                 '@id': `${siteUrl}/#website`,
-                name: 'SOET - School of Engineering and Technology',
+                name: 'SOET - Vikram University',
+                alternateName: ['SOET', 'School of Engineering and Technology', 'SOET Ujjain', 'soet.ac.in'],
                 url: `${siteUrl}/`,
-                publisher: { '@id': `${siteUrl}/#institution` },
+                publisher: { '@id': `${siteUrl}/#organization` },
             },
             ...[
-                ['Faculty', `${siteUrl}/about#faculty`],
-                ['Programs', `${siteUrl}/academics`],
-                ['Admissions', `${siteUrl}/academics#admission-info`],
-                ['Events & Clubs', `${siteUrl}/activities`],
+                ['Faculty', `${siteUrl}/faculty`],
+                ['Programs', `${siteUrl}/programs`],
+                ['Admissions', `${siteUrl}/admissions`],
+                ['Departments', `${siteUrl}/departments`],
+                ['Contact', `${siteUrl}/contact`],
             ].map(([name, url], index) => ({
                 '@type': 'SiteNavigationElement',
                 name,
@@ -76,7 +83,7 @@ export default function SEO({
             description,
             url: canonical,
             isPartOf: { '@id': `${getSiteUrl().replace(/\/$/, '')}/#website` },
-            about: { '@id': `${getSiteUrl().replace(/\/$/, '')}/#institution` },
+            about: { '@id': `${getSiteUrl().replace(/\/$/, '')}/#organization` },
         },
         ...(schemaData ? (Array.isArray(schemaData) ? schemaData : [schemaData]) : []),
     ];
@@ -93,7 +100,8 @@ export default function SEO({
             <meta property="og:url" content={canonical} />
             <meta property="og:image" content={image} />
             <meta property="og:image:alt" content="SOET Vikram University campus" />
-            <meta property="og:site_name" content="SOET - School of Engineering and Technology, Vikram University" />
+            <meta property="og:site_name" content="SOET - Vikram University" />
+            <meta name="application-name" content="SOET - Vikram University" />
             <meta property="og:locale" content="en_IN" />
             <meta name="twitter:card" content="summary" />
             <meta name="twitter:site" content="@vuujjain" />
