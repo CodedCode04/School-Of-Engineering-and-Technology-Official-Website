@@ -111,9 +111,11 @@ export default function Footer() {
                     <div className="footer-col">
                         <h4 className="footer-col-title">Quick Links</h4>
                         <ul className="footer-nav-list">
-                            <li><Link to="/about">About Us</Link></li>
-                            <li><Link to="/academics">Academic Programs</Link></li>
-                            <li><a href="https://dte.mponline.gov.in/portal/services/onlinecounselling/counshomepage/home.aspx" target="_blank" rel="noopener noreferrer">Admissions (DTE MP) <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
+                            <li><Link to="/faculty">Faculty</Link></li>
+                            <li><Link to="/programs">Academic Programs</Link></li>
+                            <li><Link to="/admissions">Admissions</Link></li>
+                            <li><Link to="/departments">Departments</Link></li>
+                            <li><Link to="/contact">Contact</Link></li>
                             <li><Link to="/facilities">Facilities</Link></li>
                             <li><Link to="/activities">Training &amp; Placement</Link></li>
                         </ul>

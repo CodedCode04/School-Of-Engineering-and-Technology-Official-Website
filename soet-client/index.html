@@ -4,27 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     
     <!-- Primary SEO Meta Tags -->
-    <title>SOET - School of Engineering and Technology | Vikram University, Ujjain</title>
-    <meta name="title" content="SOET - School of Engineering and Technology | Vikram University, Ujjain">
-    <meta name="description" content="Official website of School of Engineering and Technology (SOET) at Vikram University, Ujjain. Explore B.Tech, M.Tech programs, faculty, research, and admissions.">
+    <title>SOET | School of Engineering &amp; Technology, Vikram University</title>
+    <meta name="title" content="SOET | School of Engineering &amp; Technology, Vikram University">
+    <meta name="description" content="SOET is the official School of Engineering &amp; Technology at Vikram University (Samrat Vikramaditya Vishwavidyalaya), Ujjain. Explore B.Tech, M.Tech programs, faculty &amp; admissions.">
     <meta name="keywords" content="SOET, SOET Ujjain, SOET Vikram University, School of Engineering and Technology, Vikram University, engineering college Ujjain">
     <meta name="author" content="School of Engineering and Technology, Samrat Vikramaditya Vishwavidyalaya">
     <meta name="application-version" content="seo-geo-overhaul-2026-11-05">
+    <meta name="application-name" content="SOET - Vikram University">
     <link rel="canonical" href="https://soet.ac.in/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="SOET - School of Engineering and Technology | Vikram University, Ujjain">
-    <meta property="og:description" content="Official website of School of Engineering and Technology (SOET) at Vikram University, Ujjain. Explore B.Tech, M.Tech programs, faculty, research, and admissions.">
+    <meta property="og:title" content="SOET | School of Engineering &amp; Technology, Vikram University">
+    <meta property="og:description" content="SOET is the official School of Engineering &amp; Technology at Vikram University (Samrat Vikramaditya Vishwavidyalaya), Ujjain. Explore B.Tech, M.Tech programs, faculty &amp; admissions.">
     <meta property="og:url" content="https://soet.ac.in/">
     <meta property="og:image" content="https://soet.ac.in/assets/images/Vikram-university_Logo.png">
     <meta property="og:image:alt" content="SOET Vikram University campus">
-    <meta property="og:site_name" content="SOET - School of Engineering and Technology, Vikram University">
+    <meta property="og:site_name" content="SOET - Vikram University">
     <meta property="og:locale" content="en_IN">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@vuujjain">
-    <meta name="twitter:title" content="SOET - School of Engineering and Technology | Vikram University, Ujjain">
-    <meta name="twitter:description" content="Official website of School of Engineering and Technology (SOET) at Vikram University, Ujjain. Explore B.Tech, M.Tech programs, faculty, research, and admissions.">
+    <meta name="twitter:title" content="SOET | School of Engineering &amp; Technology, Vikram University">
+    <meta name="twitter:description" content="SOET is the official School of Engineering &amp; Technology at Vikram University (Samrat Vikramaditya Vishwavidyalaya), Ujjain. Explore B.Tech, M.Tech programs, faculty &amp; admissions.">
     <meta name="twitter:image" content="https://soet.ac.in/assets/images/Vikram-university_Logo.png">
     <meta name="twitter:image:alt" content="SOET Vikram University campus">
 
@@ -33,15 +35,25 @@
         "@context": "https://schema.org",
         "@graph": [
             {
-                "@type": "CollegeOrUniversity",
-                "@id": "https://soet.ac.in/#institution",
-                "name": "SOET - School of Engineering and Technology, Vikram University",
-                "alternateName": ["SOET", "SOET Ujjain", "School of Engineering and Technology Ujjain"],
+                "@type": "WebSite",
+                "@id": "https://soet.ac.in/#website",
+                "name": "SOET - Vikram University",
+                "alternateName": ["SOET", "School of Engineering and Technology", "SOET Ujjain", "soet.ac.in"],
                 "url": "https://soet.ac.in/",
+                "publisher": {"@id": "https://soet.ac.in/#organization"}
+            },
+            {
+                "@type": "CollegeOrUniversity",
+                "@id": "https://soet.ac.in/#organization",
+                "name": "SOET - School of Engineering & Technology, Vikram University",
+                "alternateName": "SOET Vikram University",
+                "url": "https://soet.ac.in/",
+                "logo": "https://soet.ac.in/assets/images/Vikram-university_Logo.png",
                 "parentOrganization": {
                     "@type": "CollegeOrUniversity",
-                    "name": "Vikram University",
-                    "url": "https://vikramuniv.ac.in"
+                    "name": "Vikram University, Ujjain",
+                    "alternateName": "Samrat Vikramaditya Vishwavidyalaya",
+                    "url": "https://vikramuniv.ac.in/"
                 },
                 "address": {
                     "@type": "PostalAddress",
@@ -51,17 +63,11 @@
                     "addressCountry": "IN"
                 }
             },
-            {
-                "@type": "WebSite",
-                "@id": "https://soet.ac.in/#website",
-                "name": "SOET - School of Engineering and Technology",
-                "url": "https://soet.ac.in/",
-                "publisher": {"@id": "https://soet.ac.in/#institution"}
-            },
-            {"@type": "SiteNavigationElement", "name": "Faculty", "url": "https://soet.ac.in/about#faculty", "position": 1},
-            {"@type": "SiteNavigationElement", "name": "Programs", "url": "https://soet.ac.in/academics", "position": 2},
-            {"@type": "SiteNavigationElement", "name": "Admissions", "url": "https://soet.ac.in/academics#admission-info", "position": 3},
-            {"@type": "SiteNavigationElement", "name": "Events & Clubs", "url": "https://soet.ac.in/activities", "position": 4}
+            {"@type": "SiteNavigationElement", "name": "Faculty", "url": "https://soet.ac.in/faculty", "position": 1},
+            {"@type": "SiteNavigationElement", "name": "Programs", "url": "https://soet.ac.in/programs", "position": 2},
+            {"@type": "SiteNavigationElement", "name": "Admissions", "url": "https://soet.ac.in/admissions", "position": 3},
+            {"@type": "SiteNavigationElement", "name": "Departments", "url": "https://soet.ac.in/departments", "position": 4},
+            {"@type": "SiteNavigationElement", "name": "Contact", "url": "https://soet.ac.in/contact", "position": 5}
         ]
     }
     </script>

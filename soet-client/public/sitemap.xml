@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url><loc>https://soet.ac.in/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
+    <url><loc>https://soet.ac.in/</loc><lastmod>2026-11-06</lastmod><priority>1.0</priority><changefreq>weekly</changefreq></url>
+    <url><loc>https://soet.ac.in/faculty</loc><lastmod>2026-11-06</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
+    <url><loc>https://soet.ac.in/programs</loc><lastmod>2026-11-06</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
+    <url><loc>https://soet.ac.in/admissions</loc><lastmod>2026-11-06</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
+    <url><loc>https://soet.ac.in/departments</loc><lastmod>2026-11-06</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
     <url><loc>https://soet.ac.in/about</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
     <url><loc>https://soet.ac.in/academics</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
     <url><loc>https://soet.ac.in/activities</loc><priority>0.8</priority><changefreq>weekly</changefreq></url>
     <url><loc>https://soet.ac.in/announcements</loc><priority>0.7</priority><changefreq>daily</changefreq></url>
-    <url><loc>https://soet.ac.in/contact</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+    <url><loc>https://soet.ac.in/contact</loc><lastmod>2026-11-06</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
     <url><loc>https://soet.ac.in/facilities</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
     <url><loc>https://soet.ac.in/syllabus</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
     <url><loc>https://soet.ac.in/privacy-policy</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
