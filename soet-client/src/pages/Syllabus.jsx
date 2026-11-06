@@ -485,7 +485,7 @@ export default function Syllabus() {
         <>
             <SEO
                 title="Engineering Syllabus | SOET Ujjain"
-                description="Access B.Tech, M.Tech, Diploma, and working professional engineering syllabi for SOET, Vikram University, Ujjain."
+                description="Access B.Tech, M.Tech, Diploma, and working professional engineering syllabus for SOET, Vikram University, Ujjain."
                 keywords="SOET syllabus, B.Tech syllabus Ujjain, M.Tech syllabus, Vikram University syllabus"
                 canonicalUrl="/syllabus"
             />
@@ -564,7 +564,7 @@ export default function Syllabus() {
                         <div style={{ marginBottom: '56px' }}>
                             <SectionHeader
                                 eyebrow="UNDERGRADUATE PROGRAMS (4 YEARS)"
-                                title="Bachelor of Technology (B.Tech) Syllabi"
+                                title="Bachelor of Technology (B.Tech) Syllabus"
                                 subtitle="AICTE-aligned 4-year curricula with Choice Based Credit System (CBCS) across 9 engineering specializations."
                                 align="left"
                             />
@@ -628,7 +628,7 @@ export default function Syllabus() {
                         <div style={{ marginBottom: '56px' }}>
                             <SectionHeader
                                 eyebrow="POSTGRADUATE PROGRAMS (2 YEARS)"
-                                title="Master of Technology (M.Tech) Syllabi"
+                                title="Master of Technology (M.Tech) Syllabus"
                                 subtitle="10 advanced engineering specializations with research dissertation and state-of-the-art laboratory coursework (18 seats each)."
                                 align="left"
                             />
@@ -740,7 +740,7 @@ export default function Syllabus() {
                         <div style={{ marginBottom: '56px' }}>
                             <SectionHeader
                                 eyebrow="POLYTECHNIC STUDIES (3 YEARS)"
-                                title="Diploma in Engineering Syllabi"
+                                title="Diploma in Engineering Syllabus"
                                 subtitle="Practical and technical skill-building programs across 5 foundational engineering disciplines (30 seats each)."
                                 align="left"
                             />
