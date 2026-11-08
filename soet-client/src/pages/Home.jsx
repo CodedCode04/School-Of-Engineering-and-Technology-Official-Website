@@ -44,7 +44,7 @@ export default function Home() {
                     {
                         '@context': 'https://schema.org',
                         '@type': 'WebPage',
-                        name: 'SOET - School of Engineering and Technology, Vikram University',
+                        name: 'SOET - School of Engineering and Technology, Samrat Vikramaditya University',
                         description: 'Official overview of SOET engineering education, programmes, facilities, and student support in Ujjain.',
                         url: 'https://soet.ac.in/',
                     },
