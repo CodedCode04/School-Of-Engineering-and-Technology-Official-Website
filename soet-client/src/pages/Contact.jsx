@@ -116,9 +116,9 @@ export default function Contact() {
     return (
         <>
             <SEO
-                title="Contact SOET Ujjain | Vikram University"
-                description="Get the official address, phone, email, directions, and enquiry contact details for the School of Engineering and Technology, Vikram University, Ujjain."
-                keywords="contact SOET Ujjain, SOET Vikram University address, engineering college Ujjain contact"
+                title="Contact SOET Samrat Vikramaditya University | Engineering College Campus in Ujjain"
+                description="Get the official address, phone, email, directions, and enquiry details for SOET Samrat Vikramaditya University in Ujjain."
+                keywords="contact SOET Ujjain, Samrat Vikramaditya University address, engineering college Ujjain contact"
                 canonicalUrl="/contact"
                 schemaData={[
                     {
@@ -131,7 +131,7 @@ export default function Contact() {
                         '@context': 'https://schema.org',
                         '@type': 'LocalBusiness',
                         '@id': 'https://soet.ac.in/#localbusiness',
-                        name: 'School of Engineering and Technology (SOET), Vikram University',
+                        name: 'School of Engineering and Technology (SOET), Samrat Vikramaditya University',
                         url: 'https://soet.ac.in/contact',
                         telephone: '+91-9893295134',
                         email: 'contact@soet.ac.in',

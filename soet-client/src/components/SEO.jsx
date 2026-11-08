@@ -1,9 +1,9 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
-const DEFAULT_TITLE = 'SOET | School of Engineering & Technology, Vikram University';
-const DEFAULT_DESCRIPTION = 'SOET is the official School of Engineering & Technology at Vikram University (Samrat Vikramaditya Vishwavidyalaya), Ujjain. Explore B.Tech, M.Tech programs, faculty & admissions.';
-const DEFAULT_KEYWORDS = 'SOET, SOET Ujjain, SOET Vikram University, School of Engineering and Technology, Vikram University, engineering college Ujjain';
+const DEFAULT_TITLE = 'SOET Samrat Vikramaditya University | Top Government Engineering College in Ujjain, MP';
+const DEFAULT_DESCRIPTION = 'School of Engineering & Technology (SOET) at Samrat Vikramaditya University is a premier AICTE-approved government engineering college in Ujjain, Madhya Pradesh offering B.Tech and M.Tech programs.';
+const DEFAULT_KEYWORDS = 'Engineering colleges in Ujjain, Engineering colleges in MP, Government engineering college in Ujjain, SOET Samrat Vikramaditya University, B.Tech colleges in Ujjain, M.Tech colleges in Madhya Pradesh, Samrat Vikramaditya University Ujjain engineering';
 const SITE_URL = 'https://soet.ac.in';
 
 const getSiteUrl = () => SITE_URL;
@@ -22,14 +22,13 @@ const getInstitutionSchema = () => {
             {
                 '@type': 'CollegeOrUniversity',
                 '@id': `${siteUrl}/#organization`,
-                name: 'SOET - School of Engineering & Technology, Vikram University',
-                alternateName: 'SOET Vikram University',
+                name: 'School of Engineering and Technology, Samrat Vikramaditya University',
+                alternateName: ['SOET Ujjain', 'SOET Samrat Vikramaditya University'],
                 url: `${siteUrl}/`,
                 logo: `${siteUrl}/assets/images/Vikram-university_Logo.png`,
                 parentOrganization: {
                     '@type': 'CollegeOrUniversity',
-                    name: 'Vikram University, Ujjain',
-                    alternateName: 'Samrat Vikramaditya Vishwavidyalaya',
+                    name: 'Samrat Vikramaditya University, Ujjain',
                     url: 'https://vikramuniv.ac.in/',
                 },
                 address: {
@@ -38,13 +37,30 @@ const getInstitutionSchema = () => {
                     addressRegion: 'Madhya Pradesh',
                     postalCode: '456010',
                     addressCountry: 'IN',
+                    streetAddress: 'Samrat Vikramaditya University Campus, University Road',
+                },
+                geo: { '@type': 'GeoCoordinates', latitude: 23.1765, longitude: 75.7885 },
+                hasOfferCatalog: {
+                    '@type': 'OfferCatalog',
+                    name: 'SOET B.Tech and M.Tech Engineering Programs',
+                    itemListElement: [
+                        'B.Tech Civil Engineering',
+                        'B.Tech Computer Science and Engineering',
+                        'B.Tech Electrical Engineering',
+                        'B.Tech Electronics and Communication Engineering',
+                        'B.Tech Mechanical Engineering',
+                        'M.Tech Engineering Programs',
+                    ].map((name) => ({
+                        '@type': 'Offer',
+                        itemOffered: { '@type': 'Course', name },
+                    })),
                 },
             },
             {
                 '@type': 'WebSite',
                 '@id': `${siteUrl}/#website`,
-                name: 'SOET - Vikram University',
-                alternateName: ['SOET', 'School of Engineering and Technology', 'SOET Ujjain', 'soet.ac.in'],
+                name: 'SOET Samrat Vikramaditya University',
+                alternateName: ['SOET Ujjain', 'SOET Samrat Vikramaditya University', 'soet.ac.in'],
                 url: `${siteUrl}/`,
                 publisher: { '@id': `${siteUrl}/#organization` },
             },
@@ -99,16 +115,16 @@ export default function SEO({
             <meta property="og:description" content={description} />
             <meta property="og:url" content={canonical} />
             <meta property="og:image" content={image} />
-            <meta property="og:image:alt" content="SOET Vikram University campus" />
-            <meta property="og:site_name" content="SOET - Vikram University" />
-            <meta name="application-name" content="SOET - Vikram University" />
+            <meta property="og:image:alt" content="SOET Samrat Vikramaditya University campus" />
+            <meta property="og:site_name" content="SOET Samrat Vikramaditya University" />
+            <meta name="application-name" content="SOET Samrat Vikramaditya University" />
             <meta property="og:locale" content="en_IN" />
             <meta name="twitter:card" content="summary" />
             <meta name="twitter:site" content="@vuujjain" />
             <meta name="twitter:title" content={title} />
             <meta name="twitter:description" content={description} />
             <meta name="twitter:image" content={image} />
-            <meta name="twitter:image:alt" content="SOET Vikram University campus" />
+            <meta name="twitter:image:alt" content="SOET Samrat Vikramaditya University campus" />
             {schemas.map((schema, index) => (
                 <script key={index} type="application/ld+json">
                     {JSON.stringify(schema)}

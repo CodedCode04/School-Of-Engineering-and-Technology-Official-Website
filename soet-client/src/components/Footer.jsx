@@ -40,7 +40,7 @@ export default function Footer() {
                         <div className="footer-brand-logos">
                             <img 
                                 src="/assets/images/Vikram-university_Logo.png" 
-                                alt="SOET Vikram University logo - Samrat Vikramaditya Vishwavidyalaya" 
+                                alt="SOET Samrat Vikramaditya University logo"
                                 className="footer-brand-logo"
                                 loading="lazy"
                             />
@@ -48,7 +48,7 @@ export default function Footer() {
                             <a href="https://www.codedcode.tech/society" target="_blank" rel="noopener noreferrer" title="Code_d_Code Society">
                                 <img 
                                     src="/assets/images/Code_D_Code Logo.png" 
-                                    alt="Code_d_Code Society logo at SOET Vikram University" 
+                                    alt="Code_d_Code Society logo at SOET Samrat Vikramaditya University"
                                     className="footer-brand-logo"
                                     loading="lazy"
                                 />
@@ -112,11 +112,12 @@ export default function Footer() {
                         <h4 className="footer-col-title">Quick Links</h4>
                         <ul className="footer-nav-list">
                             <li><Link to="/faculty">Faculty</Link></li>
-                            <li><Link to="/programs">Academic Programs</Link></li>
-                            <li><Link to="/admissions">Admissions</Link></li>
+                            <li><Link to="/programs">B.Tech Courses in Ujjain</Link></li>
+                            <li><Link to="/programs#mtech-programs">M.Tech AI &amp; Data Science</Link></li>
+                            <li><Link to="/admissions">SOET Admissions</Link></li>
                             <li><Link to="/departments">Departments</Link></li>
                             <li><Link to="/contact">Contact</Link></li>
-                            <li><Link to="/facilities">Facilities</Link></li>
+                            <li><Link to="/facilities">Campus Facilities</Link></li>
                             <li><Link to="/activities">Training &amp; Placement</Link></li>
                         </ul>
                     </div>
@@ -145,7 +146,11 @@ export default function Footer() {
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">
                                     <i className="fas fa-map-marker-alt"></i>
                                 </div>
-                                <span>School of Engineering &amp; Technology (SOET), Samrat Vikramaditya University Campus, Dewas Road, Ujjain, Madhya Pradesh 456010, India</span>
+                                <address>
+                                    <strong>School of Engineering and Technology (SOET)</strong><br />
+                                    Samrat Vikramaditya University Campus, University Road<br />
+                                    Ujjain, Madhya Pradesh - 456010
+                                </address>
                             </li>
                             <li>
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">
@@ -162,7 +167,10 @@ export default function Footer() {
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">
                                     <i className="fas fa-phone-alt"></i>
                                 </div>
-                                <a href="tel:+919893295134">+91 9893295134, 8770122362</a>
+                                <address>
+                                    <a href="tel:+919893295134">+91 9893295134</a>,{' '}
+                                    <a href="tel:+918770122362">8770122362</a>
+                                </address>
                             </li>
                             <li>
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">

@@ -4,51 +4,24 @@ import Button from '../components/Button';
 import StatsStrip from '../components/StatsStrip';
 import SectionHeader from '../components/SectionHeader';
 import SEO from '../components/SEO';
-import FAQSection from '../components/FAQSection';
-
-const HOME_FAQS = [
-    {
-        question: 'What is SOET Ujjain?',
-        answer: 'SOET is the School of Engineering and Technology at Vikram University, also known as Samrat Vikramaditya Vishwavidyalaya, in Ujjain, Madhya Pradesh.',
-    },
-    {
-        question: 'Where is SOET located?',
-        answer: 'SOET is located at the Samrat Vikramaditya Vishwavidyalaya campus on Dewas Road, Ujjain, Madhya Pradesh 456010, India.',
-    },
-    {
-        question: 'What information is available on the SOET website?',
-        answer: 'The website provides information about engineering programmes, admissions, faculty, laboratories, facilities, activities, announcements, syllabus, and official contact channels.',
-    },
-    {
-        question: 'How can I contact SOET for placement or internship assistance?',
-        answer: 'For placement and internship assistance, email the Training and Placement Office at tpo@soet.ac.in.',
-    },
-];
-
-const HOME_FAQ_SCHEMA = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: HOME_FAQS.map(({ question, answer }) => ({
-        '@type': 'Question',
-        name: question,
-        acceptedAnswer: { '@type': 'Answer', text: answer },
-    })),
-};
+import SeoInfoSection from '../components/SeoInfoSection';
 
 export default function Home() {
     return (
         <>
             <SEO
+                title="SOET Samrat Vikramaditya University | Top Government Engineering College in Ujjain, MP"
+                description="Explore B.Tech & M.Tech courses at SOET Samrat Vikramaditya University, the leading AICTE-approved government engineering college in Ujjain, Madhya Pradesh."
+                keywords="Engineering colleges in Ujjain, Engineering colleges in MP, Government engineering college in Ujjain, SOET Samrat Vikramaditya University"
                 canonicalUrl="/"
                 schemaData={[
                     {
                         '@context': 'https://schema.org',
                         '@type': 'WebPage',
-                        name: 'SOET - School of Engineering and Technology, Vikram University',
+                        name: 'School of Engineering and Technology, Samrat Vikramaditya University',
                         description: 'Official overview of SOET engineering education, programmes, facilities, and student support in Ujjain.',
                         url: 'https://soet.ac.in/',
                     },
-                    HOME_FAQ_SCHEMA,
                 ]}
             />
             {/* ========================================
@@ -64,7 +37,7 @@ export default function Home() {
                                 <span>AICTE Approved | Academic Year 2026-27</span>
                             </div>
                             <h1 className="hero-title">
-                                School of Engineering and Technology (SOET) - <span className="hero-title-accent">Vikram University</span>
+                                School of Engineering &amp; Technology (SOET), Samrat Vikramaditya University — Premier Government Engineering College in Ujjain, Madhya Pradesh
                             </h1>
                             <p className="hero-description">
                                 School of Engineering &amp; Technology (SoET), Samrat Vikramaditya Vishwavidyalaya Ujjain – Your premier destination for quality engineering education, industry exposure, and holistic development.
@@ -110,7 +83,7 @@ export default function Home() {
                             <div className="hero-image-frame">
                                 <img 
                                     src="/assets/images/College Pics/College/IMG-20241226-WA0011.jpg" 
-                                    alt="SOET Vikram University campus building - modern engineering education facility in Ujjain" 
+                                    alt="SOET Samrat Vikramaditya University campus building - modern engineering education facility in Ujjain"
                                     className="hero-campus-photo"
                                     loading="lazy"
                                 />
@@ -450,7 +423,7 @@ export default function Home() {
                     <div className="bento-card bento-main">
                         <img 
                             src="/assets/images/College Pics/College/IMG-20241226-WA0010.jpg" 
-                            alt="SOET Vikram University main academic building exterior" 
+                            alt="SOET Samrat Vikramaditya University main academic building exterior"
                             loading="lazy" 
                         />
                         <div className="bento-glass-bar">
@@ -460,7 +433,7 @@ export default function Home() {
                     <div className="bento-card">
                         <img 
                             src="/assets/images/College Pics/LAB/Computer Lab.jpg" 
-                            alt="SOET Vikram University computer laboratory for engineering students" 
+                            alt="SOET Samrat Vikramaditya University computer laboratory for engineering students"
                             loading="lazy" 
                         />
                         <div className="bento-glass-bar">
@@ -470,7 +443,7 @@ export default function Home() {
                     <div className="bento-card">
                         <img 
                             src="/assets/images/College Pics/LAB/Electronics Lab.jpg" 
-                            alt="SOET Vikram University electronics laboratory with modern equipment" 
+                            alt="SOET Samrat Vikramaditya University electronics laboratory with modern equipment"
                             loading="lazy" 
                         />
                         <div className="bento-glass-bar">
@@ -480,7 +453,7 @@ export default function Home() {
                     <div className="bento-card">
                         <img 
                             src="/assets/images/College Pics/LAB/Civil Lab.jpg" 
-                            alt="SOET Vikram University civil engineering laboratory" 
+                            alt="SOET Samrat Vikramaditya University civil engineering laboratory"
                             loading="lazy" 
                         />
                         <div className="bento-glass-bar">
@@ -490,7 +463,7 @@ export default function Home() {
                     <div className="bento-card">
                         <img 
                             src="/assets/images/College Pics/LAB/Mechenical Lab.jpg" 
-                            alt="SOET Vikram University mechanical engineering laboratory" 
+                            alt="SOET Samrat Vikramaditya University mechanical engineering laboratory"
                             loading="lazy" 
                         />
                         <div className="bento-glass-bar">
@@ -523,7 +496,7 @@ export default function Home() {
                         <div className="society-logo-wrapper">
                             <img 
                                 src="/assets/images/Code_D_Code Logo.png" 
-                                alt="Code_d_Code Society logo at SOET Vikram University" 
+                                alt="Code_d_Code Society logo at SOET Samrat Vikramaditya University"
                                 className="society-logo-img"
                                 loading="lazy"
                             />
@@ -568,11 +541,7 @@ export default function Home() {
         </div>
     </section>
 
-    <FAQSection
-        id="home-faq"
-        subtitle="Direct answers about SOET Ujjain, programmes, location, and support."
-        items={HOME_FAQS}
-    />
+    <SeoInfoSection />
     </>
     );
 }

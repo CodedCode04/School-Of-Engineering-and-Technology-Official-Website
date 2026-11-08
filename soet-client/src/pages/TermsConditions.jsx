@@ -6,8 +6,8 @@ export default function TermsConditions() {
     return (
         <>
             <SEO
-                title="Terms & Conditions | SOET Vikram University, Ujjain"
-                description="Read the Terms and Conditions for using the School of Engineering and Technology, Vikram University website."
+                title="Terms & Conditions | SOET Samrat Vikramaditya University, Ujjain"
+                description="Read the Terms and Conditions for using the School of Engineering and Technology, Samrat Vikramaditya University website."
                 canonicalUrl="/terms-and-conditions"
             />
             <PageBanner
@@ -19,7 +19,7 @@ export default function TermsConditions() {
                 <div className="container legal-content">
                     <p className="legal-updated">Last updated: June 11, 2026</p>
                     <h2>Using this website</h2>
-                    <p>This website provides general information about the School of Engineering and Technology, Vikram University, Ujjain, including programmes, facilities, activities, notices, and contact information. Please verify admission, fee, examination, and academic details through the official university or government portal where applicable.</p>
+                    <p>This website provides general information about the School of Engineering and Technology, Samrat Vikramaditya University, Ujjain, including programmes, facilities, activities, notices, and contact information. Please verify admission, fee, examination, and academic details through the official university or government portal where applicable.</p>
                     <h2>Accuracy and availability</h2>
                     <p>We aim to keep information accurate and current, but content may change without notice. SOET does not guarantee that the website or every item of content will always be available, complete, or free from errors.</p>
                     <h2>External links</h2>

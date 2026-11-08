@@ -395,6 +395,39 @@ h1, h2, h3, h4, h5, h6 {
     max-width: 760px;
 }
 
+.seo-info-section {
+    background: var(--cream-50);
+    padding: var(--space-64) 0;
+}
+
+.seo-info-copy,
+.seo-info-faq {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.seo-info-copy {
+    margin-bottom: var(--space-64);
+}
+
+.seo-info-copy h2,
+.seo-info-faq h2 {
+    color: var(--indigo-900);
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    line-height: 1.2;
+    margin: 0 0 var(--space-24);
+}
+
+.seo-info-copy p {
+    color: var(--text-body);
+    line-height: 1.75;
+    max-width: 860px;
+}
+
+.seo-info-faq h2 {
+    margin-bottom: var(--space-32);
+}
+
 .sitemap-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1912,6 +1945,11 @@ section {
     font-size: 13px;
     flex-shrink: 0;
     margin-top: 2px;
+}
+
+.footer-contact-list address {
+    font-style: normal;
+    margin: 0;
 }
 
 .footer-contact-list a {
@@ -16050,7 +16088,5 @@ section {
         transition: none !important;
     }
 }
-
-
 
 

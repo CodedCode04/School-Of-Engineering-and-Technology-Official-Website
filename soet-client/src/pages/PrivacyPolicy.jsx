@@ -6,8 +6,8 @@ export default function PrivacyPolicy() {
     return (
         <>
             <SEO
-                title="Privacy Policy | SOET Vikram University, Ujjain"
-                description="Read the Privacy Policy for the School of Engineering and Technology, Vikram University, Ujjain."
+                title="Privacy Policy | SOET Samrat Vikramaditya University, Ujjain"
+                description="Read the Privacy Policy for the School of Engineering and Technology, Samrat Vikramaditya University, Ujjain."
                 canonicalUrl="/privacy-policy"
             />
             <PageBanner

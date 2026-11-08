@@ -62,6 +62,7 @@ export default function App() {
             <Route path="/faculty" element={<About />} />
             <Route path="/academics" element={<Academics />} />
             <Route path="/programs" element={<Academics />} />
+            <Route path="/courses" element={<Academics />} />
             <Route path="/admissions" element={<Academics />} />
             <Route path="/departments" element={<Academics />} />
             <Route path="/activities" element={<Activities />} />

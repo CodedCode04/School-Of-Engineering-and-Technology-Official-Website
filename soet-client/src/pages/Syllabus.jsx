@@ -485,8 +485,8 @@ export default function Syllabus() {
         <>
             <SEO
                 title="Engineering Syllabus | SOET Ujjain"
-                description="Access B.Tech, M.Tech, Diploma, and working professional engineering syllabi for SOET, Vikram University, Ujjain."
-                keywords="SOET syllabus, B.Tech syllabus Ujjain, M.Tech syllabus, Vikram University syllabus"
+                description="Access B.Tech, M.Tech, Diploma, and working professional engineering syllabi for SOET, Samrat Vikramaditya University, Ujjain."
+                keywords="SOET syllabus, B.Tech syllabus Ujjain, M.Tech syllabus, Samrat Vikramaditya University syllabus"
                 canonicalUrl="/syllabus"
             />
             <PageBanner
