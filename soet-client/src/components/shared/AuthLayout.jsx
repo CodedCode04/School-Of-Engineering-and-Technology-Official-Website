@@ -10,6 +10,7 @@ import './auth-layout.css';
  * - Two-column split on lg and above:
  *   - Left panel: Indigo-950 to Indigo-900 gradient, blueprint grid 4-6%,
  *     Samrat Vikramaditya University, Ujjain logo asset, bold "SoET" lockup, full college name in white / cream-200.
+ *     Showcases college campus image below college name.
  *   - Right panel: Cream-50 background, vertically centered form Card (max-width 560px, padding 40px desktop / 24px mobile).
  * - Mobile (< 1024px): Left panel collapses into 72px branded top bar.
  * - Card header: h1 in indigo-900, helper sentence in muted text.
@@ -22,7 +23,10 @@ export default function AuthLayout({
     topAction,
     cardMaxWidth = '560px',
     padding = 'form',
-    className = ''
+    className = '',
+    showCollegeImage = true,
+    collegeImageSrc = '/assets/images/College Pics/College/IMG-20241226-WA0011.jpg',
+    collegeImageAlt = 'School of Engineering and Technology, Vikram University Campus Building'
 }) {
     return (
         <div className={`soet-auth-root ${className}`.trim()}>
@@ -53,6 +57,36 @@ export default function AuthLayout({
                             Samrat Vikramaditya Vishwavidyalaya, Ujjain
                         </div>
                     </div>
+
+                    {showCollegeImage && (
+                        <div className="soet-auth-campus-card" aria-label={collegeImageAlt}>
+                            <div className="soet-auth-campus-media">
+                                <img
+                                    src={collegeImageSrc}
+                                    alt={collegeImageAlt}
+                                    className="soet-auth-campus-img"
+                                    loading="lazy"
+                                />
+                                <div className="soet-auth-campus-badge">
+                                    <i className="fas fa-university" aria-hidden="true"></i>
+                                    <span>Main Campus</span>
+                                </div>
+                            </div>
+                            <div className="soet-auth-campus-body">
+                                <div className="soet-auth-campus-title">
+                                    Engineering &amp; Technology Block
+                                </div>
+                                <div className="soet-auth-campus-meta">
+                                    <span className="soet-auth-campus-chip">
+                                        <i className="fas fa-microchip" aria-hidden="true"></i> Advanced Labs
+                                    </span>
+                                    <span className="soet-auth-campus-chip">
+                                        <i className="fas fa-graduation-cap" aria-hidden="true"></i> AICTE Approved
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </div>
 
                 <div className="soet-auth-brand-footer">
