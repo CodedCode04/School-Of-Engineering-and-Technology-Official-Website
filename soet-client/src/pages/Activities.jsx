@@ -4,6 +4,7 @@ import PageBanner from '../components/PageBanner';
 import SectionHeader from '../components/SectionHeader';
 import Card from '../components/Card';
 import FeatureCard from '../components/FeatureCard';
+import SEO from '../components/SEO';
 
 const BREADCRUMBS = [
     { label: 'Home', to: '/' },
@@ -46,6 +47,8 @@ function EventCard({ image, badge, title, description, details }) {
                         src={image}
                         alt={title}
                         onError={() => setImgError(true)}
+                        width="640"
+                        height="360"
                         loading="lazy"
                         className="event-card-img"
                     />
@@ -145,6 +148,12 @@ export default function Activities() {
 
     return (
         <>
+            <SEO
+                title="Activities, Events & Clubs | SOET Ujjain"
+                description="Discover academic activities, cultural events, sports, social initiatives, and student clubs at SOET, Samrat Vikramaditya University, Ujjain."
+                keywords="SOET activities, SOET events, engineering college clubs Ujjain, SOET student clubs"
+                canonicalUrl="/activities"
+            />
             {/* Page Header */}
             <PageBanner
                 title="Student Activities"

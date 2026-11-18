@@ -38,6 +38,14 @@ export default function Login() {
             toast.success('Login successful! Redirecting...');
             
             if (user.status !== 'approved' && user.role !== 'admin') {
+                if (user.role === 'student') {
+                    navigate('/student-dashboard');
+                    return;
+                }
+                if (user.role === 'alumni') {
+                    navigate('/alumni');
+                    return;
+                }
                 navigate('/awaiting-approval');
                 return;
             }
@@ -48,7 +56,7 @@ export default function Login() {
                 case 'teacher': navigate('/teacher-dashboard'); break;
                 case 'student': navigate('/student-dashboard'); break;
                 case 'tpo': navigate('/tpo-dashboard'); break;
-                case 'alumni': navigate('/alumni-dashboard'); break;
+                case 'alumni': navigate('/alumni'); break;
                 default: navigate('/');
             }
         } catch (error) {

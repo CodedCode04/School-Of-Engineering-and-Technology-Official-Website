@@ -4,8 +4,9 @@ import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import { getRoleNavItems } from '../utils/dashboardNav';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 export default function StudentPortfolio() {
     const { api } = useAuth();
@@ -311,7 +312,7 @@ export default function StudentPortfolio() {
                                 {profile.resumeFile && (
                                     <div style={{ marginBottom: '10px' }}>
                                         <a
-                                            href={`${API_URL}${profile.resumeFile}`}
+                                            href={resolveAssetUrl(profile.resumeFile)}
                                             target="_blank"
                                             rel="noreferrer"
                                             style={{
@@ -548,7 +549,7 @@ export default function StudentPortfolio() {
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '12px', borderTop: '1px solid #F3F4F6' }}>
                                         {ach.certificateFile ? (
                                             <a
-                                                href={`${API_URL}${ach.certificateFile}`}
+                                                href={resolveAssetUrl(ach.certificateFile)}
                                                 target="_blank"
                                                 rel="noreferrer"
                                                 style={{ fontSize: '12px', color: '#4F46E5', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}

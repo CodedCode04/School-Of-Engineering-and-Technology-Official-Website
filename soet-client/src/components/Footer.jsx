@@ -40,7 +40,7 @@ export default function Footer() {
                         <div className="footer-brand-logos">
                             <img 
                                 src="/assets/images/Vikram-university_Logo.png" 
-                                alt="Samrat Vikramaditya Vishwavidyalaya Logo" 
+                                alt="SOET Samrat Vikramaditya University logo"
                                 className="footer-brand-logo"
                                 loading="lazy"
                             />
@@ -48,7 +48,7 @@ export default function Footer() {
                             <a href="https://www.codedcode.tech/society" target="_blank" rel="noopener noreferrer" title="Code_d_Code Society">
                                 <img 
                                     src="/assets/images/Code_D_Code Logo.png" 
-                                    alt="Code_d_Code Society Logo" 
+                                    alt="Code_d_Code Society logo at SOET Samrat Vikramaditya University"
                                     className="footer-brand-logo"
                                     loading="lazy"
                                 />
@@ -111,10 +111,13 @@ export default function Footer() {
                     <div className="footer-col">
                         <h4 className="footer-col-title">Quick Links</h4>
                         <ul className="footer-nav-list">
-                            <li><Link to="/about">About Us</Link></li>
-                            <li><Link to="/academics">Academic Programs</Link></li>
-                            <li><a href="https://dte.mponline.gov.in/portal/services/onlinecounselling/counshomepage/home.aspx" target="_blank" rel="noopener noreferrer">Admissions (DTE MP) <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
-                            <li><Link to="/facilities">Facilities</Link></li>
+                            <li><Link to="/faculty">Faculty</Link></li>
+                            <li><Link to="/programs">B.Tech Courses in Ujjain</Link></li>
+                            <li><Link to="/programs#mtech-programs">M.Tech AI &amp; Data Science</Link></li>
+                            <li><Link to="/admissions">SOET Admissions</Link></li>
+                            <li><Link to="/departments">Departments</Link></li>
+                            <li><Link to="/contact">Contact</Link></li>
+                            <li><Link to="/facilities">Campus Facilities</Link></li>
                             <li><Link to="/activities">Training &amp; Placement</Link></li>
                         </ul>
                     </div>
@@ -128,6 +131,10 @@ export default function Footer() {
                             <li><a href="https://btechresults.vikramuniv.ac.in/public/index.php" target="_blank" rel="noopener noreferrer">Examination Results <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
                             <li><a href="https://vikramuniv.ac.in/academic-calendar/" target="_blank" rel="noopener noreferrer">Academic Calendar <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
                             <li><a href="https://www.aicte.gov.in/" target="_blank" rel="noopener noreferrer">AICTE Official Portal <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
+                            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+                            <li><Link to="/terms-and-conditions">Terms &amp; Conditions</Link></li>
+                            <li><Link to="/refund-and-payment-policy">Refund &amp; Payment Policy</Link></li>
+                            <li><Link to="/sitemap">Website Sitemap</Link></li>
                         </ul>
                     </div>
 
@@ -139,19 +146,31 @@ export default function Footer() {
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">
                                     <i className="fas fa-map-marker-alt"></i>
                                 </div>
-                                <span>School of Engineering &amp; Technology (SoET), Vikram University Campus, Ujjain (M.P.) – 456010</span>
+                                <address>
+                                    <strong>School of Engineering and Technology (SOET)</strong><br />
+                                    Samrat Vikramaditya University Campus, University Road<br />
+                                    Ujjain, Madhya Pradesh - 456010
+                                </address>
                             </li>
                             <li>
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">
                                     <i className="fas fa-envelope"></i>
                                 </div>
-                                <a href="mailto:soetvikramujn@gmail.com">soetvikramujn@gmail.com</a>
+                                <span>
+                                    <a href="mailto:contact@soet.ac.in">General: contact@soet.ac.in</a><br />
+                                    <a href="mailto:tpo@soet.ac.in">Placement &amp; internships: tpo@soet.ac.in</a><br />
+                                    <a href="mailto:admin@soet.ac.in">Results &amp; verification: admin@soet.ac.in</a><br />
+                                    <a href="mailto:soetvikramujn@gmail.com">Additional support: soetvikramujn@gmail.com</a>
+                                </span>
                             </li>
                             <li>
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">
                                     <i className="fas fa-phone-alt"></i>
                                 </div>
-                                <a href="tel:+919893295134">+91 9893295134, 8770122362</a>
+                                <address>
+                                    <a href="tel:+919893295134">+91 9893295134</a>,{' '}
+                                    <a href="tel:+918770122362">8770122362</a>
+                                </address>
                             </li>
                             <li>
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">
@@ -176,7 +195,7 @@ export default function Footer() {
                     <div className="footer-meta">
                         <span>Visitors: <strong id="visitor-count">{visitorCount.toLocaleString()}</strong></span>
                         <span className="footer-meta-sep" aria-hidden="true">•</span>
-                        <span>Updated: June 11, 2026</span>
+                        <span>Updated: November 5, 2026</span>
                     </div>
                 </div>
             </div>

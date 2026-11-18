@@ -14,9 +14,16 @@ const AnnouncementSchema = new mongoose.Schema({
         type: String,
         default: null
     },
+    // Supabase storage key for the cover image (used to delete on update/delete)
+    coverImageKey: {
+        type: String,
+        default: null
+    },
     attachments: [{
-        url: String,
-        name: String
+        url: { type: String },
+        name: { type: String },
+        // Supabase storage key for deletion
+        storageKey: { type: String }
     }],
     category: {
         type: String,

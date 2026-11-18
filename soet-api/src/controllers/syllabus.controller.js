@@ -1,4 +1,5 @@
 import Syllabus from '../models/Syllabus.js';
+import { uploadFile, deleteFile } from '../services/supabase.service.js';
 import { createAuditLog } from '../utils/audit.js';
 
 // GET: Students/Teachers (own branch), Admin/HOD (all or specific)
@@ -11,17 +12,18 @@ export const getSyllabi = async (req, res, next) => {
             if (!req.user.branch) {
                 return res.status(403).json({ error: 'User does not have a branch assigned' });
             }
-            query.branch = req.user.branch; // Force filter to own branch
+            query.branch = req.user.branch;
             if (semester) query.semester = semester;
             if (subjectCode) query.subjectCode = subjectCode;
         } else {
-            // Admin, HOD, TPO, Alumni
             if (branch) query.branch = branch;
             if (semester) query.semester = semester;
             if (subjectCode) query.subjectCode = subjectCode;
         }
 
-        const syllabi = await Syllabus.find(query).populate('branch', 'name code').populate('uploadedBy', 'name role');
+        const syllabi = await Syllabus.find(query)
+            .populate('branch', 'name code')
+            .populate('uploadedBy', 'name role');
         res.json(syllabi);
     } catch (error) {
         next(error);
@@ -34,11 +36,19 @@ export const createSyllabus = async (req, res, next) => {
             return res.status(403).json({ error: 'Not authorized to add syllabus' });
         }
 
-        const { branch, semester, subjectName, subjectCode, content } = req.body;
-        
         if (!req.file) {
             return res.status(400).json({ error: 'Syllabus PDF file is required' });
         }
+
+        const { branch, semester, subjectName, subjectCode, content } = req.body;
+
+        // Upload PDF to Supabase
+        const { publicUrl, storageKey } = await uploadFile({
+            buffer: req.file.buffer,
+            mimetype: req.file.mimetype,
+            originalname: req.file.originalname,
+            folder: 'syllabus'
+        });
 
         const syllabus = new Syllabus({
             branch,
@@ -46,7 +56,8 @@ export const createSyllabus = async (req, res, next) => {
             subjectName,
             subjectCode,
             content,
-            file: '/uploads/' + req.file.filename,
+            file: publicUrl,      // public Supabase URL
+            storageKey,           // kept for deletion
             uploadedBy: req.user._id
         });
 
@@ -85,8 +96,20 @@ export const updateSyllabus = async (req, res, next) => {
         };
 
         const updates = { ...req.body };
+
+        // Replace PDF in Supabase if a new one was uploaded
         if (req.file) {
-            updates.file = '/uploads/' + req.file.filename;
+            // Delete the old PDF
+            if (syllabus.storageKey) await deleteFile(syllabus.storageKey);
+
+            const { publicUrl, storageKey } = await uploadFile({
+                buffer: req.file.buffer,
+                mimetype: req.file.mimetype,
+                originalname: req.file.originalname,
+                folder: 'syllabus'
+            });
+            updates.file = publicUrl;
+            updates.storageKey = storageKey;
         }
 
         Object.assign(syllabus, updates);
@@ -130,6 +153,9 @@ export const deleteSyllabus = async (req, res, next) => {
             subjectCode: syllabus.subjectCode,
             subjectName: syllabus.subjectName
         };
+
+        // Delete PDF from Supabase
+        if (syllabus.storageKey) await deleteFile(syllabus.storageKey);
 
         await syllabus.deleteOne();
 

@@ -4,6 +4,16 @@
 User-agent: *
 Allow: /
 
+# AI search crawlers may access public pages and structured content.
+User-agent: GPTBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
 # Block access to private directories if any
 Disallow: /private/
 Disallow: /admin/
@@ -12,8 +22,5 @@ Disallow: /.git/
 # Allow crawling of images
 Allow: /IMG/
 
-# Rate limiting for bots
-Crawl-delay: 1
-
 # Sitemap location
-Sitemap: https://soet.vikramuniv.ac.in/sitemap.xml
+Sitemap: https://soet.ac.in/sitemap.xml

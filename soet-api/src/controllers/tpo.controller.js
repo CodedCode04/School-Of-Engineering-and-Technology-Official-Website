@@ -2,6 +2,7 @@ import StudentProfile from '../models/StudentProfile.js';
 import AcademicRecord from '../models/AcademicRecord.js';
 import Achievement from '../models/Achievement.js';
 import mongoose from 'mongoose';
+import { escapeRegex, getPagination } from '../utils/pagination.js';
 
 export const getStudents = async (req, res, next) => {
     try {
@@ -26,10 +27,10 @@ export const getStudents = async (req, res, next) => {
 
         if (search) {
             query.$or = [
-                { name: { $regex: search, $options: 'i' } },
-                { enrollmentNo: { $regex: search, $options: 'i' } },
-                { email: { $regex: search, $options: 'i' } },
-                { skills: { $regex: search, $options: 'i' } }
+                    { name: { $regex: escapeRegex(search), $options: 'i' } },
+                    { enrollmentNo: { $regex: escapeRegex(search), $options: 'i' } },
+                    { email: { $regex: escapeRegex(search), $options: 'i' } },
+                    { skills: { $regex: escapeRegex(search), $options: 'i' } }
             ];
         }
 
@@ -63,15 +64,17 @@ export const getStudents = async (req, res, next) => {
             }
         }
 
-        const skip = (parseInt(page) - 1) * parseInt(limit);
-        const sortObj = { [sort]: order === 'desc' ? -1 : 1 };
+        const { page: safePage, limit: safeLimit, skip } = getPagination(req.query, 10);
+        const allowedSortFields = new Set(['name', 'createdAt', 'currentCgpa', 'enrollmentNo']);
+        const safeSort = allowedSortFields.has(sort) ? sort : 'name';
+        const sortObj = { [safeSort]: order === 'desc' ? -1 : 1 };
 
         const students = await StudentProfile.find(query)
             .populate('branch', 'name code')
             .populate('user', 'email')
             .sort(sortObj)
             .skip(skip)
-            .limit(parseInt(limit));
+            .limit(safeLimit);
 
         const total = await StudentProfile.countDocuments(query);
 
@@ -79,9 +82,9 @@ export const getStudents = async (req, res, next) => {
             data: students,
             pagination: {
                 total,
-                page: parseInt(page),
-                limit: parseInt(limit),
-                pages: Math.ceil(total / limit)
+                page: safePage,
+                limit: safeLimit,
+                pages: Math.ceil(total / safeLimit)
             }
         });
     } catch (error) {

@@ -46,7 +46,7 @@ export default function StudentDocs() {
     return (
         <DashboardLayout
             title="Digital Student ID & Documents"
-            subtitle="Official Vikram University digital credential, valid for campus identity & examinations"
+            subtitle="Official Samrat Vikramaditya University, Ujjain digital credential, valid for campus identity & examinations"
             navItems={navItems}
             activeKey="docs"
             headerActions={
@@ -101,7 +101,7 @@ export default function StudentDocs() {
                                 Official Digital ID Card
                             </h2>
                             <p style={{ margin: 0, fontSize: '13px', color: '#6B7280' }}>
-                                Verified institutional credential issued by School of Engineering &amp; Technology, Vikram University.
+                                Verified institutional credential issued by School of Engineering &amp; Technology, Samrat Vikramaditya University, Ujjain.
                             </p>
                         </div>
                         <span style={{ background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>

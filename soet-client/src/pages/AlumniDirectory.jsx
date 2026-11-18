@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import { getRoleNavItems } from '../utils/dashboardNav';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 export default function AlumniDirectory({ isEmbedded = false }) {
     const { user, api } = useAuth();
@@ -166,7 +167,7 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                             <div style={{ display: 'flex', gap: '14px', alignItems: 'center', marginBottom: '14px' }}>
                                 {a.photo ? (
                                     <img
-                                        src={`${API_URL}${a.photo}`}
+                                        src={resolveAssetUrl(a.photo)}
                                         alt={a.user?.name}
                                         style={{ width: '56px', height: '56px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #E5E7EB' }}
                                     />

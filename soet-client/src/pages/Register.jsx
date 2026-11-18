@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
-import axios from 'axios';
+import { publicApi } from '../services/api';
 import {
     AuthLayout,
     Field,
@@ -36,10 +36,14 @@ export default function Register() {
     useEffect(() => {
         const fetchBranches = async () => {
             try {
-                const res = await axios.get('/api/branches');
+                const res = await publicApi.get('/branches');
+                if (!Array.isArray(res.data)) {
+                    throw new Error('Branches response was not a list');
+                }
                 setBranches(res.data);
             } catch (error) {
-                console.error('Failed to fetch branches');
+                console.error('Failed to fetch branches', error);
+                setBranches([]);
             }
         };
         fetchBranches();

@@ -1,7 +1,7 @@
 /* ========================================
    SoET Website Stylesheet
    School of Engineering and Technology
-   Vikram University, Ujjain
+   Samrat Vikramaditya University, Ujjain
    
    Professional, accessible, and responsive design
    Optimized for performance and user experience
@@ -351,6 +351,116 @@ h1, h2, h3, h4, h5, h6 {
     margin-top: 10px;
     line-height: 1.55;
     max-width: 600px;
+}
+
+.faq-section,
+.sitemap-page {
+    background: var(--cream-50);
+    padding: var(--space-64) 0;
+}
+
+.faq-list {
+    display: grid;
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: var(--white);
+    border: 1px solid rgba(30, 23, 96, 0.1);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: 0 24px;
+}
+
+.faq-item summary {
+    color: var(--indigo-900);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    list-style-position: outside;
+    padding: 20px 0;
+}
+
+.faq-item summary:focus-visible {
+    outline: 2px solid var(--maroon-700);
+    outline-offset: 4px;
+}
+
+.faq-item p {
+    color: var(--gray-700);
+    line-height: 1.7;
+    margin: 0 0 20px;
+    max-width: 760px;
+}
+
+.seo-info-section {
+    background: var(--cream-50);
+    padding: var(--space-64) 0;
+}
+
+.seo-info-copy,
+.seo-info-faq {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.seo-info-copy {
+    margin-bottom: var(--space-64);
+}
+
+.seo-info-copy h2,
+.seo-info-faq h2 {
+    color: var(--indigo-900);
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    line-height: 1.2;
+    margin: 0 0 var(--space-24);
+}
+
+.seo-info-copy p {
+    color: var(--text-body);
+    line-height: 1.75;
+    max-width: 860px;
+}
+
+.seo-info-faq h2 {
+    margin-bottom: var(--space-32);
+}
+
+.sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.sitemap-card {
+    background: var(--white);
+    border: 1px solid rgba(30, 23, 96, 0.08);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: 24px;
+}
+
+.sitemap-card h2 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    margin: 0 0 10px;
+}
+
+.sitemap-card h2 a {
+    color: var(--indigo-900);
+}
+
+.sitemap-card h2 a:hover,
+.sitemap-card h2 a:focus-visible {
+    color: var(--maroon-700);
+}
+
+.sitemap-card p {
+    color: var(--gray-700);
+    line-height: 1.6;
+    margin: 0;
 }
 
 /* Dark mode variant for SectionHeader (Code_d_Code) */
@@ -1835,6 +1945,11 @@ section {
     font-size: 13px;
     flex-shrink: 0;
     margin-top: 2px;
+}
+
+.footer-contact-list address {
+    font-style: normal;
+    margin: 0;
 }
 
 .footer-contact-list a {
@@ -6114,7 +6229,65 @@ section {
    ======================================== */
 .programs-section {
     padding: var(--space-96) 0;
-    background-color: var(--cream-50);
+    background: var(--cream-50);
+    color: var(--indigo-950);
+}
+
+.contact-form-trust-note {
+    margin: 12px 0 0;
+    color: var(--indigo-800);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.whatsapp-floating-cta {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #128c7e;
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(18, 140, 126, 0.3);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.whatsapp-floating-cta:hover,
+.whatsapp-floating-cta:focus-visible {
+    background: #0b6f63;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .whatsapp-floating-cta {
+        right: 14px;
+        bottom: 14px;
+        width: 48px;
+        height: 48px;
+        min-height: 48px;
+        padding: 0;
+        justify-content: center;
+        font-size: 1.35rem;
+    }
+
+    .whatsapp-floating-cta span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
 }
 
 @media (max-width: 768px) {
@@ -9834,6 +10007,56 @@ section {
     margin: 0;
     max-width: 650px;
     line-height: 1.5;
+}
+
+/* Legal and policy pages */
+.legal-page {
+    background: var(--cream-50);
+    padding: var(--space-64) 0;
+}
+
+.legal-content {
+    max-width: 860px;
+    background: var(--white);
+    border: 1px solid rgba(30, 23, 96, 0.08);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: clamp(24px, 5vw, 56px);
+}
+
+.legal-updated {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    margin: 0 0 var(--space-32);
+}
+
+.legal-content h2 {
+    color: var(--indigo-900);
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    margin: var(--space-32) 0 var(--space-12);
+}
+
+.legal-content h2:first-of-type {
+    margin-top: 0;
+}
+
+.legal-content p {
+    color: var(--gray-700);
+    line-height: 1.75;
+    margin: 0;
+}
+
+.legal-content a {
+    color: var(--indigo-800);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.legal-content a:hover,
+.legal-content a:focus-visible {
+    color: var(--maroon-700);
 }
 
 /* Sub-Navigation Chip Bar */
@@ -15865,14 +16088,5 @@ section {
         transition: none !important;
     }
 }
-
-
-
-
-
-
-
-
-
 
 

@@ -1,5 +1,6 @@
 node_modules/
 .env
+lastMemory.md
 dist/
 *.log
 npm-debug.log*

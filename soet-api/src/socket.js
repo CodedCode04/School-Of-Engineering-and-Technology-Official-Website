@@ -3,11 +3,22 @@ import jwt from 'jsonwebtoken';
 
 let io;
 
+const getCookieValue = (cookieHeader, name) => {
+    const cookie = cookieHeader
+        ?.split(';')
+        .map(part => part.trim())
+        .find(part => part.startsWith(`${name}=`));
+    return cookie ? decodeURIComponent(cookie.slice(name.length + 1)) : null;
+};
+
 export const initSocket = (server) => {
     const rawOrigins = process.env.CLIENT_ORIGINS 
         ? process.env.CLIENT_ORIGINS.split(',').map(o => o.trim())
         : [];
-    const origins = [...new Set([...rawOrigins, 'http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:5000'])];
+    const developmentOrigins = process.env.NODE_ENV === 'production'
+        ? []
+        : ['http://localhost:5173', 'http://127.0.0.1:5173'];
+    const origins = [...new Set([...rawOrigins, ...developmentOrigins])];
 
     io = new Server(server, {
         cors: {
@@ -18,7 +29,8 @@ export const initSocket = (server) => {
     });
 
     io.use((socket, next) => {
-        const token = socket.handshake.auth.token;
+        const token = socket.handshake.auth.token ||
+            getCookieValue(socket.handshake.headers.cookie, 'accessToken');
         if (!token) {
             return next(new Error('Authentication error'));
         }

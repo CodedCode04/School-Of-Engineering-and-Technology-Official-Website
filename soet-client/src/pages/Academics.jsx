@@ -1,10 +1,38 @@
-import React, { useEffect } from 'react';
+import React from 'react';
+import { useLocation } from 'react-router-dom';
 import PageBanner from '../components/PageBanner';
 import SubNav from '../components/SubNav';
 import SectionHeader from '../components/SectionHeader';
 import StatsStrip from '../components/StatsStrip';
 import Card from '../components/Card';
 import Button from '../components/Button';
+import SEO from '../components/SEO';
+import FAQSection from '../components/FAQSection';
+
+const ACADEMICS_FAQS = [
+    {
+        question: 'Which engineering programmes does SOET provide?',
+        answer: 'SOET provides engineering education across undergraduate and postgraduate disciplines. Current programme availability, eligibility, and admission instructions are published on the Academics page and official admission portal.',
+    },
+    {
+        question: 'How do I apply for admission to SOET?',
+        answer: 'Review the eligibility information on this page and use the official DTE Madhya Pradesh counselling portal linked in the admission section. Applicants should follow the current official notification for deadlines and documents.',
+    },
+    {
+        question: 'Where can I verify current eligibility and admission requirements?',
+        answer: 'Eligibility and admission requirements can change by programme and academic session. Verify the current requirements in the official DTE Madhya Pradesh or Samrat Vikramaditya University notice before applying.',
+    },
+];
+
+const ACADEMICS_FAQ_SCHEMA = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: ACADEMICS_FAQS.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+};
 
 const BREADCRUMBS = [
     { label: 'Home', to: '/' },
@@ -176,15 +204,48 @@ const ELIGIBILITY_MTECH = [
 ];
 
 export default function Academics() {
-    useEffect(() => {
-        document.title = "Academics - SoET | Samrat Vikramaditya Vishwavidyalaya Ujjain";
-    }, []);
+    const { pathname } = useLocation();
+    const isAdmissionsRoute = pathname === '/admissions';
+    const isProgramsRoute = pathname === '/programs' || pathname === '/courses' || pathname === '/departments';
+    const pageTitle = isAdmissionsRoute
+        ? 'B.Tech & M.Tech Admissions | Engineering Colleges in Ujjain & MP - SOET Samrat Vikramaditya University'
+        : 'B.Tech & M.Tech Programs | Engineering Courses at SOET Samrat Vikramaditya University, Ujjain';
+    const pageDescription = isAdmissionsRoute
+        ? 'Find B.Tech and M.Tech admission information for SOET Samrat Vikramaditya University, a government engineering college in Ujjain, Madhya Pradesh.'
+        : 'Explore B.Tech and M.Tech engineering courses at SOET Samrat Vikramaditya University in Ujjain, Madhya Pradesh.';
+    const canonicalPath = isAdmissionsRoute ? '/admissions' : isProgramsRoute ? pathname : '/academics';
 
     return (
         <>
+            <SEO
+                title={pageTitle}
+                description={pageDescription}
+                keywords="B.Tech colleges in Ujjain, M.Tech colleges in Madhya Pradesh, SOET Samrat Vikramaditya University, engineering courses Ujjain"
+                canonicalUrl={canonicalPath}
+                schemaData={[
+                    {
+                        '@context': 'https://schema.org',
+                        '@type': 'CollectionPage',
+                        name: 'Engineering Programs and Admissions at SOET Ujjain',
+                        url: 'https://soet.ac.in/academics',
+                        isPartOf: {
+                            '@type': 'WebSite',
+                            name: 'SOET - School of Engineering and Technology',
+                        },
+                        breadcrumb: {
+                            '@type': 'BreadcrumbList',
+                            itemListElement: [
+                                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://soet.ac.in/' },
+                                { '@type': 'ListItem', position: 2, name: 'Academics', item: 'https://soet.ac.in/academics' },
+                            ],
+                        },
+                    },
+                    ACADEMICS_FAQ_SCHEMA,
+                ]}
+            />
             {/* Page Banner */}
             <PageBanner
-                title="Academic Programs"
+                title="SOET Engineering Programs & Admissions"
                 subtitle="Comprehensive Engineering Education for Tomorrow's Leaders"
                 breadcrumbs={BREADCRUMBS}
             />
@@ -223,7 +284,7 @@ export default function Academics() {
                                 <div className="academics-image-frame">
                                     <img
                                         src="/assets/images/College Pics/College/IMG-20241226-WA0010.jpg"
-                                        alt="Academic Excellence - SoET Engineering Campus"
+                                        alt="SOET Samrat Vikramaditya University academic engineering campus"
                                         className="academics-campus-img"
                                         loading="lazy"
                                     />
@@ -463,6 +524,12 @@ export default function Academics() {
                     </div>
                 </div>
             </section>
+
+            <FAQSection
+                id="academics-faq"
+                subtitle="Clear answers about programmes, eligibility, and the SOET admission process."
+                items={ACADEMICS_FAQS}
+            />
 
     {/* Footer */}
     

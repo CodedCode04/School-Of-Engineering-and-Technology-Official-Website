@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import PageBanner from '../components/PageBanner';
 import SubNav from '../components/SubNav';
@@ -7,6 +7,7 @@ import FeatureCard from '../components/FeatureCard';
 import Button from '../components/Button';
 import StatsStrip from '../components/StatsStrip';
 import Card from '../components/Card';
+import SEO from '../components/SEO';
 
 const SUBNAV_ITEMS = [
     { id: 'overview', label: 'Overview' },
@@ -577,10 +578,6 @@ export default function About() {
     const [searchQuery, setSearchQuery] = useState('');
     const [visibleFacultyCount, setVisibleFacultyCount] = useState(12);
 
-    useEffect(() => {
-        document.title = "About - SoET | Samrat Vikramaditya Vishwavidyalaya Ujjain";
-    }, []);
-
     const filteredFaculty = useMemo(() => {
         return FACULTY_MEMBERS_DATA.filter((member) => {
             const matchesDept = selectedDept === 'all' || member.deptKey === selectedDept;
@@ -619,9 +616,21 @@ export default function About() {
 
     return (
         <>
+            <SEO
+                title="About SOET | Premier Government Engineering Institute at Samrat Vikramaditya University, Ujjain"
+                description="Learn about SOET, its faculty, leadership, research, and engineering education at Samrat Vikramaditya University in Ujjain."
+                keywords="about SOET, government engineering institute Ujjain, Samrat Vikramaditya University faculty"
+                canonicalUrl="/about"
+                schemaData={{
+                    '@context': 'https://schema.org',
+                    '@type': 'AboutPage',
+                    name: 'Faculty and About SOET',
+                    url: 'https://soet.ac.in/about',
+                }}
+            />
             {/* Page Banner */}
             <PageBanner
-                title="About SoET"
+                title="About SOET & Faculty"
                 subtitle="Building Tomorrow's Engineers Today"
                 breadcrumbs={BREADCRUMBS}
             />
@@ -668,7 +677,7 @@ export default function About() {
                             <div className="overview-image-frame">
                                 <img
                                     src="/assets/images/College Pics/College/IMG-20241226-WA0009.jpg"
-                                    alt="SoET Campus - School of Engineering and Technology Vikram University"
+                                    alt="SOET Samrat Vikramaditya University campus - School of Engineering and Technology, Ujjain"
                                     loading="lazy"
                                     className="overview-campus-img"
                                 />

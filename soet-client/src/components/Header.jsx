@@ -109,7 +109,7 @@ export default function Header() {
                     <Link to="/" className="logo-lockup" aria-label="SoET Home">
                         <img 
                             src="/assets/images/Vikram-university_Logo.png" 
-                            alt="Samrat Vikramaditya Vishwavidyalaya Logo" 
+                            alt="SOET Samrat Vikramaditya University logo"
                             className="logo-lockup-img"
                             width="48"
                             height="48"
@@ -132,13 +132,13 @@ export default function Header() {
                                 </NavLink>
                             </li>
                             <li>
-                                <NavLink to="/about" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
-                                    About
+                                <NavLink to="/faculty" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
+                                    Faculty
                                 </NavLink>
                             </li>
                             <li>
-                                <NavLink to="/academics" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
-                                    Academics
+                                <NavLink to="/programs" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
+                                    Programs
                                 </NavLink>
                             </li>
                             <li>
@@ -201,10 +201,11 @@ export default function Header() {
                     <div className="logo-lockup">
                         <img 
                             src="/assets/images/Vikram-university_Logo.png" 
-                            alt="SoET Logo" 
+                            alt="SOET Samrat Vikramaditya University logo"
                             className="logo-lockup-img"
                             width="36"
                             height="36"
+                            loading="eager"
                         />
                         <span className="logo-lockup-brand" style={{ fontSize: '1.3rem' }}>SoET</span>
                     </div>
@@ -222,12 +223,12 @@ export default function Header() {
                         <span>Home</span>
                         <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
                     </NavLink>
-                    <NavLink to="/about" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
-                        <span>About</span>
+                    <NavLink to="/faculty" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
+                        <span>Faculty</span>
                         <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
                     </NavLink>
-                    <NavLink to="/academics" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
-                        <span>Academics</span>
+                    <NavLink to="/programs" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
+                        <span>Programs</span>
                         <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
                     </NavLink>
                     <NavLink to="/facilities" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>

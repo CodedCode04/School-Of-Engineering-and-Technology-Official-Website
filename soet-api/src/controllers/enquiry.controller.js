@@ -1,5 +1,6 @@
 import Enquiry from '../models/Enquiry.js';
 import crypto from 'crypto';
+import { getPagination } from '../utils/pagination.js';
 
 export const createEnquiry = async (req, res, next) => {
     try {
@@ -20,17 +21,16 @@ export const createEnquiry = async (req, res, next) => {
 
 export const getEnquiries = async (req, res, next) => {
     try {
-        const { status, page = 1, limit = 20 } = req.query;
+        const { status } = req.query;
+        const { page, limit, skip } = getPagination(req.query, 20);
         
         const query = {};
         if (status) query.status = status;
 
-        const skip = (parseInt(page) - 1) * parseInt(limit);
-        
         const enquiries = await Enquiry.find(query)
             .sort({ createdAt: -1 })
             .skip(skip)
-            .limit(parseInt(limit));
+            .limit(limit);
             
         const total = await Enquiry.countDocuments(query);
 

@@ -6,8 +6,10 @@ import Card from '../components/Card';
 import Button from '../components/Button';
 import { useAuth } from '../context/AuthContext';
 import '../styles/syllabus.css';
+import { resolveAssetUrl } from '../utils/assetUrl';
+import SEO from '../components/SEO';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 const BREADCRUMBS = [
     { label: 'Home', to: '/' },
@@ -481,6 +483,12 @@ export default function Syllabus() {
 
     return (
         <>
+            <SEO
+                title="Engineering Syllabus | SOET Ujjain"
+                description="Access B.Tech, M.Tech, Diploma, and working professional engineering syllabi for SOET, Samrat Vikramaditya University, Ujjain."
+                keywords="SOET syllabus, B.Tech syllabus Ujjain, M.Tech syllabus, Samrat Vikramaditya University syllabus"
+                canonicalUrl="/syllabus"
+            />
             <PageBanner
                 title="Academic Syllabus & Curricula"
                 subtitle="Complete semester schemes, course outlines, and curriculum downloads for all 27 approved programs"
@@ -536,7 +544,7 @@ export default function Syllabus() {
                                             <div style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '4px 0' }}>Code: {item.subjectCode} | Sem {item.semester}</div>
                                             {item.file && (
                                                 <a 
-                                                    href={`${API_URL}${item.file}`} 
+                                                    href={resolveAssetUrl(item.file)} 
                                                     target="_blank" 
                                                     rel="noopener noreferrer" 
                                                     style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: 'var(--maroon-700)', fontWeight: 600, textDecoration: 'none', marginTop: '8px' }}
@@ -791,7 +799,7 @@ export default function Syllabus() {
                     <SectionHeader
                         eyebrow="ACADEMIC PORTALS"
                         title="University Academic Resources"
-                        subtitle="Direct links to Vikram University examination schedules, academic calendar, ordinances, and grading notifications."
+                        subtitle="Direct links to Samrat Vikramaditya University, Ujjain examination schedules, academic calendar, ordinances, and grading notifications."
                         align="left"
                         id="resources-heading"
                     />

@@ -6,8 +6,9 @@ import toast from 'react-hot-toast';
 import * as XLSX from 'xlsx';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import { getRoleNavItems } from '../utils/dashboardNav';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 export default function TpoDashboard() {
     const { logout } = useAuth();
@@ -626,7 +627,7 @@ export default function TpoDashboard() {
                                 <div style={{ display: 'flex', gap: '20px', alignItems: 'center', background: '#F9FAFB', padding: '16px', borderRadius: '12px' }}>
                                     {studentDetails.profile?.photo ? (
                                         <img
-                                            src={`${API_URL}${studentDetails.profile.photo}`}
+                                            src={resolveAssetUrl(studentDetails.profile.photo)}
                                             alt="Student"
                                             style={{ width: '90px', height: '90px', objectFit: 'cover', borderRadius: '10px', border: '2px solid #E5E7EB' }}
                                         />
@@ -647,7 +648,7 @@ export default function TpoDashboard() {
                                         </p>
                                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                                             {studentDetails.profile?.resumeFile && (
-                                                <a href={`${API_URL}${studentDetails.profile.resumeFile}`} target="_blank" rel="noreferrer" style={{ background: '#1E1760', color: '#fff', padding: '5px 12px', borderRadius: '6px', textDecoration: 'none', fontSize: '12px', fontWeight: 600 }}>
+                                                <a href={resolveAssetUrl(studentDetails.profile.resumeFile)} target="_blank" rel="noreferrer" style={{ background: '#1E1760', color: '#fff', padding: '5px 12px', borderRadius: '6px', textDecoration: 'none', fontSize: '12px', fontWeight: 600 }}>
                                                     <i className="fas fa-file-pdf" /> View Resume
                                                 </a>
                                             )}
@@ -729,7 +730,7 @@ export default function TpoDashboard() {
                                                 </p>
                                                 <p style={{ margin: '0 0 8px 0', fontSize: '12px', color: '#4B5563' }}>{ach.description}</p>
                                                 {ach.certificateFile && (
-                                                    <a href={`${API_URL}${ach.certificateFile}`} target="_blank" rel="noreferrer" style={{ fontSize: '11px', color: '#4F46E5', fontWeight: 600 }}>
+                                                    <a href={resolveAssetUrl(ach.certificateFile)} target="_blank" rel="noreferrer" style={{ fontSize: '11px', color: '#4F46E5', fontWeight: 600 }}>
                                                         <i className="fas fa-certificate" /> View Certificate
                                                     </a>
                                                 )}
