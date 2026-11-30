@@ -975,7 +975,7 @@ export default function About() {
                                                 className="faculty-tel-btn"
                                                 aria-label={`Call ${member.name} at ${member.contact}`}
                                             >
-                                                <i className="fas fa-phone-alt" aria-hidden="true" />
+                                                <i className="fas fa-phone" aria-hidden="true" />
                                                 <span>{member.contact}</span>
                                             </a>
                                         </div>

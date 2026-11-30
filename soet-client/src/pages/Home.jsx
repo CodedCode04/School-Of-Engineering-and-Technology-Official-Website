@@ -141,22 +141,22 @@ export default function Home() {
                     />
                     <div className="resources-grid">
                         <a 
-                            href="https://vikram.mponline.gov.in/Portal/Services/VIKRAM/Semfee/SemFeeSubmissionUTD.aspx" 
+                            href="https://vikram.mponline.gov.in/" 
                             className="resource-tile priority" 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            aria-label="Online Fee Payment - Pay your fees online securely"
+                            aria-label="Online Services - MPOnline portal for admission, exam fees, enrollment & services"
                         >
                             <div className="resource-tile-top">
                                 <div className="resource-icon-square" aria-hidden="true">
-                                    <i className="fas fa-credit-card"></i>
+                                    <i className="fas fa-laptop-code"></i>
                                 </div>
                                 <span className="resource-tile-arrow" aria-hidden="true">
                                     <i className="fas fa-arrow-right"></i>
                                 </span>
                             </div>
-                            <h3 className="resource-tile-title">Online Fee Payment</h3>
-                            <p className="resource-tile-desc">Pay your fees online securely</p>
+                            <h3 className="resource-tile-title">Online Services</h3>
+                            <p className="resource-tile-desc">Admission, exam fees, enrollment & university services (MPOnline)</p>
                         </a>
 
                         <a 
