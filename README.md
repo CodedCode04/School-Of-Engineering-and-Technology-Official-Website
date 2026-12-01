@@ -186,7 +186,7 @@ Authorization: Bearer <jwt_token>
 ### Syllabus
 | Method | Path | Auth | Description |
 |--------|------|------|-------------|
-| GET | `/syllabus` | 🔐 All | Get syllabi (filtered by own branch for students/teachers) |
+| GET | `/syllabus` | 🔐 All | Get syllabus (filtered by own branch for students/teachers) |
 | POST | `/syllabus` | 🔐 Admin, HOD | Upload syllabus PDF |
 | PUT | `/syllabus/:id` | 🔐 Admin, HOD | Update syllabus |
 | DELETE | `/syllabus/:id` | 🔐 Admin, HOD | Delete syllabus |
@@ -275,7 +275,7 @@ Authorization: Bearer <jwt_token>
 | Register / Login | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Complete own profile | ✅ | – | – | – | – | ✅ |
 | View own branch syllabus | ✅ | ✅ | – | – | – | – |
-| View all syllabi | – | – | ✅ | ✅ | – | – |
+| View all syllabus | – | – | ✅ | ✅ | – | – |
 | Upload / edit syllabus | – | – | ✅ | ✅ | – | – |
 | View announcements | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Create announcement | – | – | ✅ | ✅ | ✅ (placement only) | – |

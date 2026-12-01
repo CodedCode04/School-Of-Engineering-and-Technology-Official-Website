@@ -62,7 +62,7 @@ export default function Header() {
                             <span className="top-link-text">soetvikramujn@gmail.com</span>
                         </a>
                         <a href="tel:+919893295134" aria-label="Call SoET: +91 9893295134">
-                            <i className="fas fa-phone-alt" aria-hidden="true"></i>
+                            <i className="fas fa-phone" aria-hidden="true"></i>
                             <span className="top-link-text">+91 9893295134</span>
                         </a>
                     </div>
