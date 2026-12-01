@@ -109,7 +109,7 @@ export default function Header() {
                     <Link to="/" className="logo-lockup" aria-label="SoET Home">
                         <img 
                             src="/assets/images/Vikram-university_Logo.png" 
-                            alt="SOET Vikram University logo - Samrat Vikramaditya Vishwavidyalaya" 
+                            alt="SOET Samrat Vikramaditya University logo"
                             className="logo-lockup-img"
                             width="48"
                             height="48"
@@ -201,7 +201,7 @@ export default function Header() {
                     <div className="logo-lockup">
                         <img 
                             src="/assets/images/Vikram-university_Logo.png" 
-                            alt="SOET Vikram University logo" 
+                            alt="SOET Samrat Vikramaditya University logo"
                             className="logo-lockup-img"
                             width="36"
                             height="36"

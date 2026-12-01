@@ -157,8 +157,8 @@ export default function Announcements() {
         <>
             <SEO
                 title="Announcements & Notices | SOET Ujjain"
-                description="Read the latest academic announcements, admissions notices, events, results, and placement updates from SOET, Vikram University, Ujjain."
-                keywords="SOET announcements, SOET notices, Vikram University engineering notices, SOET Ujjain news"
+                description="Read the latest academic announcements, admissions notices, events, results, and placement updates from SOET, Samrat Vikramaditya University, Ujjain."
+                keywords="SOET announcements, SOET notices, Samrat Vikramaditya University engineering notices, SOET Ujjain news"
                 canonicalUrl="/announcements"
             />
             {/* Page Banner */}

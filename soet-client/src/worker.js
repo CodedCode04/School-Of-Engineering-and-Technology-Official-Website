@@ -9,17 +9,15 @@ export default {
       return Response.redirect(url, 301);
     }
 
-    const response = await env.ASSETS.fetch(request);
+    const isPageRoute =
+      ["GET", "HEAD"].includes(request.method) &&
+      !url.pathname.split("/").pop()?.includes(".");
 
-    if (response.status !== 404 || !["GET", "HEAD"].includes(request.method)) {
-      return response;
+    if (isPageRoute && url.pathname !== "/") {
+      const shellUrl = new URL("/", request.url);
+      return env.ASSETS.fetch(new Request(shellUrl, request));
     }
 
-    if (!request.headers.get("Accept")?.includes("text/html")) {
-      return response;
-    }
-
-    const indexUrl = new URL("/index.html", request.url);
-    return env.ASSETS.fetch(new Request(indexUrl, request));
+    return env.ASSETS.fetch(request);
   },
 };

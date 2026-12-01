@@ -150,7 +150,7 @@ export default function Activities() {
         <>
             <SEO
                 title="Activities, Events & Clubs | SOET Ujjain"
-                description="Discover academic activities, cultural events, sports, social initiatives, and student clubs at SOET, Vikram University, Ujjain."
+                description="Discover academic activities, cultural events, sports, social initiatives, and student clubs at SOET, Samrat Vikramaditya University, Ujjain."
                 keywords="SOET activities, SOET events, engineering college clubs Ujjain, SOET student clubs"
                 canonicalUrl="/activities"
             />

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import PageBanner from '../components/PageBanner';
 import SubNav from '../components/SubNav';
 import SectionHeader from '../components/SectionHeader';
@@ -19,7 +20,7 @@ const ACADEMICS_FAQS = [
     },
     {
         question: 'Where can I verify current eligibility and admission requirements?',
-        answer: 'Eligibility and admission requirements can change by programme and academic session. Verify the current requirements in the official DTE Madhya Pradesh or Vikram University notice before applying.',
+        answer: 'Eligibility and admission requirements can change by programme and academic session. Verify the current requirements in the official DTE Madhya Pradesh or Samrat Vikramaditya University notice before applying.',
     },
 ];
 
@@ -203,13 +204,24 @@ const ELIGIBILITY_MTECH = [
 ];
 
 export default function Academics() {
+    const { pathname } = useLocation();
+    const isAdmissionsRoute = pathname === '/admissions';
+    const isProgramsRoute = pathname === '/programs' || pathname === '/courses' || pathname === '/departments';
+    const pageTitle = isAdmissionsRoute
+        ? 'B.Tech & M.Tech Admissions | Engineering Colleges in Ujjain & MP - SOET Samrat Vikramaditya University'
+        : 'B.Tech & M.Tech Programs | Engineering Courses at SOET Samrat Vikramaditya University, Ujjain';
+    const pageDescription = isAdmissionsRoute
+        ? 'Find B.Tech and M.Tech admission information for SOET Samrat Vikramaditya University, a government engineering college in Ujjain, Madhya Pradesh.'
+        : 'Explore B.Tech and M.Tech engineering courses at SOET Samrat Vikramaditya University in Ujjain, Madhya Pradesh.';
+    const canonicalPath = isAdmissionsRoute ? '/admissions' : isProgramsRoute ? pathname : '/academics';
+
     return (
         <>
             <SEO
-                title="Engineering Programs & Admissions | SOET Ujjain"
-                description="Explore B.Tech, M.Tech, and Diploma engineering programs, eligibility, course structure, and admission guidance at SOET, Vikram University, Ujjain."
-                keywords="SOET programs, engineering courses Ujjain, B.Tech SOET, M.Tech SOET, SOET admissions"
-                canonicalUrl="/academics"
+                title={pageTitle}
+                description={pageDescription}
+                keywords="B.Tech colleges in Ujjain, M.Tech colleges in Madhya Pradesh, SOET Samrat Vikramaditya University, engineering courses Ujjain"
+                canonicalUrl={canonicalPath}
                 schemaData={[
                     {
                         '@context': 'https://schema.org',
@@ -272,7 +284,7 @@ export default function Academics() {
                                 <div className="academics-image-frame">
                                     <img
                                         src="/assets/images/College Pics/College/IMG-20241226-WA0010.jpg"
-                                        alt="SOET Vikram University academic engineering campus"
+                                        alt="SOET Samrat Vikramaditya University academic engineering campus"
                                         className="academics-campus-img"
                                         loading="lazy"
                                     />

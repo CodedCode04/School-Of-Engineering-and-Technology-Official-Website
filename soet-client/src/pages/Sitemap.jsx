@@ -4,7 +4,7 @@ import PageBanner from '../components/PageBanner';
 import SEO from '../components/SEO';
 
 const PUBLIC_PAGES = [
-    ['Home', '/', 'Overview of SOET, Vikram University, Ujjain, its programmes, facilities, and student opportunities.'],
+    ['Home', '/', 'Overview of SOET, Samrat Vikramaditya University, Ujjain, its programmes, facilities, and student opportunities.'],
     ['About SOET', '/about', 'Institutional background, faculty, departments, and academic leadership.'],
     ['Engineering Programs & Admissions', '/academics', 'Programmes, eligibility guidance, admission steps, and official application links.'],
     ['Activities & Student Clubs', '/activities', 'Events, training, placement activities, and student communities.'],
@@ -21,8 +21,8 @@ export default function Sitemap() {
     return (
         <>
             <SEO
-                title="HTML Sitemap | SOET Vikram University, Ujjain"
-                description="Browse all public pages of the School of Engineering and Technology, Vikram University, Ujjain."
+                title="HTML Sitemap | SOET Samrat Vikramaditya University, Ujjain"
+                description="Browse all public pages of the School of Engineering and Technology, Samrat Vikramaditya University, Ujjain."
                 canonicalUrl="/sitemap"
                 schemaData={{
                     '@context': 'https://schema.org',

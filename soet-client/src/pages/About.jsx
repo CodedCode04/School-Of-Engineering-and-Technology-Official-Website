@@ -617,9 +617,9 @@ export default function About() {
     return (
         <>
             <SEO
-                title="Faculty & About SOET | Vikram University, Ujjain"
-                description="Meet the experienced faculty and learn about the mission, leadership, research, and engineering education at SOET, Vikram University, Ujjain."
-                keywords="SOET faculty, SOET Ujjain faculty, Vikram University engineering faculty, about SOET"
+                title="About SOET | Premier Government Engineering Institute at Samrat Vikramaditya University, Ujjain"
+                description="Learn about SOET, its faculty, leadership, research, and engineering education at Samrat Vikramaditya University in Ujjain."
+                keywords="about SOET, government engineering institute Ujjain, Samrat Vikramaditya University faculty"
                 canonicalUrl="/about"
                 schemaData={{
                     '@context': 'https://schema.org',
@@ -677,7 +677,7 @@ export default function About() {
                             <div className="overview-image-frame">
                                 <img
                                     src="/assets/images/College Pics/College/IMG-20241226-WA0009.jpg"
-                                    alt="SOET Vikram University campus - School of Engineering and Technology, Ujjain"
+                                    alt="SOET Samrat Vikramaditya University campus - School of Engineering and Technology, Ujjain"
                                     loading="lazy"
                                     className="overview-campus-img"
                                 />
