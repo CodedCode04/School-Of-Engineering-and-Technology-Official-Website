@@ -75,11 +75,6 @@ export default function Login() {
             error={errorMessage}
             cardMaxWidth="520px"
         >
-            <div className="soet-auth-ribbon" role="note">
-                <i className="fas fa-shield-alt" aria-hidden="true"></i>
-                <span>Unified Gateway &bull; Students &bull; Faculty &bull; HODs &bull; TPO &bull; Alumni</span>
-            </div>
-
             {showHelpBox && (
                 <div className="soet-auth-help-box" role="region" aria-label="Account Recovery Instructions">
                     <div className="soet-auth-help-header">
@@ -225,12 +220,6 @@ export default function Login() {
                         <i className="fas fa-user-friends" aria-hidden="true"></i>
                         <span>Alumni Register</span>
                     </Link>
-                </div>
-
-                {/* Security Compliance Footer */}
-                <div className="soet-auth-security-footer">
-                    <i className="fas fa-shield-alt" aria-hidden="true"></i>
-                    <span>256-Bit SSL Encrypted &bull; SoET Cyber Safety Compliant</span>
                 </div>
             </form>
         </AuthLayout>

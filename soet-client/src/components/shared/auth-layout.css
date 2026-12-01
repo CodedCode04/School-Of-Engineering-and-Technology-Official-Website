@@ -2,7 +2,8 @@
    SOET AUTH LAYOUT STYLES
    - Two-column split on lg and above (>= 1024px)
    - Left panel: Indigo-950 to Indigo-900 gradient, blueprint grid 4-6%,
-     logo asset, SoET lockup, full college name in white / cream-200
+     logo asset, SoET lockup, full college name in white / cream-200,
+     and college campus building showcase card
    - Right panel: Cream-50 background, centered form Card (max-width 560px,
      padding 40px desktop / 24px mobile)
    - Mobile: Left panel collapses into 72px branded top bar
@@ -33,6 +34,9 @@
     box-sizing: border-box;
     color: #ffffff;
     z-index: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
 .soet-auth-grid-pattern {
@@ -51,7 +55,7 @@
     z-index: 2;
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 28px;
 }
 
 .soet-auth-logo-row {
@@ -113,6 +117,127 @@
     color: var(--cream-200, #FDE3BC);
     line-height: 1.35;
     margin-top: 4px;
+}
+
+/* Campus Image Showcase Card */
+.soet-auth-campus-card {
+    margin-top: 4px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.3s ease;
+}
+
+.soet-auth-campus-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(249, 210, 154, 0.4);
+    box-shadow: 0 20px 42px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(249, 210, 154, 0.25);
+}
+
+.soet-auth-campus-media {
+    position: relative;
+    width: 100%;
+    height: 175px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.soet-auth-campus-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.soet-auth-campus-card:hover .soet-auth-campus-img {
+    transform: scale(1.05);
+}
+
+.soet-auth-campus-badge {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: rgba(20, 16, 58, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cream-200, #FDE3BC);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.soet-auth-campus-badge i {
+    font-size: 11px;
+    color: var(--cream-300, #F9D29A);
+}
+
+.soet-auth-campus-body {
+    padding: 12px 14px 14px 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(20, 16, 58, 0.35) 100%);
+}
+
+.soet-auth-campus-title {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.soet-auth-campus-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.soet-auth-campus-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.08);
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.soet-auth-campus-chip i {
+    color: var(--cream-300, #F9D29A);
+    font-size: 10px;
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+    .soet-auth-brand-panel {
+        padding: 32px 36px;
+    }
+    .soet-auth-brand-content {
+        gap: 18px;
+    }
+    .soet-auth-campus-media {
+        height: 135px;
+    }
+    .soet-auth-campus-body {
+        padding: 10px 12px 12px 12px;
+    }
 }
 
 .soet-auth-brand-footer {
@@ -203,6 +328,7 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+        overflow-y: visible;
     }
 
     .soet-auth-brand-content {
@@ -222,7 +348,8 @@
 
     .soet-auth-brand-divider,
     .soet-auth-college-name,
-    .soet-auth-univ-name {
+    .soet-auth-univ-name,
+    .soet-auth-campus-card {
         display: none;
     }
 
@@ -418,3 +545,19 @@
     color: var(--indigo-600, #4A3FC0);
 }
 
+.soet-auth-security-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted, #6B6787);
+    text-align: center;
+    margin: 16px 0 6px 0;
+}
+
+.soet-auth-security-center i {
+    color: var(--indigo-600, #4A3FC0);
+    font-size: 13px;
+}

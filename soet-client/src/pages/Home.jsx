@@ -37,7 +37,7 @@ export default function Home() {
                                 <span>AICTE Approved | Academic Year 2026-27</span>
                             </div>
                             <h1 className="hero-title">
-                                School of Engineering &amp; Technology (SOET), Samrat Vikramaditya University — Premier Government Engineering College in Ujjain, Madhya Pradesh
+                                School of Engineering &amp; Technology (SoET), Samrat Vikramaditya University
                             </h1>
                             <p className="hero-description">
                                 School of Engineering &amp; Technology (SoET), Samrat Vikramaditya Vishwavidyalaya Ujjain – Your premier destination for quality engineering education, industry exposure, and holistic development.
