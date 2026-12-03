@@ -267,7 +267,7 @@ export default function ManageSyllabus() {
                     })}
                 </div>
 
-                {/* Syllabi Grid / Table */}
+                {/* Syllabus Grid / Table */}
                 <Card>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
                         <div>
