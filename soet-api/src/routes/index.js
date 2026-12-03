@@ -2,7 +2,7 @@ import express from 'express';
 
 // Controllers
 import { createEnquiry, getEnquiries } from '../controllers/enquiry.controller.js';
-import { login, register, logout, me } from '../controllers/auth.controller.js';
+import { login, googleLogin, registerGoogleStudent, register, logout, me } from '../controllers/auth.controller.js';
 import { uploadSingle } from '../controllers/upload.controller.js';
 import { getProfile, submitProfile } from '../controllers/student.controller.js';
 import { getPendingStudents, getVerifiedStudents, verifyStudent, bulkVerifyStudents } from '../controllers/staff.controller.js';
@@ -16,7 +16,13 @@ import { verifyTurnstile } from '../middleware/turnstile.js';
 import { uploadProfilePhoto } from '../middleware/upload.js';
 
 // Validators
-import { enquirySchema, loginSchema, registerSchema } from '../utils/validators.js';
+import {
+    enquirySchema,
+    googleLoginSchema,
+    googleStudentRegistrationSchema,
+    loginSchema,
+    registerSchema
+} from '../utils/validators.js';
 import multer from 'multer';
 
 // Generic upload multer (memoryStorage → Supabase via uploadSingle controller)
@@ -53,6 +59,8 @@ router.post('/newsletter', verifyTurnstile, (req, res) => res.json({ success: tr
 // ── Auth Routes ───────────────────────────────────────────────────────────────
 router.post('/auth/register', validate(registerSchema), register);
 router.post('/auth/login',    validate(loginSchema),    login);
+router.post('/auth/google',   validate(googleLoginSchema), googleLogin);
+router.post('/auth/google/register', validate(googleStudentRegistrationSchema), registerGoogleStudent);
 router.post('/auth/logout',   logout);
 router.get('/auth/me',        authenticate, me);
 

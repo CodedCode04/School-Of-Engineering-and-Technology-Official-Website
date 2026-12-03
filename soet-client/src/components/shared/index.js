@@ -16,4 +16,5 @@ export { default as Dialog } from './Dialog';
 export { default as Tabs } from './Tabs';
 export { default as Avatar } from './Avatar';
 export { default as AuthLayout } from './AuthLayout';
+export { default as GoogleSignInButton } from './GoogleSignInButton';
 export { default as DashboardLayout } from './DashboardLayout';

@@ -225,6 +225,144 @@
     font-size: 10px;
 }
 
+.soet-login-role-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(30, 23, 96, 0.12);
+    border-radius: 12px;
+    background: var(--cream-50, #FFFAF3);
+}
+
+.soet-login-page .soet-auth-card-header {
+    margin-bottom: 16px;
+}
+
+.soet-login-page .soet-auth-h1 {
+    margin-bottom: 0;
+}
+
+.soet-login-role-tabs button {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted, #6B6787);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.soet-login-role-tabs button.is-active {
+    background: #ffffff;
+    color: var(--indigo-900, #1E1760);
+    box-shadow: 0 1px 4px rgba(30, 23, 96, 0.12);
+}
+
+.soet-login-role-tabs button:focus-visible {
+    outline: 2px solid var(--indigo-600, #4A3FC0);
+    outline-offset: 2px;
+}
+
+.soet-student-google-login,
+.soet-student-google-register {
+    margin-bottom: 16px;
+    padding: 0;
+}
+
+.soet-student-google-button {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    min-height: 40px;
+}
+
+.soet-student-google-login .soet-auth-divider {
+    margin: 14px 0 10px;
+}
+
+.soet-student-google-register .soet-auth-divider {
+    margin: 20px 0 16px;
+}
+
+.soet-login-submit {
+    display: flex;
+    width: 100%;
+    max-width: 400px;
+    min-height: 40px;
+    height: 40px;
+    margin: 0 auto;
+    border-radius: 4px;
+}
+
+.soet-login-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.soet-login-page .soet-auth-options-row {
+    margin: 16px 0;
+}
+
+.soet-login-register-footer {
+    margin-top: 16px;
+    color: var(--text-muted, #6B6787);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.soet-login-register-footer a {
+    color: var(--indigo-800, #2B2185);
+    font-weight: 600;
+    text-decoration: none;
+    text-underline-offset: 3px;
+}
+
+.soet-login-register-footer a:hover {
+    color: var(--maroon-700, #8B1A3D);
+    text-decoration: underline;
+}
+
+.soet-login-register-footer a:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--indigo-600, #4A3FC0);
+    outline-offset: 2px;
+}
+
+.soet-auth-card-container > [data-card].soet-card-pad-form {
+    padding: 32px;
+}
+
+.soet-auth-card-container .soet-control[readonly] {
+    background-color: var(--cream-50, #FFFAF3);
+    color: var(--text-muted, #6B6787);
+    cursor: default;
+}
+
+@media (max-width: 768px) {
+    .soet-auth-card-container > [data-card].soet-card-pad-form {
+        padding: 24px;
+    }
+
+    .soet-login-role-tabs {
+        grid-template-columns: 1fr 1.4fr;
+    }
+
+    .soet-login-role-tabs button {
+        padding-inline: 8px;
+        font-size: 12px;
+    }
+}
+
 @media (min-width: 1024px) and (max-height: 800px) {
     .soet-auth-brand-panel {
         padding: 32px 36px;

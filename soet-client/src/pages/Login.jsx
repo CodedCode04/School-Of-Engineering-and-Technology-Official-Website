@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { AuthLayout, Field, Input, Button, Alert } from '../components/shared';
+import { AuthLayout, Field, Input, Button, Alert, GoogleSignInButton } from '../components/shared';
 import toast from 'react-hot-toast';
 
 export default function Login() {
@@ -12,13 +12,44 @@ export default function Login() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
     const [showHelpBox, setShowHelpBox] = useState(false);
+    const [activeLoginTab, setActiveLoginTab] = useState('student');
     
-    const { login } = useAuth();
+    const { login, googleLogin } = useAuth();
     const navigate = useNavigate();
 
     useEffect(() => {
         document.title = "Portal Login - SoET | Samrat Vikramaditya Vishwavidyalaya Ujjain";
     }, []);
+
+    const handleGoogleCredential = async (credential) => {
+        if (!credential) {
+            const message = 'Google sign-in did not return a credential. Please try again.';
+            setErrorMessage(message);
+            toast.error(message);
+            return;
+        }
+
+        setErrorMessage('');
+        setIsSubmitting(true);
+        try {
+            const result = await googleLogin(credential);
+            if (result.requiresRegistration) {
+                navigate('/register/student', {
+                    state: { googleRegistration: { ...result.profile, registrationToken: result.registrationToken } }
+                });
+                return;
+            }
+
+            toast.success('Student sign-in successful! Redirecting...');
+            navigate('/student-dashboard');
+        } catch (error) {
+            const message = error.response?.data?.error || 'Google sign-in failed. Please try again.';
+            setErrorMessage(message);
+            toast.error(message);
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -71,10 +102,37 @@ export default function Login() {
     return (
         <AuthLayout
             title="Portal Sign In"
-            subtitle="Enter your institutional credentials to proceed"
             error={errorMessage}
             cardMaxWidth="520px"
+            className="soet-login-page"
         >
+            <div className="soet-login-role-tabs" role="tablist" aria-label="Select portal user type">
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeLoginTab === 'student'}
+                    className={activeLoginTab === 'student' ? 'is-active' : ''}
+                    onClick={() => {
+                        setActiveLoginTab('student');
+                        setErrorMessage('');
+                    }}
+                >
+                    Student
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeLoginTab === 'staff'}
+                    className={activeLoginTab === 'staff' ? 'is-active' : ''}
+                    onClick={() => {
+                        setActiveLoginTab('staff');
+                        setErrorMessage('');
+                    }}
+                >
+                    Faculty / HOD / Alumni
+                </button>
+            </div>
+
             {showHelpBox && (
                 <div className="soet-auth-help-box" role="region" aria-label="Account Recovery Instructions">
                     <div className="soet-auth-help-header">
@@ -95,73 +153,89 @@ export default function Login() {
             )}
 
             <form onSubmit={handleSubmit} noValidate>
-                {/* Email Field */}
-                <Field 
-                    id="loginEmail" 
-                    label="Institutional Email Address" 
-                    required
-                >
-                    <Input 
-                        id="loginEmail"
-                        type="email" 
-                        value={email} 
-                        onChange={e => {
-                            setEmail(e.target.value);
-                            if (errorMessage) setErrorMessage('');
-                        }} 
-                        required 
-                        autoComplete="email"
-                        placeholder="e.g. rollno@soet.ac.in or name@vikramuniv.ac.in"
-                        disabled={isSubmitting}
-                    />
-                </Field>
-
-                {/* Password Field with Show/Hide Toggle */}
-                <Field 
-                    id="loginPassword" 
-                    label="Account Password" 
-                    required
-                >
-                    <div style={{ position: 'relative', width: '100%' }}>
-                        <Input 
-                            id="loginPassword"
-                            type={showPassword ? 'text' : 'password'} 
-                            value={password} 
-                            onChange={e => {
-                                setPassword(e.target.value);
-                                if (errorMessage) setErrorMessage('');
-                            }} 
-                            required 
-                            autoComplete="current-password"
-                            placeholder="Enter your account password"
-                            disabled={isSubmitting}
-                            style={{ paddingRight: '44px' }}
+                {activeLoginTab === 'student' && (
+                    <div className="soet-student-google-login" role="region" aria-label="Student Google sign-in">
+                        <GoogleSignInButton
+                            onCredential={handleGoogleCredential}
+                            onError={() => setErrorMessage('Google sign-in could not be loaded. Please use your portal credentials instead.')}
                         />
-                        <button 
-                            type="button" 
-                            onClick={() => setShowPassword(prev => !prev)}
-                            aria-label={showPassword ? "Hide password" : "Show password"}
-                            aria-pressed={showPassword}
-                            style={{
-                                position: 'absolute',
-                                right: '12px',
-                                top: '50%',
-                                transform: 'translateY(-50%)',
-                                background: 'transparent',
-                                border: 'none',
-                                cursor: 'pointer',
-                                color: 'var(--text-muted, #6B6787)',
-                                padding: '6px',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                fontSize: '15px'
-                            }}
-                        >
-                            <i className={showPassword ? "fas fa-eye-slash" : "fas fa-eye"} aria-hidden="true"></i>
-                        </button>
+                        {import.meta.env.VITE_GOOGLE_CLIENT_ID && (
+                            <div className="soet-auth-divider" role="separator">
+                                <div className="soet-auth-divider-line"></div>
+                                <span className="soet-auth-divider-text">Or use your portal credentials</span>
+                                <div className="soet-auth-divider-line"></div>
+                            </div>
+                        )}
                     </div>
-                </Field>
+                )}
+
+                <div className="soet-login-fields">
+                    <Field
+                        id="loginEmail"
+                        label="Institutional Email Address"
+                        required
+                    >
+                        <Input 
+                            id="loginEmail"
+                            type="email"
+                            value={email}
+                            onChange={e => {
+                                setEmail(e.target.value);
+                                if (errorMessage) setErrorMessage('');
+                            }}
+                            required
+                            autoComplete="email"
+                            placeholder="e.g. rollno@soet.ac.in or name@vikramuniv.ac.in"
+                            disabled={isSubmitting}
+                        />
+                    </Field>
+
+                    <Field
+                        id="loginPassword"
+                        label="Account Password"
+                        required
+                    >
+                        <div style={{ position: 'relative', width: '100%' }}>
+                            <Input
+                                id="loginPassword"
+                                type={showPassword ? 'text' : 'password'}
+                                value={password}
+                                onChange={e => {
+                                    setPassword(e.target.value);
+                                    if (errorMessage) setErrorMessage('');
+                                }}
+                                required
+                                autoComplete="current-password"
+                                placeholder="Enter your account password"
+                                disabled={isSubmitting}
+                                style={{ paddingRight: '44px' }}
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword(prev => !prev)}
+                                aria-label={showPassword ? "Hide password" : "Show password"}
+                                aria-pressed={showPassword}
+                                style={{
+                                    position: 'absolute',
+                                    right: '12px',
+                                    top: '50%',
+                                    transform: 'translateY(-50%)',
+                                    background: 'transparent',
+                                    border: 'none',
+                                    cursor: 'pointer',
+                                    color: 'var(--text-muted, #6B6787)',
+                                    padding: '6px',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '15px'
+                                }}
+                            >
+                                <i className={showPassword ? "fas fa-eye-slash" : "fas fa-eye"} aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </Field>
+                </div>
 
                 {/* Options Row */}
                 <div className="soet-auth-options-row">
@@ -187,40 +261,31 @@ export default function Login() {
                 <Button 
                     type="submit" 
                     variant="primary"
+                    size="sm"
                     loading={isSubmitting}
                     disabled={isSubmitting}
-                    style={{ width: '100%' }}
+                    className="soet-login-submit"
                 >
                     <i className="fas fa-sign-in-alt" aria-hidden="true" style={{ marginRight: '8px' }}></i>
                     Sign In to Portal
                 </Button>
 
-                {/* Registration Section Divider */}
-                <div className="soet-auth-divider" role="separator">
-                    <div className="soet-auth-divider-line"></div>
-                    <span className="soet-auth-divider-text">New to the Portal? Register Below</span>
-                    <div className="soet-auth-divider-line"></div>
-                </div>
-
-                {/* Registration Links Grid */}
-                <div className="soet-auth-register-grid" role="group" aria-label="Portal registration links">
-                    <Link to="/register/student" className="soet-auth-register-chip">
-                        <i className="fas fa-user-graduate" aria-hidden="true"></i>
-                        <span>Student Register</span>
-                    </Link>
-                    <Link to="/register/teacher" className="soet-auth-register-chip">
-                        <i className="fas fa-chalkboard-teacher" aria-hidden="true"></i>
-                        <span>Faculty Register</span>
-                    </Link>
-                    <Link to="/register/hod" className="soet-auth-register-chip">
-                        <i className="fas fa-user-tie" aria-hidden="true"></i>
-                        <span>HOD Register</span>
-                    </Link>
-                    <Link to="/register/alumni" className="soet-auth-register-chip">
-                        <i className="fas fa-user-friends" aria-hidden="true"></i>
-                        <span>Alumni Register</span>
-                    </Link>
-                </div>
+                <footer className="soet-login-register-footer">
+                    {activeLoginTab === 'student' ? (
+                        <span>
+                            New to the portal? <Link to="/register/student">Register as a Student</Link>
+                        </span>
+                    ) : (
+                        <span>
+                            New here? Register as{' '}
+                            <Link to="/register/teacher">Faculty</Link>
+                            {' · '}
+                            <Link to="/register/hod">HOD</Link>
+                            {' · '}
+                            <Link to="/register/alumni">Alumni</Link>
+                        </span>
+                    )}
+                </footer>
             </form>
         </AuthLayout>
     );

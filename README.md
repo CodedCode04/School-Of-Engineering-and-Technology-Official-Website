@@ -121,6 +121,7 @@ npm run dev              # starts on http://localhost:5173
 | `SUPABASE_SERVICE_ROLE_KEY` | **Yes** | Server-only Supabase service-role key |
 | `SUPABASE_BUCKET` | **Yes** | Public Supabase Storage bucket |
 | `TURNSTILE_SECRET_KEY` | No | Turnstile secret key (form bot protection) |
+| `GOOGLE_CLIENT_ID` | **Yes** | Google OAuth web client ID used to verify student ID tokens |
 
 ### `soet-client/.env`
 
@@ -128,6 +129,16 @@ npm run dev              # starts on http://localhost:5173
 |----------|----------|-------------|
 | `VITE_API_BASE_URL` | **Yes in production** | Backend base URL (default `http://localhost:5000`) |
 | `VITE_TURNSTILE_SITE_KEY` | No | Cloudflare Turnstile site key |
+| `VITE_GOOGLE_CLIENT_ID` | Required for student Google sign-in | Same Google OAuth web client ID as `GOOGLE_CLIENT_ID` |
+
+Create a Google OAuth 2.0 Web application client and add each frontend origin
+(for example, `http://localhost:5173`, `https://soet.ac.in`, and
+`https://www.soet.ac.in`) to its authorized JavaScript origins. Set the same
+client ID in the frontend and API environments.
+Google sign-in is available only to students. Existing student accounts can
+sign in directly; new students are sent to student registration with a
+short-lived server-signed registration ticket and choose a branch before the
+account is created. Faculty, HOD, and alumni continue to use portal credentials.
 
 ---
 
@@ -162,6 +173,8 @@ Authorization: Bearer <jwt_token>
 |--------|------|------|-------------|
 | POST | `/auth/register` | Public | Register (student/hod/teacher/alumni) |
 | POST | `/auth/login` | Public | Login → returns JWT |
+| POST | `/auth/google` | Public | Verify Google ID token; sign in student or issue registration ticket |
+| POST | `/auth/google/register` | Public | Create student account from a verified Google registration ticket and branch |
 | POST | `/auth/logout` | Public | Clear session |
 | GET | `/auth/me` | 🔐 Any | Get own user object |
 
@@ -337,16 +350,27 @@ See [TEST_CHECKLIST.md](./TEST_CHECKLIST.md) for the full manual test plan cover
 
 ### Backend → Render
 
-1. Set all environment variables in Render dashboard
+1. Set all environment variables in the Render dashboard, including
+   `GOOGLE_CLIENT_ID` (the same OAuth Web client ID configured for the frontend).
 2. Build command: `npm install`
 3. Start command: `npm start`
 4. Add MongoDB Atlas connection IP whitelist for Render's IPs
 
 ### Frontend → Cloudflare Pages
 
-1. Build command: `npm run build`
-2. Output directory: `dist`
-3. Set `VITE_API_BASE_URL` environment variable to the Render backend URL
+1. Set the project root directory to `soet-client`.
+2. Build command: `npm run build`; output directory: `dist`.
+3. In **Settings → Variables and Secrets**, add these build variables for the
+   Production environment:
+   - `VITE_API_BASE_URL=https://api.soet.ac.in` (use your Render API URL)
+   - `VITE_GOOGLE_CLIENT_ID` set to the same Google OAuth Web client ID as the API.
+4. Add the deployed site origins (including any Pages preview domain you use)
+   to the Google OAuth client's authorized JavaScript origins.
+
+Keep the local `soet-client/.env` pointed at `http://localhost:5000` for
+development. Configure production values in the hosting dashboards rather
+than committing local `.env` files. Vite embeds `VITE_*` values in the built
+frontend, so these must not contain secrets such as the Google Client Secret.
 
 ---
 
