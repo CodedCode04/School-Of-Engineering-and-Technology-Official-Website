@@ -95,6 +95,23 @@ export const AuthProvider = ({ children }) => {
         return res.data.user;
     };
 
+    const googleLogin = async (credential) => {
+        const res = await apiInstance.post('/auth/google', { credential });
+        if (res.data.user) {
+            setToken(res.data.token);
+            setUser(res.data.user);
+        } else if (res.data.requiresRegistration) {
+            setToken(null);
+            setUser(null);
+        }
+        return res.data;
+    };
+
+    const registerGoogleStudent = async (registrationToken, branch) => {
+        const res = await apiInstance.post('/auth/google/register', { registrationToken, branch });
+        return res.data;
+    };
+
     const register = async (userData) => {
         const res = await apiInstance.post('/auth/register', userData);
         return res.data;
@@ -112,7 +129,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ user, token, loading, login, logout, register, api: apiInstance }}>
+        <AuthContext.Provider value={{ user, token, loading, login, googleLogin, registerGoogleStudent, logout, register, api: apiInstance }}>
             {children}
         </AuthContext.Provider>
     );

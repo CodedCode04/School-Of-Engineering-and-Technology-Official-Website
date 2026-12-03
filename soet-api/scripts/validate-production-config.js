@@ -10,7 +10,8 @@ const required = [
     'CLOUDINARY_API_SECRET',
     'SUPABASE_URL',
     'SUPABASE_SERVICE_ROLE_KEY',
-    'SUPABASE_BUCKET'
+    'SUPABASE_BUCKET',
+    'GOOGLE_CLIENT_ID'
 ];
 
 const missing = required.filter((name) => !process.env[name]?.trim());

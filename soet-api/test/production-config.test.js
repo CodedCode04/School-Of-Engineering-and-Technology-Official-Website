@@ -20,7 +20,8 @@ test('production configuration validator rejects development secrets and origins
                 CLOUDINARY_API_SECRET: 'secret',
                 SUPABASE_URL: 'https://example.supabase.co',
                 SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
-                SUPABASE_BUCKET: 'soet-assets'
+                SUPABASE_BUCKET: 'soet-assets',
+                GOOGLE_CLIENT_ID: 'test-client-id.apps.googleusercontent.com'
             }
         }),
         /JWT_SECRET must be a unique production secret/

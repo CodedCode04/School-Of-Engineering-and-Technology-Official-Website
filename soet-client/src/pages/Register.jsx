@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 import { publicApi } from '../services/api';
@@ -9,13 +9,15 @@ import {
     Input,
     Select,
     Button,
-    StateCard
+    StateCard,
+    GoogleSignInButton
 } from '../components/shared';
 
 export default function Register() {
     const { role } = useParams(); // student, teacher, hod, alumni
     const navigate = useNavigate();
-    const { register } = useAuth();
+    const location = useLocation();
+    const { register, googleLogin, registerGoogleStudent } = useAuth();
     
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
@@ -24,6 +26,7 @@ export default function Register() {
     const [branches, setBranches] = useState([]);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
+    const [googleRegistration, setGoogleRegistration] = useState(null);
 
     const roleDisplayName = role ? role.charAt(0).toUpperCase() + role.slice(1) : 'Student';
     const pageTitle = `${roleDisplayName} Registration`;
@@ -32,6 +35,16 @@ export default function Register() {
     useEffect(() => {
         document.title = `${pageTitle} - SoET | Samrat Vikramaditya Vishwavidyalaya Ujjain`;
     }, [pageTitle]);
+
+    useEffect(() => {
+        const registration = role === 'student' ? location.state?.googleRegistration : null;
+        if (!registration?.registrationToken) return;
+
+        setGoogleRegistration(registration);
+        setName(registration.name);
+        setEmail(registration.email);
+        setPassword('');
+    }, [location.state, role]);
 
     useEffect(() => {
         const fetchBranches = async () => {
@@ -75,13 +88,59 @@ export default function Register() {
         setErrorMessage('');
         setIsSubmitting(true);
         try {
-            await register({ name, email, password, role, branch });
+            if (googleRegistration) {
+                await registerGoogleStudent(googleRegistration.registrationToken, branch);
+            } else {
+                await register({ name, email, password, role, branch });
+            }
             toast.success('Registration successful. Pending approval.');
             navigate('/awaiting-approval');
         } catch (error) {
             const msg = error.response?.data?.error || 'Registration failed';
+            if (googleRegistration && error.response?.status === 401) {
+                setGoogleRegistration(null);
+                setName('');
+                setEmail('');
+                navigate(`/register/${role}`, { replace: true, state: null });
+            }
             setErrorMessage(msg);
             toast.error(msg);
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    const handleGoogleCredential = async (credential) => {
+        if (!credential) {
+            const message = 'Google sign-up did not return a credential. Please try again.';
+            setErrorMessage(message);
+            toast.error(message);
+            return;
+        }
+
+        setErrorMessage('');
+        setIsSubmitting(true);
+        try {
+            const result = await googleLogin(credential);
+            if (result.requiresRegistration) {
+                const registration = {
+                    ...result.profile,
+                    registrationToken: result.registrationToken
+                };
+                setGoogleRegistration(registration);
+                setName(registration.name);
+                setEmail(registration.email);
+                setPassword('');
+                navigate('/register/student', { replace: true, state: { googleRegistration: registration } });
+                return;
+            }
+
+            toast.success('Student sign-in successful! Redirecting...');
+            navigate('/student-dashboard');
+        } catch (error) {
+            const message = error.response?.data?.error || 'Google sign-up failed. Please try again.';
+            setErrorMessage(message);
+            toast.error(message);
         } finally {
             setIsSubmitting(false);
         }
@@ -93,6 +152,23 @@ export default function Register() {
             subtitle={pageSubtitle}
             error={errorMessage}
         >
+            {role === 'student' && !googleRegistration && (
+                <div className="soet-student-google-register">
+                    <GoogleSignInButton
+                        text="signup_with"
+                        onCredential={handleGoogleCredential}
+                        onError={() => setErrorMessage('Google sign-up could not be loaded. Please use email registration instead.')}
+                    />
+                    {import.meta.env.VITE_GOOGLE_CLIENT_ID && (
+                        <div className="soet-auth-divider" role="separator">
+                            <div className="soet-auth-divider-line"></div>
+                            <span className="soet-auth-divider-text">OR REGISTER WITH EMAIL</span>
+                            <div className="soet-auth-divider-line"></div>
+                        </div>
+                    )}
+                </div>
+            )}
+
             <form onSubmit={handleSubmit} noValidate={false} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <Field id="reg-name" label="Full Name" required>
                     <Input 
@@ -101,6 +177,7 @@ export default function Register() {
                         value={name} 
                         onChange={e => setName(e.target.value)} 
                         required 
+                        readOnly={Boolean(googleRegistration)}
                         autoComplete="name"
                         placeholder="e.g. Rahul Sharma"
                     />
@@ -113,22 +190,25 @@ export default function Register() {
                         value={email} 
                         onChange={e => setEmail(e.target.value)} 
                         required 
+                        readOnly={Boolean(googleRegistration)}
                         autoComplete="email"
                         placeholder="name@institution.edu"
                     />
                 </Field>
                 
-                <Field id="reg-password" label="Password" required>
-                    <Input 
-                        id="reg-password"
-                        type="password" 
-                        value={password} 
-                        onChange={e => setPassword(e.target.value)} 
-                        required 
-                        autoComplete="new-password"
-                        placeholder="Create account password"
-                    />
-                </Field>
+                {!googleRegistration && (
+                    <Field id="reg-password" label="Password" required>
+                        <Input 
+                            id="reg-password"
+                            type="password" 
+                            value={password} 
+                            onChange={e => setPassword(e.target.value)} 
+                            required 
+                            autoComplete="new-password"
+                            placeholder="Create account password"
+                        />
+                    </Field>
+                )}
 
                 <Field id="reg-branch" label="Branch / Specialization" required>
                     <Select 
@@ -161,7 +241,7 @@ export default function Register() {
                         iconPosition="right"
                         style={{ width: '100%' }}
                     >
-                        Register
+                        {googleRegistration ? 'Complete Registration' : 'Register'}
                     </Button>
                     
                     <div style={{ textAlign: 'center' }}>

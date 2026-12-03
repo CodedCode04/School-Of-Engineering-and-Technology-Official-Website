@@ -7,6 +7,19 @@ export const loginSchema = z.object({
     })
 });
 
+export const googleLoginSchema = z.object({
+    body: z.object({
+        credential: z.string().min(1).max(8192)
+    })
+});
+
+export const googleStudentRegistrationSchema = z.object({
+    body: z.object({
+        registrationToken: z.string().min(1).max(4096),
+        branch: z.string().regex(/^[a-f\d]{24}$/i, 'Select a valid branch')
+    })
+});
+
 export const registerSchema = z.object({
     body: z.object({
         name: z.string().min(2, 'Name must be at least 2 characters').max(100),

@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { loginSchema, registerSchema, syllabusSchema } from '../src/utils/validators.js';
+import {
+    googleLoginSchema,
+    googleStudentRegistrationSchema,
+    loginSchema,
+    registerSchema,
+    syllabusSchema
+} from '../src/utils/validators.js';
+import {
+    signGoogleRegistrationToken,
+    verifyGoogleRegistrationToken
+} from '../src/utils/google-registration.js';
 import { validate } from '../src/middleware/validate.js';
 import { authorize, requireApproved } from '../src/middleware/auth.js';
 
@@ -43,6 +53,55 @@ test('login validation accepts valid credentials and rejects malformed input', (
     assert.equal(invalid.statusCode, 400);
     assert.ok(Array.isArray(invalid.body.details));
     assert.ok(invalid.body.details.length >= 2);
+});
+
+test('Google login validation requires a bounded ID token', () => {
+    const valid = runSchema(googleLoginSchema, {
+        body: { credential: 'google-id-token' },
+        query: {},
+        params: {}
+    });
+    assert.equal(valid.nextCalled, true);
+
+    const invalid = runSchema(googleLoginSchema, {
+        body: { credential: '' },
+        query: {},
+        params: {}
+    });
+    assert.equal(invalid.nextCalled, false);
+    assert.equal(invalid.statusCode, 400);
+});
+
+test('Google student registration requires a signed registration token and a valid branch ID', () => {
+    const valid = runSchema(googleStudentRegistrationSchema, {
+        body: { registrationToken: 'signed-token', branch: '507f1f77bcf86cd799439011' },
+        query: {},
+        params: {}
+    });
+    assert.equal(valid.nextCalled, true);
+
+    const invalid = runSchema(googleStudentRegistrationSchema, {
+        body: { registrationToken: '', branch: 'not-a-branch-id' },
+        query: {},
+        params: {}
+    });
+    assert.equal(invalid.nextCalled, false);
+    assert.equal(invalid.statusCode, 400);
+});
+
+test('Google registration ticket is signed, short-lived, and bound to the registration purpose', () => {
+    const secret = 'a-test-secret-that-is-long-enough-for-signing';
+    const token = signGoogleRegistrationToken({
+        sub: 'google-subject',
+        email: 'student@example.com',
+        name: 'Student Example'
+    }, secret);
+
+    const verified = verifyGoogleRegistrationToken(token, secret);
+    assert.equal(verified.purpose, 'google-student-registration');
+    assert.equal(verified.email, 'student@example.com');
+    assert.equal(verified.name, 'Student Example');
+    assert.throws(() => verifyGoogleRegistrationToken(token, 'a-different-secret'));
 });
 
 test('registration validation rejects privileged roles and incomplete payloads', () => {
