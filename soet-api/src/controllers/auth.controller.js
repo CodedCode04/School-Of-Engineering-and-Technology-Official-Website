@@ -4,6 +4,7 @@ import { randomBytes } from 'node:crypto';
 import { OAuth2Client } from 'google-auth-library';
 import User from '../models/User.js';
 import Branch from '../models/Branch.js';
+import { getGoogleClientId } from '../utils/google-client-id.js';
 import {
     signGoogleRegistrationToken,
     verifyGoogleRegistrationToken
@@ -96,7 +97,7 @@ export const login = async (req, res, next) => {
 };
 
 export const googleLogin = async (req, res, next) => {
-    const clientId = process.env.GOOGLE_CLIENT_ID;
+    const clientId = getGoogleClientId();
     if (!clientId) {
         return res.status(503).json({ error: 'Google sign-in is not configured' });
     }
