@@ -10,12 +10,16 @@ const required = [
     'CLOUDINARY_API_SECRET',
     'SUPABASE_URL',
     'SUPABASE_SERVICE_ROLE_KEY',
-    'SUPABASE_BUCKET',
-    'GOOGLE_CLIENT_ID'
+    'SUPABASE_BUCKET'
 ];
 
 const missing = required.filter((name) => !process.env[name]?.trim());
+const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim() || process.env.VITE_GOOGLE_CLIENT_ID?.trim();
 const warnings = [];
+
+if (!googleClientId) {
+    missing.push('GOOGLE_CLIENT_ID (or VITE_GOOGLE_CLIENT_ID)');
+}
 
 if (missing.length > 0) {
     console.error(`Missing production variables: ${missing.join(', ')}`);

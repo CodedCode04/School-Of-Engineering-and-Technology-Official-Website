@@ -121,7 +121,7 @@ npm run dev              # starts on http://localhost:5173
 | `SUPABASE_SERVICE_ROLE_KEY` | **Yes** | Server-only Supabase service-role key |
 | `SUPABASE_BUCKET` | **Yes** | Public Supabase Storage bucket |
 | `TURNSTILE_SECRET_KEY` | No | Turnstile secret key (form bot protection) |
-| `GOOGLE_CLIENT_ID` | **Yes** | Google OAuth web client ID used to verify student ID tokens |
+| `GOOGLE_CLIENT_ID` | **Yes** | Preferred Google OAuth web client ID used to verify student ID tokens. The API also accepts `VITE_GOOGLE_CLIENT_ID` as a compatibility fallback. |
 
 ### `soet-client/.env`
 
@@ -352,6 +352,8 @@ See [TEST_CHECKLIST.md](./TEST_CHECKLIST.md) for the full manual test plan cover
 
 1. Set all environment variables in the Render dashboard, including
    `GOOGLE_CLIENT_ID` (the same OAuth Web client ID configured for the frontend).
+   If an existing deployment has only `VITE_GOOGLE_CLIENT_ID`, the API accepts
+   it as a fallback; prefer `GOOGLE_CLIENT_ID` for backend configuration.
 2. Build command: `npm install`
 3. Start command: `npm start`
 4. Add MongoDB Atlas connection IP whitelist for Render's IPs
