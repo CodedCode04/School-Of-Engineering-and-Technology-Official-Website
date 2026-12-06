@@ -555,20 +555,20 @@ export default function Contact() {
                     <div className="contact-actions-grid">
                         <Card
                             as="a"
-                            href="https://vikram.mponline.gov.in/Portal/Services/VIKRAM/Semfee/SemFeeSubmissionUTD.aspx"
+                            href="https://vikram.mponline.gov.in/"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="contact-action-card contact-action-card-featured"
-                            aria-label="Fee Payment - Pay your fees online securely"
+                            aria-label="Online Services - MPOnline portal for admission, exam fees, enrollment & services"
                         >
                             <div className="contact-action-card-header">
                                 <div className="contact-action-icon-circle" aria-hidden="true">
-                                    <i className="fas fa-credit-card"></i>
+                                    <i className="fas fa-laptop-code"></i>
                                 </div>
                             </div>
                             <div className="contact-action-body">
-                                <h3 className="contact-action-title">Fee Payment</h3>
-                                <p className="contact-action-desc">Pay your fees online securely</p>
+                                <h3 className="contact-action-title">Online Services</h3>
+                                <p className="contact-action-desc">Admission, exam fees, enrollment & university services (MPOnline)</p>
                             </div>
                             <div className="contact-action-footer">
                                 <i className="fas fa-arrow-right contact-action-arrow" aria-hidden="true"></i>
@@ -664,7 +664,7 @@ export default function Contact() {
                                     <span className="contact-dept-hod-value">Prof. (Dr.) Name</span>
                                 </div>
                                 <div className="contact-dept-row">
-                                    <i className="fas fa-phone-alt contact-dept-icon" aria-hidden="true"></i>
+                                    <i className="fas fa-phone contact-dept-icon" aria-hidden="true"></i>
                                     <a href="tel:+917342514275" className="contact-link">+91 734-2514275</a>
                                 </div>
                                 <div className="contact-dept-row">
@@ -688,7 +688,7 @@ export default function Contact() {
                                     <span className="contact-dept-hod-value">Prof. (Dr.) Name</span>
                                 </div>
                                 <div className="contact-dept-row">
-                                    <i className="fas fa-phone-alt contact-dept-icon" aria-hidden="true"></i>
+                                    <i className="fas fa-phone contact-dept-icon" aria-hidden="true"></i>
                                     <a href="tel:+917342514276" className="contact-link">+91 734-2514276</a>
                                 </div>
                                 <div className="contact-dept-row">
@@ -712,7 +712,7 @@ export default function Contact() {
                                     <span className="contact-dept-hod-value">Prof. (Dr.) Name</span>
                                 </div>
                                 <div className="contact-dept-row">
-                                    <i className="fas fa-phone-alt contact-dept-icon" aria-hidden="true"></i>
+                                    <i className="fas fa-phone contact-dept-icon" aria-hidden="true"></i>
                                     <a href="tel:+917342514277" className="contact-link">+91 734-2514277</a>
                                 </div>
                                 <div className="contact-dept-row">
@@ -736,7 +736,7 @@ export default function Contact() {
                                     <span className="contact-dept-hod-value">Prof. (Dr.) Name</span>
                                 </div>
                                 <div className="contact-dept-row">
-                                    <i className="fas fa-phone-alt contact-dept-icon" aria-hidden="true"></i>
+                                    <i className="fas fa-phone contact-dept-icon" aria-hidden="true"></i>
                                     <a href="tel:+917342514278" className="contact-link">+91 734-2514278</a>
                                 </div>
                                 <div className="contact-dept-row">
@@ -760,7 +760,7 @@ export default function Contact() {
                                     <span className="contact-dept-hod-value">Prof. (Dr.) Name</span>
                                 </div>
                                 <div className="contact-dept-row">
-                                    <i className="fas fa-phone-alt contact-dept-icon" aria-hidden="true"></i>
+                                    <i className="fas fa-phone contact-dept-icon" aria-hidden="true"></i>
                                     <a href="tel:+917342514279" className="contact-link">+91 734-2514279</a>
                                 </div>
                                 <div className="contact-dept-row">
@@ -784,7 +784,7 @@ export default function Contact() {
                                     <span className="contact-dept-hod-value">Prof. (Dr.) Name</span>
                                 </div>
                                 <div className="contact-dept-row">
-                                    <i className="fas fa-phone-alt contact-dept-icon" aria-hidden="true"></i>
+                                    <i className="fas fa-phone contact-dept-icon" aria-hidden="true"></i>
                                     <a href="tel:+917342514280" className="contact-link">+91 734-2514280</a>
                                 </div>
                                 <div className="contact-dept-row">

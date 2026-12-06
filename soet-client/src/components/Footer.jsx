@@ -127,7 +127,7 @@ export default function Footer() {
                         <h4 className="footer-col-title">Important Links</h4>
                         <ul className="footer-nav-list">
                             <li><a href="https://vikramuniv.ac.in/" target="_blank" rel="noopener noreferrer">University Portal <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
-                            <li><a href="https://vikram.mponline.gov.in/Portal/Services/VIKRAM/Semfee/SemFeeSubmissionUTD.aspx" target="_blank" rel="noopener noreferrer">Semester Fee Payment <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
+                            <li><a href="https://vikram.mponline.gov.in/" target="_blank" rel="noopener noreferrer">Online Services (MPOnline) <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
                             <li><a href="https://btechresults.vikramuniv.ac.in/public/index.php" target="_blank" rel="noopener noreferrer">Examination Results <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
                             <li><a href="https://vikramuniv.ac.in/academic-calendar/" target="_blank" rel="noopener noreferrer">Academic Calendar <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
                             <li><a href="https://www.aicte.gov.in/" target="_blank" rel="noopener noreferrer">AICTE Official Portal <i className="fas fa-external-link-alt" aria-hidden="true"></i></a></li>
@@ -165,7 +165,7 @@ export default function Footer() {
                             </li>
                             <li>
                                 <div className="footer-contact-icon-wrap" aria-hidden="true">
-                                    <i className="fas fa-phone-alt"></i>
+                                    <i className="fas fa-phone"></i>
                                 </div>
                                 <address>
                                     <a href="tel:+919893295134">+91 9893295134</a>,{' '}

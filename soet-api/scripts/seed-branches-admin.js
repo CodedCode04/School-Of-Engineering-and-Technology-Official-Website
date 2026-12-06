@@ -7,31 +7,15 @@ import 'dotenv/config';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import User from '../src/models/User.js';
-import Branch from '../src/models/Branch.js';
+import { syncApprovedCourses } from '../src/utils/syncApprovedCourses.js';
 
 async function seed() {
   try {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to MongoDB');
 
-    // Create Branches
-    const branches = [
-      { name: 'Computer Science and Engineering', code: 'CSE' },
-      { name: 'Information Technology', code: 'IT' },
-      { name: 'Electronics and Communication Engineering', code: 'ECE' },
-      { name: 'Mechanical Engineering', code: 'Mech' },
-      { name: 'Civil Engineering', code: 'Civil' }
-    ];
-
-    for (const branchData of branches) {
-      const existingBranch = await Branch.findOne({ code: branchData.code });
-      if (!existingBranch) {
-        await Branch.create(branchData);
-        console.log(`Created branch: ${branchData.code}`);
-      } else {
-        console.log(`Branch already exists: ${branchData.code}`);
-      }
-    }
+    await syncApprovedCourses();
+    console.log('Synchronized all approved courses');
 
     // Create Admin
     const adminEmail = 'admin@soet.edu';

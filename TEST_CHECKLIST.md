@@ -64,7 +64,7 @@
 - [ ] Can navigate to Syllabus, Portfolio, Chat
 
 ### Syllabus
-- [ ] `/syllabus` shows only own branch syllabi
+- [ ] `/syllabus` shows only own branch syllabus
 - [ ] Branch filter and semester filter work
 - [ ] PDF download/view link works (opens PDF or downloads)
 - [ ] Attempting to POST to `/api/syllabus` returns 403
