@@ -15,7 +15,9 @@ import axios from 'axios';
  * Uses Vite proxy in dev (/api → localhost:5000/api) and
  * VITE_API_BASE_URL + '/api' in production.
  */
-const API_ORIGIN = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '');
+const API_ORIGIN = import.meta.env.DEV
+    ? ''
+    : import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '');
 const BASE = API_ORIGIN ? `${API_ORIGIN}/api` : '/api';
 
 export const publicApi = axios.create({

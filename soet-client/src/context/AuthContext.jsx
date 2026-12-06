@@ -8,7 +8,7 @@ export const useAuth = () => useContext(AuthContext);
 // Create the axios instance ONCE, outside the component — never re-created on re-renders.
 // withCredentials ensures the httpOnly cookie (accessToken) is sent automatically.
 const apiInstance = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL
+    baseURL: !import.meta.env.DEV && import.meta.env.VITE_API_BASE_URL
         ? `${import.meta.env.VITE_API_BASE_URL.replace(/\/$/, '')}/api`
         : '/api',
     withCredentials: true

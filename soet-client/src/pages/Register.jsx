@@ -24,6 +24,8 @@ export default function Register() {
     const [password, setPassword] = useState('');
     const [branch, setBranch] = useState('');
     const [branches, setBranches] = useState([]);
+    const [branchesLoading, setBranchesLoading] = useState(true);
+    const [branchesError, setBranchesError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
     const [googleRegistration, setGoogleRegistration] = useState(null);
@@ -31,6 +33,16 @@ export default function Register() {
     const roleDisplayName = role ? role.charAt(0).toUpperCase() + role.slice(1) : 'Student';
     const pageTitle = `${roleDisplayName} Registration`;
     const pageSubtitle = "Create your institutional account to access the SoET portal.";
+    const programOrder = ['B.Tech', 'M.Tech', 'M.Tech (Working Professionals)', 'Diploma', 'Other'];
+    const branchPrograms = [...new Set(branches.map(branch => branch.program || 'Other'))]
+        .sort((a, b) => {
+            const aIndex = programOrder.indexOf(a);
+            const bIndex = programOrder.indexOf(b);
+            if (aIndex === -1 && bIndex === -1) return a.localeCompare(b);
+            if (aIndex === -1) return 1;
+            if (bIndex === -1) return -1;
+            return aIndex - bIndex;
+        });
 
     useEffect(() => {
         document.title = `${pageTitle} - SoET | Samrat Vikramaditya Vishwavidyalaya Ujjain`;
@@ -57,6 +69,9 @@ export default function Register() {
             } catch (error) {
                 console.error('Failed to fetch branches', error);
                 setBranches([]);
+                setBranchesError('Unable to load branches. Please refresh the page and try again.');
+            } finally {
+                setBranchesLoading(false);
             }
         };
         fetchBranches();
@@ -216,20 +231,33 @@ export default function Register() {
                         value={branch} 
                         onChange={e => setBranch(e.target.value)} 
                         required 
-                        placeholder="Select Branch / Program"
+                        disabled={branchesLoading || branches.length === 0}
+                        placeholder={
+                            branchesLoading
+                                ? 'Loading branches...'
+                                : branchesError
+                                    ? 'Branches unavailable'
+                                    : 'Select Branch / Program'
+                        }
                     >
-                        {['B.Tech', 'M.Tech', 'M.Tech (Working Professionals)', 'Diploma'].map(prog => {
-                            const group = branches.filter(b => b.program === prog);
-                            if (group.length === 0) return null;
+                        {branchPrograms.map(prog => {
+                            const group = branches.filter(b => (b.program || 'Other') === prog);
                             return (
                                 <optgroup key={prog} label={prog}>
                                     {group.map(b => (
-                                        <option key={b._id} value={b._id}>{b.name} ({b.code})</option>
+                                        <option key={b._id} value={b._id}>
+                                            {b.name}{b.code ? ` (${b.code})` : ''}
+                                        </option>
                                     ))}
                                 </optgroup>
                             );
                         })}
                     </Select>
+                    {branchesError && (
+                        <small role="alert" style={{ color: 'var(--maroon-600, #A3234B)' }}>
+                            {branchesError}
+                        </small>
+                    )}
                 </Field>
 
                 <div style={{ marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
