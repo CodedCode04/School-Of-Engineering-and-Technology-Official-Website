@@ -9,7 +9,14 @@ const notifyVerificationReviewers = async (profile) => {
         const reviewers = await User.find({
             $or: [
                 { role: 'admin' },
-                { role: 'hod', status: 'approved', branch: profile.branch }
+                {
+                    role: 'hod',
+                    status: 'approved',
+                    $or: [
+                        { branch: profile.branch },
+                        { canVerifyAllBranches: true }
+                    ]
+                }
             ]
         }).select('_id');
 
