@@ -90,7 +90,44 @@ export const login = async (req, res, next) => {
             return res.status(401).json({ error: 'Invalid credentials' });
         }
 
+<<<<<<< HEAD
+        const token = jwt.sign(
+            { id: user._id, email: user.email, role: user.role, name: user.name },
+            process.env.JWT_SECRET,
+            { expiresIn: '1h' }
+        );
+
+        const refreshToken = jwt.sign(
+            { id: user._id, name: user.name, role: user.role },
+            process.env.JWT_SECRET,
+            { expiresIn: '7d' }
+        );
+
+        const isProduction = process.env.NODE_ENV === 'production';
+        const cookieOptions = {
+            httpOnly: true,
+            secure: isProduction,
+            sameSite: isProduction ? 'none' : 'lax'
+        };
+
+        res.cookie('refreshToken', refreshToken, { ...cookieOptions, maxAge: 7 * 24 * 60 * 60 * 1000 });
+        res.cookie('accessToken', token, { ...cookieOptions, maxAge: 60 * 60 * 1000 });
+
+        res.json({
+            token,
+            user: {
+                _id: user._id,
+                id: user._id,
+                email: user.email,
+                name: user.name,
+                role: user.role,
+                status: user.status,
+                branch: user.branch
+            }
+        });
+=======
         createSession(res, user);
+>>>>>>> eaa9ce5b480fdd11ad72b7d100ccbdc8b90b58e6
     } catch (error) {
         next(error);
     }
@@ -222,7 +259,12 @@ export const logout = async (req, res, next) => {
 
 export const me = async (req, res, next) => {
     try {
-        res.json({ user: req.user });
+        const token = jwt.sign(
+            { id: req.user._id, email: req.user.email, role: req.user.role, name: req.user.name },
+            process.env.JWT_SECRET,
+            { expiresIn: '1h' }
+        );
+        res.json({ user: req.user, token });
     } catch (error) {
         next(error);
     }

@@ -11,6 +11,7 @@ export default function ChatLayout() {
     const [text, setText] = useState('');
     const [file, setFile] = useState(null);
     const [socket, setSocket] = useState(null);
+    const [socketConnected, setSocketConnected] = useState(false);
     const [searchRoom, setSearchRoom] = useState('');
     const [loadingRooms, setLoadingRooms] = useState(true);
     const [loadingMessages, setLoadingMessages] = useState(false);
@@ -60,9 +61,19 @@ export default function ChatLayout() {
         });
 
         newSocket.on('connect', () => {
+            setSocketConnected(true);
             if (activeRoomRef.current) {
                 newSocket.emit('join_room', activeRoomRef.current._id);
             }
+        });
+
+        newSocket.on('disconnect', () => {
+            setSocketConnected(false);
+        });
+
+        newSocket.on('connect_error', (err) => {
+            setSocketConnected(false);
+            console.error('Chat socket connection error:', err.message);
         });
 
         newSocket.on('new_message', (msg) => {
@@ -89,6 +100,7 @@ export default function ChatLayout() {
         setSocket(newSocket);
 
         return () => {
+            setSocketConnected(false);
             newSocket.disconnect();
         };
     }, [token, user]);
@@ -129,6 +141,27 @@ export default function ChatLayout() {
         }, 100);
     };
 
+    const appendUniqueMessage = (newMessage) => {
+        if (!newMessage?._id) return;
+        setMessages(prev => {
+            if (prev.some(m => m._id === newMessage._id)) return prev;
+            return [...prev, newMessage];
+        });
+        scrollToBottom();
+    };
+
+    const emitSocketMessage = (payload) => new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('SOCKET_ACK_TIMEOUT')), 6000);
+        socket.emit('send_message', payload, (ack) => {
+            clearTimeout(timer);
+            if (ack?.ok) {
+                resolve(ack.message);
+            } else {
+                reject(new Error(ack?.error || 'Failed to send message'));
+            }
+        });
+    });
+
     const handleSend = async (e) => {
         e.preventDefault();
         const trimmed = text.trim();
@@ -147,36 +180,47 @@ export default function ChatLayout() {
                 });
                 attachmentUrl = res.data.url;
             } catch (err) {
-                toast.error('Failed to upload attachment');
+                toast.error(err.response?.data?.error || 'Failed to upload attachment');
                 setIsSending(false);
                 return;
             }
         }
 
+        const payload = {
+            roomId: activeRoom._id,
+            text: trimmed,
+            attachment: attachmentUrl
+        };
+
         try {
+            let savedMessage = null;
             if (socket && socket.connected) {
-                socket.emit('send_message', {
-                    roomId: activeRoom._id,
-                    text: trimmed,
-                    attachment: attachmentUrl
-                });
+                try {
+                    savedMessage = await emitSocketMessage(payload);
+                } catch (socketErr) {
+                    if (socketErr.message !== 'SOCKET_ACK_TIMEOUT') {
+                        throw socketErr;
+                    }
+                    const res = await api.post(`/chat/rooms/${activeRoom._id}/messages`, {
+                        text: trimmed,
+                        attachment: attachmentUrl
+                    });
+                    savedMessage = res.data;
+                }
             } else {
                 const res = await api.post(`/chat/rooms/${activeRoom._id}/messages`, {
                     text: trimmed,
                     attachment: attachmentUrl
                 });
-                setMessages(prev => {
-                    if (prev.some(m => m._id === res.data._id)) return prev;
-                    return [...prev, res.data];
-                });
-                scrollToBottom();
+                savedMessage = res.data;
             }
 
+            appendUniqueMessage(savedMessage);
             setText('');
             setFile(null);
             if (fileInputRef.current) fileInputRef.current.value = '';
         } catch (err) {
-            toast.error(err.response?.data?.error || 'Failed to send message');
+            toast.error(err.response?.data?.error || err.message || 'Failed to send message');
         } finally {
             setIsSending(false);
         }
@@ -468,8 +512,20 @@ export default function ChatLayout() {
                         </div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10B981', display: 'inline-block' }}></span>
-                        <span style={{ fontSize: '11px', color: '#10B981', fontWeight: 600 }}>Live</span>
+                        <span style={{
+                            width: '8px',
+                            height: '8px',
+                            borderRadius: '50%',
+                            backgroundColor: socketConnected ? '#10B981' : '#F59E0B',
+                            display: 'inline-block'
+                        }}></span>
+                        <span style={{
+                            fontSize: '11px',
+                            color: socketConnected ? '#10B981' : '#B45309',
+                            fontWeight: 600
+                        }}>
+                            {socketConnected ? 'Live' : 'Standard'}
+                        </span>
                     </div>
                 </div>
             </div>
@@ -570,7 +626,8 @@ export default function ChatLayout() {
                                 </div>
                             ) : (
                                 messages.map(msg => {
-                                    const isMine = msg.sender?._id === user?._id || msg.sender === user?._id;
+                                    const currentUserId = user?._id || user?.id;
+                                    const isMine = Boolean(currentUserId && (msg.sender?._id === currentUserId || msg.sender === currentUserId));
                                     const roleBadge = getRoleBadgeStyle(msg.sender?.role);
                                     const senderInitial = (msg.sender?.name || 'M').charAt(0).toUpperCase();
 

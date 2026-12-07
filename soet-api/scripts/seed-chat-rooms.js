@@ -16,6 +16,7 @@ async function seedChatRooms() {
 
         // Global rooms
         const globalRooms = [
+            { name: 'Campus Common Room', type: 'general' },
             { name: 'Teachers Group', type: 'teachers' },
             { name: 'HOD Group', type: 'hod' },
             { name: 'Administrative Group', type: 'admin' },
