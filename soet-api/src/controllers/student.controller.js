@@ -1,5 +1,42 @@
 import StudentProfile from '../models/StudentProfile.js';
+import User from '../models/User.js';
+import Notification from '../models/Notification.js';
+import { getIO } from '../socket.js';
 import { uploadImage } from '../services/cloudinary.service.js';
+
+const notifyVerificationReviewers = async (profile) => {
+    try {
+        const reviewers = await User.find({
+            $or: [
+                { role: 'admin' },
+                { role: 'hod', status: 'approved', branch: profile.branch }
+            ]
+        }).select('_id');
+
+        if (reviewers.length === 0) return;
+
+        const notifications = await Notification.insertMany(reviewers.map(reviewer => ({
+            title: 'Student profile awaiting verification',
+            message: 'A student profile has been submitted for verification.',
+            type: 'personal',
+            sender: profile.user,
+            target: { scope: 'user', user: reviewer._id },
+            readBy: []
+        })));
+
+        const io = getIO();
+        await Promise.all(notifications.map(async (notification) => {
+            const notificationData = await notification.populate('sender', 'name role');
+            const reviewerId = notification.target.user.toString();
+            io.to(reviewerId).emit('new_notification', notificationData);
+            io.to(reviewerId).emit('student_verification_submitted', {
+                profileId: profile._id.toString()
+            });
+        }));
+    } catch (error) {
+        console.error('Failed to notify verification reviewers:', error);
+    }
+};
 
 export const getProfile = async (req, res, next) => {
     try {
@@ -51,6 +88,7 @@ export const submitProfile = async (req, res, next) => {
             existingProfile.verificationStatus = 'pending';
             
             await existingProfile.save();
+            await notifyVerificationReviewers(existingProfile);
             return res.json({ message: 'Profile resubmitted successfully', profile: existingProfile });
         }
 
@@ -72,6 +110,7 @@ export const submitProfile = async (req, res, next) => {
             verificationStatus: 'pending'
         });
 
+        await notifyVerificationReviewers(newProfile);
         res.status(201).json({ message: 'Profile submitted successfully', profile: newProfile });
     } catch (error) {
         if (error.code === 11000) {
