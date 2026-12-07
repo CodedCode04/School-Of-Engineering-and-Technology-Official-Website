@@ -53,6 +53,20 @@ export default function AdminDashboard() {
         }
     };
 
+    const handleVerificationScopeUpdate = async (hod, canVerifyAllBranches) => {
+        try {
+            await api.put(`/admin/users/${hod._id}/verification-scope`, { canVerifyAllBranches });
+            toast.success(
+                canVerifyAllBranches
+                    ? `${hod.name} can verify students from all branches`
+                    : `${hod.name} is restricted to their assigned branch`
+            );
+            fetchUsers(userRoleTab);
+        } catch (error) {
+            toast.error(error.response?.data?.error || 'Failed to update HOD verification scope');
+        }
+    };
+
     const handleTabChange = (tabKey) => {
         setActiveTab(tabKey);
         setSearchParams(tabKey === 'users' ? {} : { tab: tabKey });
@@ -358,7 +372,26 @@ export default function AdminDashboard() {
                                                     </span>
                                                 </td>
                                                 <td style={{ padding: '14px 20px', textAlign: 'right' }}>
-                                                    <div style={{ display: 'inline-flex', gap: '6px' }}>
+                                                    <div style={{ display: 'inline-flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                                                        {userRoleTab === 'hod' && (
+                                                            <button
+                                                                onClick={() => handleVerificationScopeUpdate(u, !u.canVerifyAllBranches)}
+                                                                title={u.canVerifyAllBranches ? 'Restrict to assigned branch' : 'Allow verification across all branches'}
+                                                                style={{
+                                                                    padding: '6px 12px',
+                                                                    background: u.canVerifyAllBranches ? '#1E1760' : '#EEF2FF',
+                                                                    color: u.canVerifyAllBranches ? '#fff' : '#3730A3',
+                                                                    border: '1px solid #C7D2FE',
+                                                                    borderRadius: '6px',
+                                                                    cursor: 'pointer',
+                                                                    fontSize: '12px',
+                                                                    fontWeight: 600,
+                                                                    whiteSpace: 'nowrap'
+                                                                }}
+                                                            >
+                                                                {u.canVerifyAllBranches ? 'Restrict to assigned branch' : 'Allow all branches'}
+                                                            </button>
+                                                        )}
                                                         {u.status !== 'approved' && (
                                                             <button
                                                                 onClick={() => handleStatusUpdate(u._id, 'approved')}
