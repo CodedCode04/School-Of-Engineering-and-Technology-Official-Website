@@ -4,7 +4,7 @@ const configuredOrigins = process.env.CLIENT_ORIGINS
     ? process.env.CLIENT_ORIGINS.split(',').map(o => o.trim()).filter(Boolean)
     : [];
 
-const allowedOrigins = [
+export const allowedOrigins = [
     ...new Set([
         ...configuredOrigins,
         'https://soet.ac.in',

@@ -222,7 +222,12 @@ export const logout = async (req, res, next) => {
 
 export const me = async (req, res, next) => {
     try {
-        res.json({ user: req.user });
+        const token = jwt.sign(
+            { id: req.user._id, email: req.user.email, role: req.user.role, name: req.user.name },
+            process.env.JWT_SECRET,
+            { expiresIn: '1h' }
+        );
+        res.json({ user: req.user, token });
     } catch (error) {
         next(error);
     }

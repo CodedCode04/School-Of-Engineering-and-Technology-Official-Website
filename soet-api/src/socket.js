@@ -1,5 +1,6 @@
 import { Server } from 'socket.io';
 import jwt from 'jsonwebtoken';
+import { allowedOrigins } from './config/cors.js';
 
 let io;
 
@@ -12,13 +13,10 @@ const getCookieValue = (cookieHeader, name) => {
 };
 
 export const initSocket = (server) => {
-    const rawOrigins = process.env.CLIENT_ORIGINS 
-        ? process.env.CLIENT_ORIGINS.split(',').map(o => o.trim())
-        : [];
     const developmentOrigins = process.env.NODE_ENV === 'production'
         ? []
         : ['http://localhost:5173', 'http://127.0.0.1:5173'];
-    const origins = [...new Set([...rawOrigins, ...developmentOrigins])];
+    const origins = [...new Set([...allowedOrigins, ...developmentOrigins])];
 
     io = new Server(server, {
         cors: {
@@ -64,6 +62,7 @@ export const initSocket = (server) => {
         // Chat Events
         socket.on('join_room', async (roomId) => {
             try {
+                if (!roomId) return;
                 // Dynamically import to avoid circular dependency
                 const { canAccessRoom } = await import('./controllers/chat.controller.js');
                 const ChatRoom = (await import('./models/ChatRoom.js')).default;
@@ -72,31 +71,43 @@ export const initSocket = (server) => {
                 const dbUser = await User.findById(socket.user.id);
                 const room = await ChatRoom.findById(roomId);
                 
-                if (room && dbUser && await canAccessRoom(dbUser, room)) {
+                if (room && dbUser && dbUser.status !== 'blocked' && await canAccessRoom(dbUser, room)) {
                     socket.join(roomId);
-                    // Broadcast online status maybe
                 } else {
                     socket.emit('chat_error', { message: 'Access denied' });
                 }
             } catch (err) {
                 console.error(err);
+                socket.emit('chat_error', { message: 'Failed to join chat room' });
             }
         });
 
         socket.on('leave_room', (roomId) => {
-            socket.leave(roomId);
+            if (roomId) socket.leave(roomId);
         });
 
-        socket.on('send_message', async (data) => {
+        socket.on('send_message', async (data, callback) => {
+            const ack = typeof callback === 'function' ? callback : () => {};
             try {
-                const { roomId, text, attachment } = data;
+                const { roomId, text, attachment } = data || {};
+                const trimmedText = typeof text === 'string' ? text.trim() : '';
+
+                if (!roomId || (!trimmedText && !attachment)) {
+                    return ack({ ok: false, error: 'Message content is required' });
+                }
                 
                 const User = (await import('./models/User.js')).default;
                 const dbUser = await User.findById(socket.user.id);
+                if (!dbUser || dbUser.status === 'blocked') {
+                    socket.emit('chat_error', { message: 'Unauthorized' });
+                    return ack({ ok: false, error: 'Unauthorized' });
+                }
 
                 if (dbUser.chatBlock?.blocked) {
                     if (!dbUser.chatBlock.until || new Date(dbUser.chatBlock.until) > new Date()) {
-                        return socket.emit('chat_error', { message: 'You are blocked from sending messages', reason: dbUser.chatBlock.reason });
+                        const errPayload = { message: 'You are blocked from sending messages', reason: dbUser.chatBlock.reason };
+                        socket.emit('chat_error', errPayload);
+                        return ack({ ok: false, error: errPayload.reason ? `${errPayload.message}: ${errPayload.reason}` : errPayload.message });
                     }
                 }
 
@@ -105,21 +116,24 @@ export const initSocket = (server) => {
                 const room = await ChatRoom.findById(roomId);
                 
                 if (!room || !(await canAccessRoom(dbUser, room))) {
-                    return socket.emit('chat_error', { message: 'Access denied' });
+                    socket.emit('chat_error', { message: 'Access denied' });
+                    return ack({ ok: false, error: 'Access denied' });
                 }
 
                 const Message = (await import('./models/Message.js')).default;
                 const message = await Message.create({
                     room: roomId,
                     sender: dbUser._id,
-                    text,
+                    text: trimmedText,
                     attachment
                 });
 
                 const populatedMessage = await message.populate('sender', 'name role');
                 io.to(roomId).emit('new_message', populatedMessage);
+                ack({ ok: true, message: populatedMessage });
             } catch (err) {
                 console.error(err);
+                ack({ ok: false, error: 'Failed to send message' });
             }
         });
 
