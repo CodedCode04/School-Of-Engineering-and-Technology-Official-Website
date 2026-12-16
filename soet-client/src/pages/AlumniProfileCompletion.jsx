@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 import { resolveAssetUrl } from '../utils/assetUrl';
+import './AlumniProfileCompletion.css';
 
 const AlumniProfileCompletion = ({ onComplete }) => {
     const { user, api } = useAuth();
@@ -86,11 +87,11 @@ const AlumniProfileCompletion = ({ onComplete }) => {
                 </p>
 
                 <form onSubmit={handleSubmit}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                    <div className="alumni-profile-fields">
                         {[
-                            { label: 'Enrollment No *', name: 'enrollmentNo', type: 'text', required: true },
-                            { label: 'Passing Year *', name: 'passingYear', type: 'number', required: true },
-                            { label: 'Phone *', name: 'phone', type: 'text', required: true },
+                            { label: 'Enrollment No *', name: 'enrollmentNo', type: 'text', required: true, pattern: '[A-Za-z0-9/-]{3,30}', title: 'Use 3-30 letters, numbers, slashes, or hyphens.' },
+                            { label: 'Passing Year *', name: 'passingYear', type: 'number', required: true, min: 1950, max: new Date().getFullYear() + 10 },
+                            { label: 'Phone *', name: 'phone', type: 'tel', required: true, pattern: '[0-9+() -]{7,20}', title: 'Enter a phone number using 7-20 digits or common phone punctuation.' },
                             { label: 'Email', name: 'email', type: 'email' },
                             { label: 'Current Company', name: 'company', type: 'text' },
                             { label: 'Job Role / Title', name: 'role', type: 'text' },
@@ -105,6 +106,10 @@ const AlumniProfileCompletion = ({ onComplete }) => {
                                     type={field.type}
                                     name={field.name}
                                     required={field.required}
+                                    pattern={field.pattern}
+                                    title={field.title}
+                                    min={field.min}
+                                    max={field.max}
                                     value={formData[field.name]}
                                     onChange={handleChange}
                                     style={{ width: '100%', padding: '8px 10px', border: '1px solid #ccc', borderRadius: '4px', boxSizing: 'border-box' }}

@@ -5,7 +5,6 @@ import './IdCard.css';
 
 import logoCircle from '../assets/id-card/university_logowithcircle.png';
 import logoWatermark from '../assets/id-card/university_logo.png';
-import signature from '../assets/id-card/chief_proctor_signature.png';
 import { resolveAssetUrl } from '../utils/assetUrl';
 
 // Format validity date to show only YYYY-MM-DD (remove ISO time e.g. T00:00:00.000Z)
@@ -241,7 +240,6 @@ export default function IdCard({ student = {} }) {
                     </div>
                   </div>
                   <div className="signature-section">
-                    <img src={signature} alt="Chief Proctor Signature" className="signature-img" crossOrigin="anonymous" />
                     <div className="signature-title">Chief Proctor</div>
                   </div>
                 </div>

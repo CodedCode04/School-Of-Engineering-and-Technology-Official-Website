@@ -13,9 +13,15 @@ import StudentProfile from '../src/models/StudentProfile.js';
 import Branch from '../src/models/Branch.js';
 import AcademicRecord from '../src/models/AcademicRecord.js';
 import Achievement from '../src/models/Achievement.js';
+import { assertLocalSeedDatabase } from './seed-safety.js';
 
 const seed = async () => {
     try {
+        assertLocalSeedDatabase();
+        const seedPassword = process.env.SEED_TEST_PASSWORD;
+        if (!seedPassword || Buffer.byteLength(seedPassword, 'utf8') < 12) {
+            throw new Error('Set SEED_TEST_PASSWORD to a unique password of at least 12 bytes.');
+        }
         await mongoose.connect(process.env.MONGODB_URI);
         console.log('Connected to DB');
 
@@ -28,20 +34,16 @@ const seed = async () => {
         const admin = await User.findOne({ role: 'admin' });
         const adminId = admin ? admin._id : null;
 
-        const hashed = await bcrypt.hash('password123', 10);
+        const hashed = await bcrypt.hash(seedPassword, 12);
 
         console.log('Seeding 30 students...');
 
-        const firstNames = ['Aarav', 'Vivaan', 'Aditya', 'Vihaan', 'Arjun', 'Sai', 'Reyansh', 'Ayaan', 'Krishna', 'Ishaan', 'Shaurya', 'Atharv', 'Advik', 'Pranav', 'Rian', 'Kabir', 'Rudra', 'Aryan', 'Dhruv', 'Ananya', 'Diya', 'Avni', 'Myra', 'Kavya', 'Sia', 'Priya', 'Riya', 'Sara', 'Neha', 'Aisha'];
-        const lastNames = ['Patel', 'Sharma', 'Singh', 'Kumar', 'Das', 'Gupta', 'Verma', 'Mishra', 'Pandey', 'Reddy'];
         const categories = ['academic', 'sports', 'cultural', 'technical', 'hackathon', 'internship', 'certification'];
         const statuses = ['Unplaced', 'Placed', 'Not Interested'];
 
         for (let i = 0; i < 30; i++) {
-            const fname = firstNames[Math.floor(Math.random() * firstNames.length)];
-            const lname = lastNames[Math.floor(Math.random() * lastNames.length)];
-            const name = `${fname} ${lname}`;
-            const email = `student${i + 100}@soet.edu`;
+            const name = `Test Student ${String(i + 1).padStart(3, '0')}`;
+            const email = `student-${i + 1}@example.test`;
             const branch = branches[Math.floor(Math.random() * branches.length)];
 
             // Create user
@@ -63,13 +65,13 @@ const seed = async () => {
 
             const profile = new StudentProfile({
                 user: user._id,
-                enrollmentNo: `EN${2023000 + i}`,
+                enrollmentNo: `TEST-2026-${String(i + 1).padStart(3, '0')}`,
                 name,
-                fatherName: `${lname} Sr.`,
+                fatherName: 'Test Parent',
                 course: 'B.Tech',
                 department: branch.name,
                 sessionBatch: '2022-2026',
-                phone: `98765${Math.floor(10000 + Math.random() * 90000)}`,
+                phone: '0000000000',
                 validUntil: new Date('2026-06-30'),
                 photo: '/uploads/default_photo.jpg',
                 email,

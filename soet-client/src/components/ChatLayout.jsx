@@ -846,6 +846,7 @@ export default function ChatLayout() {
                             <label
                                 htmlFor="chat-file-input"
                                 title="Attach file or image"
+                                aria-label="Attach file or image"
                                 style={{
                                     width: '42px',
                                     height: '42px',
