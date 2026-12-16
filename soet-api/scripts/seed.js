@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import Notice from '../src/models/Notice.js';
 import 'dotenv/config';
 import { connectDB } from '../src/config/db.js';
+import { assertLocalSeedDatabase } from './seed-safety.js';
 
 const seedNotices = [
     {
@@ -26,6 +27,7 @@ const seedNotices = [
 
 const runSeed = async () => {
     try {
+        assertLocalSeedDatabase();
         await connectDB();
         
         const count = await Notice.countDocuments();

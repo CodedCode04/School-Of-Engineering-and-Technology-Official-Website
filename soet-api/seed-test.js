@@ -3,9 +3,15 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import User from './src/models/User.js';
 import Branch from './src/models/Branch.js';
+import { assertLocalSeedDatabase } from './scripts/seed-safety.js';
 
 async function seedTestAccounts() {
   try {
+    assertLocalSeedDatabase();
+    const seedPassword = process.env.SEED_TEST_PASSWORD;
+    if (!seedPassword || Buffer.byteLength(seedPassword, 'utf8') < 12) {
+      throw new Error('Set SEED_TEST_PASSWORD to a unique password of at least 12 bytes.');
+    }
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to MongoDB');
 
@@ -20,7 +26,7 @@ async function seedTestAccounts() {
         const email = `${role}@soet.edu`;
         const existing = await User.findOne({ email });
         if (!existing) {
-            const hashedPassword = await bcrypt.hash('password123', 10);
+            const hashedPassword = await bcrypt.hash(seedPassword, 12);
             await User.create({
                 name: `Test ${role}`,
                 email,
@@ -29,7 +35,7 @@ async function seedTestAccounts() {
                 branch: cseBranch._id,
                 status: 'approved' // Auto-approve for testing
             });
-            console.log(`Created test account: ${email} / password123`);
+            console.log(`Created local test account: ${email}`);
         } else {
             console.log(`Test account ${email} already exists`);
         }
@@ -39,7 +45,7 @@ async function seedTestAccounts() {
     const tpoEmail = `tpo@soet.edu`;
     const existingTpo = await User.findOne({ email: tpoEmail });
     if (!existingTpo) {
-        const hashedPassword = await bcrypt.hash('password123', 10);
+        const hashedPassword = await bcrypt.hash(seedPassword, 12);
         await User.create({
             name: `Test TPO`,
             email: tpoEmail,
@@ -47,7 +53,7 @@ async function seedTestAccounts() {
             role: 'tpo',
             status: 'approved'
         });
-        console.log(`Created test account: ${tpoEmail} / password123`);
+        console.log(`Created local test account: ${tpoEmail}`);
     } else {
         console.log(`Test account ${tpoEmail} already exists`);
     }

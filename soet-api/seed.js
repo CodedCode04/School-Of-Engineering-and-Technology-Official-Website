@@ -4,9 +4,16 @@ import bcrypt from 'bcryptjs';
 import User from './src/models/User.js';
 import Branch from './src/models/Branch.js';
 import { APPROVED_COURSES } from './src/constants/approvedPrograms.js';
+import { assertLocalSeedDatabase } from './scripts/seed-safety.js';
 
 async function seed() {
   try {
+    const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+    if (!adminEmail || !adminPassword || Buffer.byteLength(adminPassword, 'utf8') < 12) {
+      throw new Error('Set SEED_ADMIN_EMAIL and a unique SEED_ADMIN_PASSWORD of at least 12 bytes.');
+    }
+    assertLocalSeedDatabase();
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to MongoDB');
 
@@ -29,10 +36,9 @@ async function seed() {
     }
 
     // Create Admin
-    const adminEmail = 'admin@soet.edu';
     const existingAdmin = await User.findOne({ email: adminEmail });
     if (!existingAdmin) {
-      const hashedPassword = await bcrypt.hash('admin123', 10);
+      const hashedPassword = await bcrypt.hash(adminPassword, 12);
       await User.create({
         name: 'Super Admin',
         email: adminEmail,
@@ -40,7 +46,7 @@ async function seed() {
         role: 'admin',
         status: 'approved' // Admins are automatically approved
       });
-      console.log('Created admin user: admin@soet.edu / admin123');
+      console.log(`Created local admin account: ${adminEmail}`);
     } else {
       console.log('Admin user already exists.');
     }

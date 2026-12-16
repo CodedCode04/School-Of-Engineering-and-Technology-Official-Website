@@ -2,6 +2,12 @@
 
 Full-stack MERN web application for the **School of Engineering & Technology, Samrat Vikramaditya Vishwavidyalaya, Ujjain**.
 
+## License
+
+This project is intended to use the MIT License. Replace the copyright-holder
+placeholder in `LICENSE` with the rights holder authorized to publish this
+project before making the repository public.
+
 ---
 
 ## 🏗️ Architecture
@@ -44,8 +50,6 @@ School-Of-Engineering-and-Technology-Official-Website/
 │   │   └── styles/         # Global CSS
 │   └── package.json
 │
-├── frontend/              # Legacy static HTML (archived)
-└── backend/               # Legacy PHP backend (archived)
 ```
 
 ---
@@ -61,10 +65,15 @@ School-Of-Engineering-and-Technology-Official-Website/
 
 ```bash
 cd soet-api
-npm install
+npm ci
 cp .env.example .env     # fill in your values
 npm run dev              # starts on http://localhost:5000
 ```
+
+For local development, run MongoDB on this machine. Seed scripts refuse to
+connect to remote databases and never run in production. `npm run seed` creates
+approved branches only; optional test accounts require a private
+`SEED_TEST_PASSWORD` of at least 12 characters in your local `.env`.
 
 Before a production release, configure the secrets in Render and run:
 
@@ -94,7 +103,7 @@ approval flow.
 
 ```bash
 cd soet-client
-npm install
+npm ci
 cp .env.example .env     # set VITE_API_BASE_URL
 npm run dev              # starts on http://localhost:5173
 ```
@@ -108,11 +117,9 @@ npm run dev              # starts on http://localhost:5173
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `PORT` | No | Server port (default `5000`) |
+| `NODE_ENV` | No | Set to `development` locally; production is set by the deployment host |
 | `MONGODB_URI` | **Yes** | MongoDB connection string |
 | `JWT_SECRET` | **Yes** | Secret for signing JWTs (min 32 chars) |
-| `JWT_EXPIRES_IN` | No | Token expiry (default `7d`) |
-| `FRONTEND_URL` | No | Allowed CORS origin (default `http://localhost:5173`) |
-| `NODE_ENV` | No | `development` or `production` |
 | `CLIENT_ORIGINS` | **Yes** | Comma-separated allowed frontend origins |
 | `CLOUDINARY_CLOUD_NAME` | **Yes** | Cloudinary cloud name |
 | `CLOUDINARY_API_KEY` | **Yes** | Cloudinary API key |
@@ -121,7 +128,12 @@ npm run dev              # starts on http://localhost:5173
 | `SUPABASE_SERVICE_ROLE_KEY` | **Yes** | Server-only Supabase service-role key |
 | `SUPABASE_BUCKET` | **Yes** | Public Supabase Storage bucket |
 | `TURNSTILE_SECRET_KEY` | No | Turnstile secret key (form bot protection) |
-| `GOOGLE_CLIENT_ID` | **Yes** | Preferred Google OAuth web client ID used to verify student ID tokens. The API also accepts `VITE_GOOGLE_CLIENT_ID` as a compatibility fallback. |
+| `GOOGLE_CLIENT_ID` | For Google sign-in | Public OAuth web client ID; compatibility fallback is `VITE_GOOGLE_CLIENT_ID` |
+| `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_BASE_URL` | If using R2 | Cloudflare R2 storage settings; credentials must remain server-side |
+| `PRESIGN_EXPIRES_SECONDS` | No | Presigned upload/download URL lifetime (default `300`) |
+| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | Local seed only | Optional local administrator seed; password must be at least 12 characters |
+| `SEED_TEST_PASSWORD` | Local seed only | Optional local test-account password; password must be at least 12 characters |
+| `PROVISION_ADMIN_EMAIL`, `PROVISION_ADMIN_PASSWORD`, `PROVISION_TPO_EMAIL`, `PROVISION_TPO_PASSWORD` | Production provisioning only | Private credentials used only by `npm run provision:production-roles` |
 
 ### `soet-client/.env`
 
@@ -130,6 +142,10 @@ npm run dev              # starts on http://localhost:5173
 | `VITE_API_BASE_URL` | **Yes in production** | Backend base URL (default `http://localhost:5000`) |
 | `VITE_TURNSTILE_SITE_KEY` | No | Cloudflare Turnstile site key |
 | `VITE_GOOGLE_CLIENT_ID` | Required for student Google sign-in | Same Google OAuth web client ID as `GOOGLE_CLIENT_ID` |
+
+All `VITE_*` values are public and embedded in the frontend build. Never put
+passwords, API secrets, service-role keys, or OAuth client secrets in the client
+environment.
 
 Create a Google OAuth 2.0 Web application client and add each frontend origin
 (for example, `http://localhost:5173`, `https://soet.ac.in`, and
@@ -350,13 +366,25 @@ See [TEST_CHECKLIST.md](./TEST_CHECKLIST.md) for the full manual test plan cover
 
 ### Backend → Render
 
-1. Set all environment variables in the Render dashboard, including
-   `GOOGLE_CLIENT_ID` (the same OAuth Web client ID configured for the frontend).
-   If an existing deployment has only `VITE_GOOGLE_CLIENT_ID`, the API accepts
-   it as a fallback; prefer `GOOGLE_CLIENT_ID` for backend configuration.
-2. Build command: `npm install`
-3. Start command: `npm start`
-4. Add MongoDB Atlas connection IP whitelist for Render's IPs
+The Render service configuration is in `soet-api/render.yaml` (root directory
+`soet-api`, build command `npm ci`, start command `npm start`, health check
+`/health`). Connect the repository to Render and enable deploys from `main`.
+
+To publish a change:
+
+1. Review `git status` and `git diff --check`. Confirm no `.env` files,
+   credentials, personal records, or unapproved assets are staged.
+2. From `soet-api`, run `npm test`; from `soet-client`, run `npm run build`.
+3. Push a branch and open a pull request. Wait for the GitHub Actions checks to
+   pass, then merge the approved pull request to `main`.
+4. Render will deploy the new `main` commit automatically if auto-deploy is
+   enabled. Otherwise, open the `soet-api` service in Render and choose
+   **Manual Deploy → Deploy latest commit**.
+5. Follow the Render deploy logs until the service is live, then verify its
+   `/health` endpoint.
+
+Keep the required production variables configured in Render's environment
+settings; never commit them. Do not run seed scripts against production.
 
 ### Frontend → Cloudflare Pages
 
@@ -376,6 +404,7 @@ frontend, so these must not contain secrets such as the Google Client Secret.
 
 ---
 
-## 📂 Legacy Frontend
+## 📂 Frontend
 
-The `/frontend` directory contains the original static HTML/CSS site. It is kept for reference and SEO semantic parity. All new development should go in `soet-client`.
+The active React application is in `soet-client`. All frontend changes should
+be made there.

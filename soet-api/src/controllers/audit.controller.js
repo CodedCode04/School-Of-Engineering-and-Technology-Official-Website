@@ -1,4 +1,5 @@
 import AuditLog from '../models/AuditLog.js';
+import { getPagination } from '../utils/pagination.js';
 
 export const getAuditLogs = async (req, res, next) => {
     try {
@@ -7,6 +8,7 @@ export const getAuditLogs = async (req, res, next) => {
         }
 
         const { actor, action, startDate, endDate, entity } = req.query;
+        const { limit, skip } = getPagination(req.query, 50);
         let query = {};
 
         if (actor) query.actor = actor;
@@ -21,7 +23,9 @@ export const getAuditLogs = async (req, res, next) => {
 
         const logs = await AuditLog.find(query)
             .populate('actor', 'name role email')
-            .sort({ createdAt: -1 });
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit);
             
         res.json(logs);
     } catch (error) {
