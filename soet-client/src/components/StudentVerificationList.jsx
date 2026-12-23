@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useNotifications } from '../context/NotificationContext';
 import toast from 'react-hot-toast';
 import IdCard from './IdCard';
 
 export default function StudentVerificationList() {
     const { api } = useAuth();
+    const { socket } = useNotifications();
     const [students, setStudents] = useState([]);
     const [selectedStudents, setSelectedStudents] = useState([]);
     const [rejectionReason, setRejectionReason] = useState('');
@@ -22,6 +24,24 @@ export default function StudentVerificationList() {
             fetchVerified();
         }
     }, [tab]);
+
+    useEffect(() => {
+        if (!socket || tab !== 'pending') return;
+
+        const refreshPending = () => {
+            setIsLoading(true);
+            api.get('/staff/students/pending')
+                .then(res => {
+                    setStudents(res.data || []);
+                    setSelectedStudents([]);
+                })
+                .catch(() => toast.error('Failed to refresh pending students'))
+                .finally(() => setIsLoading(false));
+        };
+
+        socket.on('student_verification_submitted', refreshPending);
+        return () => socket.off('student_verification_submitted', refreshPending);
+    }, [api, socket, tab]);
 
     const fetchPending = async () => {
         setIsLoading(true);

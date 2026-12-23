@@ -33,6 +33,10 @@ const userSchema = new mongoose.Schema({
     enum: ['pending', 'approved', 'rejected', 'blocked'],
     default: 'pending'
   },
+  canVerifyAllBranches: {
+    type: Boolean,
+    default: false
+  },
   chatBlock: {
     blocked: { type: Boolean, default: false },
     until: { type: Date },

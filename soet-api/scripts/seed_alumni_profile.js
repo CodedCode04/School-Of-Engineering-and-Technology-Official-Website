@@ -1,8 +1,10 @@
 import mongoose from 'mongoose';
 import 'dotenv/config';
+import { assertLocalSeedDatabase } from './seed-safety.js';
 
 async function run() {
-  await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/soet');
+  assertLocalSeedDatabase();
+  await mongoose.connect(process.env.MONGODB_URI);
   const user = await mongoose.connection.collection('users').findOne({ email: 'alumni@soet.edu' });
   const branch = await mongoose.connection.collection('branches').findOne({ code: 'CSE' });
   if (user && branch) {
@@ -14,11 +16,11 @@ async function run() {
           enrollmentNo: 'AL2021001',
           branch: branch._id,
           passingYear: 2021,
-          company: 'Google',
-          role: 'Senior Software Engineer',
-          location: 'Bangalore, India',
+          company: 'Example Test Company',
+          role: 'Test Engineer',
+          location: 'Example City',
           email: 'alumni@soet.edu',
-          phone: '+91 9876543210',
+          phone: '0000000000',
           linkedin: 'https://linkedin.com'
         }
       },

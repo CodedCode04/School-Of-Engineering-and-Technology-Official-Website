@@ -74,11 +74,11 @@ export default function UiKitPage() {
     ];
 
     const sampleTableData = [
-        { _id: '1', enrollmentNo: 'SOET/2023/CS01', name: 'Aarav Sharma', branch: 'Computer Science', cgpa: '8.92', status: 'verified' },
-        { _id: '2', enrollmentNo: 'SOET/2023/EC14', name: 'Priya Patel', branch: 'Electronics & Comm.', cgpa: '9.15', status: 'approved' },
-        { _id: '3', enrollmentNo: 'SOET/2023/ME08', name: 'Rohan Verma', branch: 'Mechanical Eng.', cgpa: '7.80', status: 'pending' },
-        { _id: '4', enrollmentNo: 'SOET/2023/CE03', name: 'Sneha Joshi', branch: 'Civil Engineering', cgpa: '6.95', status: 'rejected' },
-        { _id: '5', enrollmentNo: 'SOET/2023/AI22', name: 'Vikram Singh', branch: 'AI & Data Science', cgpa: '8.45', status: 'active' }
+        { _id: '1', enrollmentNo: 'TEST-001', name: 'Sample Student 001', branch: 'Computer Science', cgpa: '8.92', status: 'verified' },
+        { _id: '2', enrollmentNo: 'TEST-002', name: 'Sample Student 002', branch: 'Electronics & Comm.', cgpa: '9.15', status: 'approved' },
+        { _id: '3', enrollmentNo: 'TEST-003', name: 'Sample Student 003', branch: 'Mechanical Eng.', cgpa: '7.80', status: 'pending' },
+        { _id: '4', enrollmentNo: 'TEST-004', name: 'Sample Student 004', branch: 'Civil Engineering', cgpa: '6.95', status: 'rejected' },
+        { _id: '5', enrollmentNo: 'TEST-005', name: 'Sample Student 005', branch: 'AI & Data Science', cgpa: '8.45', status: 'active' }
     ];
 
     return (

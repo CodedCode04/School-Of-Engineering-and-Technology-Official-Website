@@ -1,5 +1,4 @@
 import User from '../models/User.js';
-import StudentProfile from '../models/StudentProfile.js';
 import bcrypt from 'bcryptjs';
 
 // Get users based on role and status
@@ -40,14 +39,34 @@ export const updateUserStatus = async (req, res, next) => {
         user.status = status;
         await user.save();
         
-        if (user.role === 'student' && status === 'approved') {
-            await StudentProfile.findOneAndUpdate(
-                { user: user._id },
-                { verificationStatus: 'verified', verifiedBy: req.user._id, verifiedAt: new Date() }
-            );
-        }
-        
         res.json({ message: `User status updated to ${status}`, user });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const updateHodVerificationScope = async (req, res, next) => {
+    try {
+        const { canVerifyAllBranches } = req.body;
+        if (typeof canVerifyAllBranches !== 'boolean') {
+            return res.status(400).json({ error: 'canVerifyAllBranches must be a boolean' });
+        }
+
+        const user = await User.findById(req.params.id);
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+        if (user.role !== 'hod') {
+            return res.status(400).json({ error: 'Verification scope can only be set for HOD accounts' });
+        }
+
+        user.canVerifyAllBranches = canVerifyAllBranches;
+        await user.save();
+
+        res.json({
+            message: `HOD verification scope set to ${canVerifyAllBranches ? 'all branches' : 'assigned branch'}`,
+            user: { id: user._id, canVerifyAllBranches: user.canVerifyAllBranches }
+        });
     } catch (error) {
         next(error);
     }

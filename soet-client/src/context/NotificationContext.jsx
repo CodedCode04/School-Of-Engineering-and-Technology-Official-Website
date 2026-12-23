@@ -97,7 +97,7 @@ export const NotificationProvider = ({ children }) => {
     };
 
     return (
-        <NotificationContext.Provider value={{ notifications, unreadCount, markAsRead, markAllRead, fetchNotifications }}>
+        <NotificationContext.Provider value={{ notifications, unreadCount, markAsRead, markAllRead, fetchNotifications, socket }}>
             {children}
         </NotificationContext.Provider>
     );

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useNotifications } from '../context/NotificationContext';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import StatCard from '../components/shared/StatCard';
 import Card from '../components/shared/Card';
@@ -9,6 +10,7 @@ import { getRoleNavItems } from '../utils/dashboardNav';
 
 export default function HodDashboard() {
     const { user, api } = useAuth();
+    const { socket } = useNotifications();
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -69,6 +71,24 @@ export default function HodDashboard() {
 
         loadDashboardStats();
     }, [api]);
+
+    useEffect(() => {
+        if (!socket) return;
+
+        const refreshPendingStats = async () => {
+            try {
+                const res = await api.get('/staff/students/pending');
+                const pendingData = res.data || [];
+                setStats(prev => ({ ...prev, pendingCount: pendingData.length }));
+                setRecentPending(pendingData.slice(0, 5));
+            } catch (error) {
+                console.error('Failed to refresh HOD pending students', error);
+            }
+        };
+
+        socket.on('student_verification_submitted', refreshPendingStats);
+        return () => socket.off('student_verification_submitted', refreshPendingStats);
+    }, [api, socket]);
 
     const handleTabChange = (tabKey) => {
         setActiveTab(tabKey);

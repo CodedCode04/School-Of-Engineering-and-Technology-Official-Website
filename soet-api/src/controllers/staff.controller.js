@@ -2,6 +2,7 @@ import StudentProfile from '../models/StudentProfile.js';
 import User from '../models/User.js';
 import Notification from '../models/Notification.js';
 import { getIO } from '../socket.js';
+import { canHodAccessBranch, isBranchScopedHod } from '../utils/studentVerificationScope.js';
 
 const sendNotification = async (userId, senderId, message) => {
     try {
@@ -26,7 +27,7 @@ export const getPendingStudents = async (req, res, next) => {
         const query = { verificationStatus: 'pending' };
         
         // HOD sees only their own branch
-        if (req.user.role === 'hod') {
+        if (isBranchScopedHod(req.user)) {
             query.branch = req.user.branch;
         }
 
@@ -42,7 +43,7 @@ export const getVerifiedStudents = async (req, res, next) => {
         const query = { verificationStatus: 'verified' };
         
         // HOD sees only their own branch
-        if (req.user.role === 'hod') {
+        if (isBranchScopedHod(req.user)) {
             query.branch = req.user.branch;
         }
 
@@ -72,7 +73,7 @@ export const verifyStudent = async (req, res, next) => {
             return res.status(404).json({ error: 'Profile not found' });
         }
 
-        if (req.user.role === 'hod' && profile.branch.toString() !== req.user.branch.toString()) {
+        if (!canHodAccessBranch(req.user, profile.branch)) {
             return res.status(403).json({ error: 'You can only verify students from your branch' });
         }
 
@@ -110,7 +111,7 @@ export const bulkVerifyStudents = async (req, res, next) => {
 
         const query = { _id: { $in: studentIds } };
 
-        if (req.user.role === 'hod') {
+        if (isBranchScopedHod(req.user)) {
             query.branch = req.user.branch;
         }
 

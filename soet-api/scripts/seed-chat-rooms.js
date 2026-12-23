@@ -8,9 +8,11 @@ import 'dotenv/config';
 import mongoose from 'mongoose';
 import Branch from '../src/models/Branch.js';
 import ChatRoom from '../src/models/ChatRoom.js';
+import { assertLocalSeedDatabase } from './seed-safety.js';
 
 async function seedChatRooms() {
     try {
+        assertLocalSeedDatabase();
         await mongoose.connect(process.env.MONGODB_URI);
         console.log('Connected to MongoDB');
 

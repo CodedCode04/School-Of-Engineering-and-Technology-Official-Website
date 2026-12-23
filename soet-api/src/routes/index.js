@@ -6,7 +6,7 @@ import { login, googleLogin, registerGoogleStudent, register, logout, me } from 
 import { uploadSingle } from '../controllers/upload.controller.js';
 import { getProfile, submitProfile } from '../controllers/student.controller.js';
 import { getPendingStudents, getVerifiedStudents, verifyStudent, bulkVerifyStudents } from '../controllers/staff.controller.js';
-import { getUsers, updateUserStatus, createTPO, deleteUser, updateChatBlock } from '../controllers/admin.controller.js';
+import { getUsers, updateUserStatus, updateHodVerificationScope, createTPO, deleteUser, updateChatBlock } from '../controllers/admin.controller.js';
 import { getBranches, createBranch, updateBranch, deleteBranch } from '../controllers/branch.controller.js';
 
 // Middleware
@@ -91,6 +91,7 @@ adminRouter.get('/enquiries', getEnquiries);
 // User management
 adminRouter.get('/users',                  getUsers);
 adminRouter.put('/users/:id/status',       updateUserStatus);
+adminRouter.put('/users/:id/verification-scope', updateHodVerificationScope);
 adminRouter.put('/users/:id/chat-block',   updateChatBlock);
 adminRouter.delete('/users/:id',           deleteUser);
 adminRouter.post('/users/tpo',             createTPO);

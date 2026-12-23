@@ -5,11 +5,12 @@ import ChatRoom from '../src/models/ChatRoom.js';
 import User from '../src/models/User.js';
 import StudentProfile from '../src/models/StudentProfile.js';
 import { APPROVED_COURSES } from '../src/constants/approvedPrograms.js';
+import { assertLocalSeedDatabase } from './seed-safety.js';
 
 async function syncCourses() {
   try {
-    const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/soet';
-    await mongoose.connect(mongoUri);
+    assertLocalSeedDatabase();
+    await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to MongoDB');
 
     // 1. Upsert all 27 approved courses
