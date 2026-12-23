@@ -167,7 +167,7 @@ const HODS_DATA = [
         desc: 'Specialist in power systems and renewable energy technologies.'
     },
     {
-        name: 'Prof. Dr. Sachin Sasodia',
+        name: 'Prof. Dr. Sachin Sironiya',
         role: 'Head of Department',
         dept: 'Agricultural Engineering',
         desc: 'Expert in sustainable farming technologies and agricultural automation systems.'
@@ -250,7 +250,7 @@ const FACULTY_MEMBERS_DATA = [
     },
     {
         id: 'fac-ece-3',
-        name: 'Ms. Kanchan Thool',
+        name: 'Mrs. Kanchan Thool',
         department: 'Electronics & Communication',
         deptKey: 'ece',
         qualification: 'M.Tech',
