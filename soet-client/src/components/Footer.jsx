@@ -118,7 +118,7 @@ export default function Footer() {
                             <li><Link to="/departments">Departments</Link></li>
                             <li><Link to="/contact">Contact</Link></li>
                             <li><Link to="/facilities">Campus Facilities</Link></li>
-                            <li><Link to="/activities">Training &amp; Placement</Link></li>
+                            <li><Link to="/placement-cell">Placement Cell</Link></li>
                         </ul>
                     </div>
 

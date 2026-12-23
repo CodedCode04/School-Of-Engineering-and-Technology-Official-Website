@@ -11,6 +11,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Academics from './pages/Academics';
 import Activities from './pages/Activities';
+import PlacementCell from './pages/PlacementCell';
 import Announcements from './pages/Announcements';
 import Contact from './pages/Contact';
 import Facilities from './pages/Facilities';
@@ -66,6 +67,7 @@ export default function App() {
             <Route path="/admissions" element={<Academics />} />
             <Route path="/departments" element={<Academics />} />
             <Route path="/activities" element={<Activities />} />
+            <Route path="/placement-cell" element={<PlacementCell />} />
             <Route path="/announcements" element={<Announcements />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/facilities" element={<Facilities />} />
