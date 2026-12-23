@@ -57,9 +57,9 @@ export default function Header() {
             <div className="top-bar" role="region" aria-label="Quick Contacts and Portal">
                 <div className="container">
                     <div className="top-links">
-                        <a href="mailto:soetvikramujn@gmail.com" aria-label="Email SoET: soetvikramujn@gmail.com">
+                        <a href="mailto:contact@soet.ac.in" aria-label="Email SoET: contact@soet.ac.in">
                             <i className="fas fa-envelope" aria-hidden="true"></i>
-                            <span className="top-link-text">soetvikramujn@gmail.com</span>
+                            <span className="top-link-text">contact@soet.ac.in</span>
                         </a>
                         <a href="tel:+919893295134" aria-label="Call SoET: +91 9893295134">
                             <i className="fas fa-phone" aria-hidden="true"></i>
@@ -152,6 +152,11 @@ export default function Header() {
                                 </NavLink>
                             </li>
                             <li>
+                                <NavLink to="/placement-cell" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
+                                    Placement Cell
+                                </NavLink>
+                            </li>
+                            <li>
                                 <NavLink to="/contact" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
                                     Contact
                                 </NavLink>
@@ -237,6 +242,10 @@ export default function Header() {
                     </NavLink>
                     <NavLink to="/activities" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
                         <span>Activities</span>
+                        <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
+                    </NavLink>
+                    <NavLink to="/placement-cell" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
+                        <span>Placement Cell</span>
                         <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
                     </NavLink>
                     <NavLink to="/contact" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>

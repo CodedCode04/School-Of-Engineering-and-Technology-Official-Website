@@ -8,6 +8,7 @@ const PUBLIC_PAGES = [
     ['About SOET', '/about', 'Institutional background, faculty, departments, and academic leadership.'],
     ['Engineering Programs & Admissions', '/academics', 'Programmes, eligibility guidance, admission steps, and official application links.'],
     ['Activities & Student Clubs', '/activities', 'Events, training, placement activities, and student communities.'],
+    ['Placement Cell', '/placement-cell', 'Training, internships, campus recruitment, notable placements, and recruiting partners.'],
     ['Announcements', '/announcements', 'Current notices and important updates for the SOET community.'],
     ['Contact SOET', '/contact', 'Address, phone numbers, emails, office hours, map, and enquiry form.'],
     ['Campus Facilities', '/facilities', 'Laboratories, library, infrastructure, safety, and campus facilities.'],
