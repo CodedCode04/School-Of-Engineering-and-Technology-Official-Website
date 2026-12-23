@@ -144,10 +144,10 @@ export default function IdCard({ student = {} }) {
     <div className="id-card-wrapper">
       <div className="download-actions" style={{ marginBottom: '20px', display: 'flex', gap: '10px', justifyContent: 'center' }}>
         <button onClick={downloadPDF} disabled={downloading} className="btn-primary" style={{ padding: '10px 20px', cursor: 'pointer' }}>
-          {downloading ? 'Processing...' : '📄 Download PDF'}
+          {downloading ? 'Preparing file' : 'Download PDF'}
         </button>
         <button onClick={downloadJPEG} disabled={downloading} className="btn-secondary" style={{ padding: '10px 20px', cursor: 'pointer' }}>
-          {downloading ? 'Processing...' : '🖼️ Download JPEG'}
+          {downloading ? 'Preparing file' : 'Download JPEG'}
         </button>
       </div>
 

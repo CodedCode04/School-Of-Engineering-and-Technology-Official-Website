@@ -65,11 +65,11 @@ export default function Tabs({
                         {tab.count !== undefined && (
                             <span
                                 style={{
-                                    fontSize: '11px',
+                                    fontSize: '13px',
                                     padding: '2px 6px',
                                     borderRadius: '999px',
-                                    background: isActive ? 'rgba(255, 255, 255, 0.25)' : 'var(--indigo-100, #E8E6FA)',
-                                    color: isActive ? '#ffffff' : 'var(--indigo-900, #1E1760)'
+                                    background: isActive ? 'rgba(255, 255, 255, 0.25)' : 'var(--indigo-100)',
+                                    color: isActive ? '#ffffff' : 'var(--indigo-900)'
                                 }}
                             >
                                 {tab.count}

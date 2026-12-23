@@ -1,25 +1,17 @@
 import React from 'react';
-import SectionHeader from './SectionHeader';
+import Section from './site/Section';
 
-export default function FAQSection({ id, title = 'Frequently Asked Questions', subtitle, items }) {
+export default function FAQSection({ id, title = 'Common questions', subtitle, items, tone }) {
     return (
-        <section className="faq-section" aria-labelledby={`${id}-heading`}>
-            <div className="container">
-                <SectionHeader
-                    eyebrow="QUICK ANSWERS"
-                    title={title}
-                    subtitle={subtitle}
-                    id={`${id}-heading`}
-                />
-                <div className="faq-list">
-                    {items.map(({ question, answer }) => (
-                        <details className="faq-item" key={question}>
-                            <summary>{question}</summary>
-                            <p>{answer}</p>
-                        </details>
-                    ))}
-                </div>
+        <Section id={id} title={title} intro={subtitle} tone={tone}>
+            <div className="so-faq">
+                {items.map(({ question, answer }) => (
+                    <details key={question} name={id}>
+                        <summary>{question}</summary>
+                        <p>{answer}</p>
+                    </details>
+                ))}
             </div>
-        </section>
+        </Section>
     );
 }

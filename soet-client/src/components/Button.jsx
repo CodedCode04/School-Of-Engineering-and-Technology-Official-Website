@@ -2,90 +2,20 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 /**
- * Reusable Button component adhering to SoET Design Tokens:
- * - 44px min height
- * - 600 font weight
- * - 12px border radius
- * - Hover lift + color shift
- * - Visible :focus-visible rings
- * - Variants: 'primary' | 'secondary' | 'ghost-light' | 'cream'
+ * Public-site button. Renders a router link, an anchor, or a button.
+ * Variants: 'primary' | 'secondary' | 'light' (for dark grounds).
  */
-export default function Button({
-    children,
-    to,
-    href,
-    variant = 'primary',
-    size = 'default',
-    icon,
-    iconPosition = 'right',
-    className = '',
-    onClick,
-    type = 'button',
-    target,
-    rel,
-    ariaLabel,
-    disabled = false,
-    ...props
-}) {
-    const baseClasses = `btn-shared btn-${variant} ${size === 'small' ? 'btn-sm' : ''} ${className}`.trim();
-    const finalRel = target === '_blank' && !rel ? 'noopener noreferrer' : rel;
-
-    const content = (
-        <>
-            {icon && iconPosition === 'left' && (
-                <span className="btn-icon-wrapper btn-icon-left" aria-hidden="true">
-                    {typeof icon === 'string' ? <i className={icon}></i> : icon}
-                </span>
-            )}
-            <span className="btn-text">{children}</span>
-            {icon && iconPosition === 'right' && (
-                <span className="btn-icon-wrapper btn-icon-right" aria-hidden="true">
-                    {typeof icon === 'string' ? <i className={icon}></i> : icon}
-                </span>
-            )}
-        </>
-    );
-
-    if (to) {
-        return (
-            <Link
-                to={to}
-                className={baseClasses}
-                aria-label={ariaLabel}
-                onClick={onClick}
-                {...props}
-            >
-                {content}
-            </Link>
-        );
-    }
-
+export default function Button({ children, to, href, variant = 'primary', size, className = '', type = 'button', target, rel, ...props }) {
+    const classes = `so-btn so-btn--${variant} ${size === 'small' ? 'so-btn--small' : ''} ${className}`.trim();
+    if (to) return <Link to={to} className={classes} {...props}>{children}</Link>;
     if (href) {
+        const external = target === '_blank';
         return (
-            <a
-                href={href}
-                className={baseClasses}
-                target={target}
-                rel={finalRel}
-                aria-label={ariaLabel}
-                onClick={onClick}
-                {...props}
-            >
-                {content}
+            <a href={href} className={classes} target={target} rel={external ? rel || 'noopener noreferrer' : rel} {...props}>
+                {children}
+                {external && <span className="so-sr"> (opens in a new tab)</span>}
             </a>
         );
     }
-
-    return (
-        <button
-            type={type}
-            className={baseClasses}
-            disabled={disabled}
-            aria-label={ariaLabel}
-            onClick={onClick}
-            {...props}
-        >
-            {content}
-        </button>
-    );
+    return <button type={type} className={classes} {...props}>{children}</button>;
 }

@@ -8,7 +8,6 @@ export default function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
-    const [rememberMe, setRememberMe] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
     const [showHelpBox, setShowHelpBox] = useState(false);
@@ -23,7 +22,7 @@ export default function Login() {
 
     const handleGoogleCredential = async (credential) => {
         if (!credential) {
-            const message = 'Google sign-in did not return a credential. Please try again.';
+            const message = 'Google sign-in didn’t finish. Try again.';
             setErrorMessage(message);
             toast.error(message);
             return;
@@ -40,7 +39,7 @@ export default function Login() {
                 return;
             }
 
-            toast.success('Student sign-in successful! Redirecting...');
+            toast.success('Logged in');
             navigate('/student-dashboard');
         } catch (error) {
             const message = error.response?.data?.error || 'Google sign-in failed. Please try again.';
@@ -57,7 +56,7 @@ export default function Login() {
         
         const cleanEmail = email.trim();
         if (!cleanEmail || !password) {
-            const msg = 'Please enter both institutional email and account password.';
+            const msg = 'Enter your email and password.';
             setErrorMessage(msg);
             toast.error(msg);
             return;
@@ -66,7 +65,7 @@ export default function Login() {
         setIsSubmitting(true);
         try {
             const user = await login(cleanEmail, password);
-            toast.success('Login successful! Redirecting...');
+            toast.success('Logged in');
             
             if (user.status !== 'approved' && user.role !== 'admin') {
                 if (user.role === 'student') {
@@ -91,7 +90,7 @@ export default function Login() {
                 default: navigate('/');
             }
         } catch (error) {
-            const failMsg = error.response?.data?.error || 'Invalid email or password. Please verify your credentials.';
+            const failMsg = error.response?.data?.error || 'That email and password don’t match. Check both and try again.';
             setErrorMessage(failMsg);
             toast.error(failMsg);
         } finally {
@@ -101,9 +100,9 @@ export default function Login() {
 
     return (
         <AuthLayout
-            title="Portal Sign In"
+            title="Log in"
             error={errorMessage}
-            cardMaxWidth="520px"
+            cardMaxWidth="460px"
             className="soet-login-page"
         >
             <div className="soet-login-role-tabs" role="tablist" aria-label="Select portal user type">
@@ -129,14 +128,14 @@ export default function Login() {
                         setErrorMessage('');
                     }}
                 >
-                    Faculty / HOD / Alumni
+                    Faculty, HOD or alumni
                 </button>
             </div>
 
             {showHelpBox && (
                 <div className="soet-auth-help-box" role="region" aria-label="Account Recovery Instructions">
                     <div className="soet-auth-help-header">
-                        <span><i className="fas fa-key" aria-hidden="true" style={{ marginRight: '6px' }}></i> Account Recovery Assistance</span>
+                        <span>Reset your password</span>
                         <button 
                             type="button" 
                             className="soet-auth-help-close" 
@@ -147,7 +146,7 @@ export default function Login() {
                         </button>
                     </div>
                     <p style={{ margin: 0 }}>
-                        Password reset requests are processed through authorized departmental administration. Please contact your HOD/Department Coordinator or email the SoET IT Cell at <strong>soetvikramujn@gmail.com</strong> with your registered Roll No. or Employee ID.
+                        Passwords are reset by the school office. Ask your department, or email <a href="mailto:soetvikramujn@gmail.com">soetvikramujn@gmail.com</a> with your roll number or employee ID.
                     </p>
                 </div>
             )}
@@ -157,12 +156,12 @@ export default function Login() {
                     <div className="soet-student-google-login" role="region" aria-label="Student Google sign-in">
                         <GoogleSignInButton
                             onCredential={handleGoogleCredential}
-                            onError={() => setErrorMessage('Google sign-in could not be loaded. Please use your portal credentials instead.')}
+                            onError={() => setErrorMessage('Google sign-in didn’t load. Log in with your email instead.')}
                         />
                         {import.meta.env.VITE_GOOGLE_CLIENT_ID && (
                             <div className="soet-auth-divider" role="separator">
                                 <div className="soet-auth-divider-line"></div>
-                                <span className="soet-auth-divider-text">Or use your portal credentials</span>
+                                <span className="soet-auth-divider-text">or use your email</span>
                                 <div className="soet-auth-divider-line"></div>
                             </div>
                         )}
@@ -172,7 +171,7 @@ export default function Login() {
                 <div className="soet-login-fields">
                     <Field
                         id="loginEmail"
-                        label="Institutional Email Address"
+                        label="Email"
                         required
                     >
                         <Input 
@@ -185,14 +184,14 @@ export default function Login() {
                             }}
                             required
                             autoComplete="email"
-                            placeholder="e.g. rollno@soet.ac.in or name@vikramuniv.ac.in"
+                            placeholder="name@vikramuniv.ac.in"
                             disabled={isSubmitting}
                         />
                     </Field>
 
                     <Field
                         id="loginPassword"
-                        label="Account Password"
+                        label="Password"
                         required
                     >
                         <div style={{ position: 'relative', width: '100%' }}>
@@ -206,7 +205,6 @@ export default function Login() {
                                 }}
                                 required
                                 autoComplete="current-password"
-                                placeholder="Enter your account password"
                                 disabled={isSubmitting}
                                 style={{ paddingRight: '44px' }}
                             />
@@ -223,7 +221,7 @@ export default function Login() {
                                     background: 'transparent',
                                     border: 'none',
                                     cursor: 'pointer',
-                                    color: 'var(--text-muted, #6B6787)',
+                                    color: 'var(--text-muted)',
                                     padding: '6px',
                                     display: 'inline-flex',
                                     alignItems: 'center',
@@ -239,21 +237,13 @@ export default function Login() {
 
                 {/* Options Row */}
                 <div className="soet-auth-options-row">
-                    <label className="soet-auth-remember">
-                        <input 
-                            type="checkbox" 
-                            checked={rememberMe} 
-                            onChange={e => setRememberMe(e.target.checked)} 
-                        />
-                        <span>Remember session</span>
-                    </label>
                     <button 
                         type="button" 
                         onClick={() => setShowHelpBox(prev => !prev)} 
                         className="soet-auth-forgot-btn"
                         aria-expanded={showHelpBox}
                     >
-                        Forgot Password?
+                        Forgot your password?
                     </button>
                 </div>
 
@@ -266,23 +256,22 @@ export default function Login() {
                     disabled={isSubmitting}
                     className="soet-login-submit"
                 >
-                    <i className="fas fa-sign-in-alt" aria-hidden="true" style={{ marginRight: '8px' }}></i>
-                    Sign In to Portal
+                    Log in
                 </Button>
 
                 <footer className="soet-login-register-footer">
                     {activeLoginTab === 'student' ? (
                         <span>
-                            New to the portal? <Link to="/register/student">Register as a Student</Link>
+                            No account yet? <Link to="/register/student">Create a student account</Link>
                         </span>
                     ) : (
                         <span>
-                            New here? Register as{' '}
-                            <Link to="/register/teacher">Faculty</Link>
-                            {' · '}
+                            No account yet? Register as{' '}
+                            <Link to="/register/teacher">faculty</Link>
+                            {', '}
                             <Link to="/register/hod">HOD</Link>
-                            {' · '}
-                            <Link to="/register/alumni">Alumni</Link>
+                            {' or '}
+                            <Link to="/register/alumni">alumni</Link>
                         </span>
                     )}
                 </footer>

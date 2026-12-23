@@ -55,61 +55,61 @@ export default function AlumniDirectory({ isEmbedded = false }) {
             <div
                 style={{
                     background: '#ffffff',
-                    borderRadius: '14px',
-                    border: '1px solid #E8E6FA',
+                    borderRadius: '6px',
+                    border: '1px solid var(--line)',
                     padding: '20px 24px',
                     marginBottom: '24px',
-                    boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
+                    boxShadow: 'none'
                 }}
             >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px', fontWeight: 700, color: '#1E1760', fontSize: '15px' }}>
-                    <i className="fas fa-search" style={{ color: '#4F46E5' }} />
-                    <span>Search &amp; Filter Alumni Network</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px', fontWeight: 700, color: 'var(--indigo-900)', fontSize: '15px' }}>
+                    <i className="fas fa-search" style={{ color: 'var(--indigo-800)' }} />
+                    <span>Find alumni</span>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', alignItems: 'flex-end' }}>
                     <div>
-                        <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Department</label>
-                        <select
+                        <label htmlFor="alumnidirectory-field-1" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>Department</label>
+                        <select id="alumnidirectory-field-1"
                             value={filters.branch}
                             onChange={e => setFilters({ ...filters, branch: e.target.value })}
-                            style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }}
+                            style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', boxSizing: 'border-box' }}
                         >
-                            <option value="">All Branches</option>
+                            <option value="">All branches</option>
                             {branches.map(b => <option key={b._id} value={b._id}>{b.name}</option>)}
                         </select>
                     </div>
 
                     <div>
-                        <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Passing Year</label>
-                        <input
+                        <label htmlFor="alumnidirectory-field-2" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>Passing year</label>
+                        <input id="alumnidirectory-field-2"
                             type="number"
                             placeholder="e.g. 2022"
                             value={filters.passingYear}
                             onChange={e => setFilters({ ...filters, passingYear: e.target.value })}
-                            style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }}
+                            style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', boxSizing: 'border-box' }}
                         />
                     </div>
 
                     <div>
-                        <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Company</label>
-                        <input
+                        <label htmlFor="alumnidirectory-field-3" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>Company</label>
+                        <input id="alumnidirectory-field-3"
                             type="text"
                             placeholder="e.g. Google, TCS, Infosys"
                             value={filters.company}
                             onChange={e => setFilters({ ...filters, company: e.target.value })}
-                            style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }}
+                            style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', boxSizing: 'border-box' }}
                         />
                     </div>
 
                     <div>
-                        <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Location / City</label>
-                        <input
+                        <label htmlFor="alumnidirectory-field-4" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>City</label>
+                        <input id="alumnidirectory-field-4"
                             type="text"
                             placeholder="e.g. Bangalore, Indore, Pune"
                             value={filters.location}
                             onChange={e => setFilters({ ...filters, location: e.target.value })}
-                            style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }}
+                            style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', boxSizing: 'border-box' }}
                         />
                     </div>
 
@@ -120,12 +120,12 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                             style={{
                                 width: '100%',
                                 padding: '9px 16px',
-                                background: '#1E1760',
+                                background: 'var(--indigo-900)',
                                 color: '#fff',
                                 border: 'none',
                                 borderRadius: '6px',
                                 fontWeight: 700,
-                                fontSize: '13px',
+                                fontSize: '14px',
                                 cursor: 'pointer',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -133,7 +133,7 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                                 gap: '6px'
                             }}
                         >
-                            <i className="fas fa-search" /> Filter Alumni
+                            <i className="fas fa-search" /> Show alumni
                         </button>
                     </div>
                 </div>
@@ -141,8 +141,8 @@ export default function AlumniDirectory({ isEmbedded = false }) {
 
             {loading && (
                 <div style={{ padding: '40px', textAlign: 'center' }}>
-                    <i className="fas fa-circle-notch fa-spin fa-2x" style={{ color: '#1E1760', marginBottom: '12px' }} />
-                    <p style={{ margin: 0, fontWeight: 600, color: '#1E1760' }}>Loading Alumni Network...</p>
+                    <i className="fas fa-circle-notch fa-spin fa-2x" style={{ color: 'var(--indigo-900)', marginBottom: '12px' }} />
+                    <p style={{ margin: 0, fontWeight: 600, color: 'var(--indigo-900)' }}>Loading alumni</p>
                 </div>
             )}
 
@@ -153,10 +153,10 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                         key={a._id}
                         style={{
                             background: '#ffffff',
-                            borderRadius: '14px',
-                            border: '1px solid #E8E6FA',
+                            borderRadius: '6px',
+                            border: '1px solid var(--line)',
                             padding: '20px',
-                            boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
+                            boxShadow: 'none',
                             display: 'flex',
                             flexDirection: 'column',
                             justifyContent: 'space-between',
@@ -169,34 +169,34 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                                     <img
                                         src={resolveAssetUrl(a.photo)}
                                         alt={a.user?.name}
-                                        style={{ width: '56px', height: '56px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #E5E7EB' }}
+                                        style={{ width: '56px', height: '56px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--line-strong)' }}
                                     />
                                 ) : (
-                                    <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#EEF2FF', color: '#4F46E5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', fontWeight: 800 }}>
+                                    <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--indigo-100)', color: 'var(--indigo-800)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', fontWeight: 800 }}>
                                         {(a.user?.name || 'A').charAt(0).toUpperCase()}
                                     </div>
                                 )}
                                 <div>
-                                    <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', fontWeight: 800, color: '#1E1760' }}>
+                                    <h2 style={{ margin: '0 0 4px 0', fontSize: '16px', fontWeight: 800, color: 'var(--indigo-900)' }}>
                                         {a.user?.name || 'Graduate'}
-                                    </h3>
-                                    <p style={{ margin: 0, fontSize: '12px', fontWeight: 600, color: '#4B5563' }}>
+                                    </h2>
+                                    <p style={{ margin: 0, fontSize: '13px', fontWeight: 600, color: 'var(--text-body)' }}>
                                         {a.role}{a.company ? ` @ ${a.company}` : ''}
                                     </p>
-                                    <p style={{ margin: '2px 0 0 0', fontSize: '11px', color: '#9CA3AF' }}>
+                                    <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>
                                         {a.branch?.name} • Class of {a.passingYear}
                                     </p>
                                 </div>
                             </div>
 
                             {a.location && (
-                                <p style={{ margin: '0 0 12px 0', fontSize: '12px', color: '#6B7280', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <i className="fas fa-map-marker-alt" style={{ color: '#EF4444' }} /> {a.location}
+                                <p style={{ margin: '0 0 12px 0', fontSize: '13px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <i className="fas fa-map-marker-alt" style={{ color: 'var(--danger-700)' }} /> {a.location}
                                 </p>
                             )}
                         </div>
 
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '12px', borderTop: '1px solid #F3F4F6' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '12px', borderTop: '1px solid var(--line)' }}>
                             {a.linkedin ? (
                                 <a
                                     href={a.linkedin}
@@ -206,7 +206,7 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                                         display: 'inline-flex',
                                         alignItems: 'center',
                                         gap: '5px',
-                                        fontSize: '12px',
+                                        fontSize: '13px',
                                         color: '#0A66C2',
                                         textDecoration: 'none',
                                         fontWeight: 600
@@ -220,11 +220,11 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                                 <button
                                     onClick={() => setMentorshipAlumniId(a.user?._id || a.user)}
                                     style={{
-                                        fontSize: '12px',
+                                        fontSize: '13px',
                                         fontWeight: 600,
                                         padding: '6px 12px',
-                                        background: '#EEF2FF',
-                                        color: '#4F46E5',
+                                        background: 'var(--indigo-100)',
+                                        color: 'var(--indigo-800)',
                                         border: 'none',
                                         borderRadius: '6px',
                                         cursor: 'pointer',
@@ -233,7 +233,7 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                                         gap: '5px'
                                     }}
                                 >
-                                    <i className="fas fa-hands-helping" /> Request Mentorship
+                                    <i className="fas fa-hands-helping" /> Ask for mentorship
                                 </button>
                             )}
                         </div>
@@ -242,10 +242,10 @@ export default function AlumniDirectory({ isEmbedded = false }) {
             </div>
 
             {!loading && alumni.length === 0 && (
-                <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #E8E6FA', padding: '48px', textAlign: 'center', color: '#9CA3AF', marginTop: '20px' }}>
-                    <i className="fas fa-user-friends fa-3x" style={{ color: '#D1D5DB', marginBottom: '12px', display: 'block' }} />
-                    <h3 style={{ margin: '0 0 6px 0', color: '#1E1760', fontSize: '16px', fontWeight: 700 }}>No Alumni Found</h3>
-                    <p style={{ margin: 0, fontSize: '13px' }}>Try broadening your search or choosing a different branch filter.</p>
+                <div style={{ background: '#ffffff', borderRadius: '6px', border: '1px solid var(--line)', padding: '48px', textAlign: 'center', color: 'var(--text-muted)', marginTop: '20px' }}>
+                    <i className="fas fa-user-friends fa-3x" style={{ color: 'var(--line-strong)', marginBottom: '12px', display: 'block' }} />
+                    <h2 style={{ margin: '0 0 6px 0', color: 'var(--indigo-900)', fontSize: '16px', fontWeight: 700 }}>No alumni match</h2>
+                    <p style={{ margin: 0, fontSize: '14px' }}>Try broadening your search or choosing a different branch filter.</p>
                 </div>
             )}
 
@@ -267,7 +267,7 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                     <div
                         style={{
                             background: '#ffffff',
-                            borderRadius: '16px',
+                            borderRadius: '6px',
                             padding: '28px',
                             width: '100%',
                             maxWidth: '500px',
@@ -275,17 +275,17 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                         }}
                     >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                            <h3 style={{ margin: 0, color: '#1E1760', fontSize: '18px', fontWeight: 800 }}>
-                                Request 1-on-1 Mentorship
+                            <h3 style={{ margin: 0, color: 'var(--indigo-900)', fontSize: '18px', fontWeight: 800 }}>
+                                Ask for mentorship
                             </h3>
                             <button
                                 onClick={() => setMentorshipAlumniId(null)}
-                                style={{ background: 'none', border: 'none', fontSize: '20px', color: '#9CA3AF', cursor: 'pointer' }}
+                                style={{ background: 'none', border: 'none', fontSize: '20px', color: 'var(--text-muted)', cursor: 'pointer' }}
                             >
                                 &times;
                             </button>
                         </div>
-                        <p style={{ fontSize: '13px', color: '#6B7280', margin: '0 0 16px 0', lineHeight: 1.5 }}>
+                        <p style={{ fontSize: '14px', color: 'var(--text-muted)', margin: '0 0 16px 0', lineHeight: 1.5 }}>
                             Introduce yourself, mention your semester and branch, and explain what career guidance or advice you would like to receive.
                         </p>
                         <form onSubmit={submitMentorship}>
@@ -298,26 +298,26 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                                     width: '100%',
                                     height: '130px',
                                     padding: '12px',
-                                    border: '1px solid #D1D5DB',
-                                    borderRadius: '8px',
+                                    border: '1px solid var(--line-strong)',
+                                    borderRadius: '6px',
                                     resize: 'vertical',
                                     boxSizing: 'border-box',
-                                    fontSize: '13px'
+                                    fontSize: '14px'
                                 }}
                             />
                             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px' }}>
                                 <button
                                     type="button"
                                     onClick={() => setMentorshipAlumniId(null)}
-                                    style={{ padding: '8px 16px', background: '#F3F4F6', color: '#4B5563', border: 'none', borderRadius: '6px', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
+                                    style={{ padding: '8px 16px', background: 'var(--line)', color: 'var(--text-body)', border: 'none', borderRadius: '6px', fontWeight: 600, fontSize: '14px', cursor: 'pointer' }}
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    style={{ padding: '8px 18px', background: '#1E1760', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}
+                                    style={{ padding: '8px 18px', background: 'var(--indigo-900)', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '14px', cursor: 'pointer' }}
                                 >
-                                    Send Mentorship Request
+                                    Send request
                                 </button>
                             </div>
                         </form>
@@ -333,7 +333,7 @@ export default function AlumniDirectory({ isEmbedded = false }) {
 
     return (
         <DashboardLayout
-            title="Alumni Directory"
+            title="Alumni directory"
             subtitle="Connect with graduates, network across industry domains, and seek mentorship"
             navItems={navItems}
             activeKey="alumni-directory"
@@ -347,25 +347,25 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                             alignItems: 'center',
                             gap: '7px',
                             padding: '8px 14px',
-                            background: '#10B981',
+                            background: 'var(--indigo-800)',
                             color: '#ffffff',
-                            borderRadius: '8px',
+                            borderRadius: '6px',
                             fontWeight: 600,
-                            fontSize: '13px',
+                            fontSize: '14px',
                             textDecoration: 'none',
-                            boxShadow: '0 2px 4px rgba(16, 185, 129, 0.25)',
+                            boxShadow: 'none',
                             transition: 'all 0.15s ease'
                         }}
                     >
                         <i className="fas fa-comments" />
-                        <span>Chat Rooms</span>
+                        <span>Chat</span>
                         <span style={{
-                            background: '#047857',
+                            background: 'var(--ok-700)',
                             color: '#fff',
-                            fontSize: '10px',
+                            fontSize: '12px',
                             padding: '2px 5px',
-                            borderRadius: '10px',
-                            textTransform: 'uppercase'
+                            borderRadius: '6px',
+                            textTransform: 'capitalize'
                         }}>Live</span>
                     </Link>
                 </div>

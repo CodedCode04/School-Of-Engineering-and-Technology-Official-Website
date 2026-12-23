@@ -56,7 +56,7 @@ export default function SendNotificationPage() {
 
     return (
         <DashboardLayout
-            title="Dispatch Portal Notification"
+            title="Send a notice"
             subtitle="Broadcast official notices, targeted branch circulars, and role announcements"
             navItems={navItems}
             activeKey="send-notification"
@@ -70,25 +70,25 @@ export default function SendNotificationPage() {
                             alignItems: 'center',
                             gap: '7px',
                             padding: '8px 14px',
-                            background: '#10B981',
+                            background: 'var(--indigo-800)',
                             color: '#ffffff',
-                            borderRadius: '8px',
+                            borderRadius: '6px',
                             fontWeight: 600,
-                            fontSize: '13px',
+                            fontSize: '14px',
                             textDecoration: 'none',
-                            boxShadow: '0 2px 4px rgba(16, 185, 129, 0.25)',
+                            boxShadow: 'none',
                             transition: 'all 0.15s ease'
                         }}
                     >
                         <i className="fas fa-comments" />
-                        <span>Chat Rooms</span>
+                        <span>Chat</span>
                         <span style={{
-                            background: '#047857',
+                            background: 'var(--ok-700)',
                             color: '#fff',
-                            fontSize: '10px',
+                            fontSize: '12px',
                             padding: '2px 5px',
-                            borderRadius: '10px',
-                            textTransform: 'uppercase'
+                            borderRadius: '6px',
+                            textTransform: 'capitalize'
                         }}>Live</span>
                     </Link>
 
@@ -99,17 +99,17 @@ export default function SendNotificationPage() {
                             alignItems: 'center',
                             gap: '7px',
                             padding: '8px 14px',
-                            background: '#F3F4F6',
-                            color: '#1E1760',
-                            borderRadius: '8px',
+                            background: 'var(--line)',
+                            color: 'var(--indigo-900)',
+                            borderRadius: '6px',
                             fontWeight: 600,
-                            fontSize: '13px',
+                            fontSize: '14px',
                             textDecoration: 'none',
-                            border: '1px solid #E5E7EB'
+                            border: '1px solid var(--line-strong)'
                         }}
                     >
                         <i className="fas fa-list" />
-                        <span>All Notifications</span>
+                        <span>All notices</span>
                     </Link>
                 </div>
             }
@@ -118,27 +118,27 @@ export default function SendNotificationPage() {
                 <div
                     style={{
                         background: '#ffffff',
-                        borderRadius: '16px',
-                        border: '1px solid #E8E6FA',
+                        borderRadius: '6px',
+                        border: '1px solid var(--line)',
                         padding: '32px',
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.03)'
+                        boxShadow: 'none'
                     }}
                 >
-                    <div style={{ borderBottom: '1px solid #F3F4F6', paddingBottom: '16px', marginBottom: '24px' }}>
-                        <h2 style={{ margin: '0 0 6px 0', fontSize: '20px', fontWeight: 800, color: '#1E1760' }}>
-                            Create Notification Broadcast
+                    <div style={{ borderBottom: '1px solid var(--line)', paddingBottom: '16px', marginBottom: '24px' }}>
+                        <h2 style={{ margin: '0 0 6px 0', fontSize: '20px', fontWeight: 800, color: 'var(--indigo-900)' }}>
+                            New notice
                         </h2>
-                        <p style={{ margin: 0, fontSize: '13px', color: '#6B7280' }}>
+                        <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-muted)' }}>
                             Specify your audience target and compose the message contents.
                         </p>
                     </div>
 
                     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                         <div>
-                            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                Broadcast Title <span style={{ color: '#DC2626' }}>*</span>
+                            <label htmlFor="sendnotificationpage-field-1" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                Title <span style={{ color: 'var(--danger-700)' }}>*</span>
                             </label>
-                            <input
+                            <input id="sendnotificationpage-field-1"
                                 type="text"
                                 value={title}
                                 onChange={e => setTitle(e.target.value)}
@@ -147,19 +147,19 @@ export default function SendNotificationPage() {
                                 style={{
                                     width: '100%',
                                     padding: '10px 14px',
-                                    borderRadius: '8px',
-                                    border: '1px solid #D1D5DB',
-                                    fontSize: '14px',
+                                    borderRadius: '6px',
+                                    border: '1px solid var(--line-strong)',
+                                    fontSize: '15px',
                                     boxSizing: 'border-box'
                                 }}
                             />
                         </div>
 
                         <div>
-                            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                Notification Body / Circular Content <span style={{ color: '#DC2626' }}>*</span>
+                            <label htmlFor="sendnotificationpage-field-2" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                Message <span style={{ color: 'var(--danger-700)' }}>*</span>
                             </label>
-                            <textarea
+                            <textarea id="sendnotificationpage-field-2"
                                 value={message}
                                 onChange={e => setMessage(e.target.value)}
                                 placeholder="Enter detailed message text for students, faculty, or department..."
@@ -168,9 +168,9 @@ export default function SendNotificationPage() {
                                 style={{
                                     width: '100%',
                                     padding: '10px 14px',
-                                    borderRadius: '8px',
-                                    border: '1px solid #D1D5DB',
-                                    fontSize: '14px',
+                                    borderRadius: '6px',
+                                    border: '1px solid var(--line-strong)',
+                                    fontSize: '15px',
                                     boxSizing: 'border-box',
                                     resize: 'vertical'
                                 }}
@@ -179,91 +179,91 @@ export default function SendNotificationPage() {
 
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                    Notification Category
+                                <label htmlFor="sendnotificationpage-field-3" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                    Category
                                 </label>
-                                <select
+                                <select id="sendnotificationpage-field-3"
                                     value={type}
                                     onChange={e => setType(e.target.value)}
                                     style={{
                                         width: '100%',
                                         padding: '10px 14px',
-                                        borderRadius: '8px',
-                                        border: '1px solid #D1D5DB',
-                                        fontSize: '14px',
+                                        borderRadius: '6px',
+                                        border: '1px solid var(--line-strong)',
+                                        fontSize: '15px',
                                         boxSizing: 'border-box'
                                     }}
                                 >
-                                    <option value="official">Official Circular</option>
-                                    <option value="branch">Branch Specific Notice</option>
-                                    <option value="personal">Personal Advisory</option>
+                                    <option value="official">Circular</option>
+                                    <option value="branch">One branch</option>
+                                    <option value="personal">Personal</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                    Recipient Scope
+                                <label htmlFor="sendnotificationpage-field-4" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                    Send to
                                 </label>
-                                <select
+                                <select id="sendnotificationpage-field-4"
                                     value={scope}
                                     onChange={e => setScope(e.target.value)}
                                     style={{
                                         width: '100%',
                                         padding: '10px 14px',
-                                        borderRadius: '8px',
-                                        border: '1px solid #D1D5DB',
-                                        fontSize: '14px',
+                                        borderRadius: '6px',
+                                        border: '1px solid var(--line-strong)',
+                                        fontSize: '15px',
                                         boxSizing: 'border-box'
                                     }}
                                 >
-                                    <option value="all">Entire Portal (All Users)</option>
-                                    <option value="role">Filter by Role (e.g. Students)</option>
-                                    <option value="branch">Filter by Department Branch</option>
-                                    <option value="user">Specific User ID</option>
+                                    <option value="all">Everyone</option>
+                                    <option value="role">One role</option>
+                                    <option value="branch">One branch</option>
+                                    <option value="user">One person</option>
                                 </select>
                             </div>
                         </div>
 
                         {scope === 'role' && (
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                    Select Target Role
+                                <label htmlFor="sendnotificationpage-field-5" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                    Role
                                 </label>
-                                <select
+                                <select id="sendnotificationpage-field-5"
                                     value={targetRole}
                                     onChange={e => setTargetRole(e.target.value)}
                                     style={{
                                         width: '100%',
                                         padding: '10px 14px',
-                                        borderRadius: '8px',
-                                        border: '1px solid #D1D5DB',
-                                        fontSize: '14px',
+                                        borderRadius: '6px',
+                                        border: '1px solid var(--line-strong)',
+                                        fontSize: '15px',
                                         boxSizing: 'border-box'
                                     }}
                                 >
-                                    <option value="student">Enrolled Students</option>
-                                    <option value="teacher">Faculty Members</option>
-                                    <option value="alumni">Registered Alumni</option>
-                                    <option value="hod">Department Heads</option>
+                                    <option value="student">Students</option>
+                                    <option value="teacher">Faculty</option>
+                                    <option value="alumni">Alumni</option>
+                                    <option value="hod">Heads of department</option>
                                 </select>
                             </div>
                         )}
 
                         {scope === 'branch' && user?.role !== 'hod' && (
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                    Target Branch Department
+                                <label htmlFor="sendnotificationpage-field-6" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                    Branch
                                 </label>
-                                <select
+                                <select id="sendnotificationpage-field-6"
                                     value={selectedBranch}
                                     onChange={e => setSelectedBranch(e.target.value)}
                                     required
                                     style={{
                                         width: '100%',
                                         padding: '10px 14px',
-                                        borderRadius: '8px',
-                                        border: '1px solid #D1D5DB',
-                                        fontSize: '14px',
+                                        borderRadius: '6px',
+                                        border: '1px solid var(--line-strong)',
+                                        fontSize: '15px',
                                         boxSizing: 'border-box'
                                     }}
                                 >
@@ -277,21 +277,21 @@ export default function SendNotificationPage() {
 
                         {scope === 'user' && (
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                    Recipient User ID
+                                <label htmlFor="sendnotificationpage-field-7" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                    User ID
                                 </label>
-                                <input
+                                <input id="sendnotificationpage-field-7"
                                     type="text"
                                     value={targetUserId}
                                     onChange={e => setTargetUserId(e.target.value)}
-                                    placeholder="Enter target MongoDB User ID..."
+                                    placeholder="Paste the person’s user ID"
                                     required
                                     style={{
                                         width: '100%',
                                         padding: '10px 14px',
-                                        borderRadius: '8px',
-                                        border: '1px solid #D1D5DB',
-                                        fontSize: '14px',
+                                        borderRadius: '6px',
+                                        border: '1px solid var(--line-strong)',
+                                        fontSize: '15px',
                                         boxSizing: 'border-box'
                                     }}
                                 />
@@ -304,17 +304,17 @@ export default function SendNotificationPage() {
                                 disabled={submitting}
                                 style={{
                                     padding: '12px 28px',
-                                    background: '#1E1760',
+                                    background: 'var(--indigo-900)',
                                     color: '#ffffff',
                                     border: 'none',
-                                    borderRadius: '8px',
+                                    borderRadius: '6px',
                                     fontWeight: 700,
-                                    fontSize: '14px',
+                                    fontSize: '15px',
                                     cursor: submitting ? 'not-allowed' : 'pointer',
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: '8px',
-                                    boxShadow: '0 4px 12px rgba(30, 23, 96, 0.2)'
+                                    boxShadow: 'none'
                                 }}
                             >
                                 {submitting ? (
@@ -323,7 +323,7 @@ export default function SendNotificationPage() {
                                     </>
                                 ) : (
                                     <>
-                                        <i className="fas fa-paper-plane" /> Dispatch Notification
+                                        <i className="fas fa-paper-plane" /> Send notice
                                     </>
                                 )}
                             </button>
@@ -333,12 +333,12 @@ export default function SendNotificationPage() {
                                 onClick={() => navigate('/notifications')}
                                 style={{
                                     padding: '12px 20px',
-                                    background: '#F3F4F6',
-                                    color: '#4B5563',
+                                    background: 'var(--line)',
+                                    color: 'var(--text-body)',
                                     border: 'none',
-                                    borderRadius: '8px',
+                                    borderRadius: '6px',
                                     fontWeight: 600,
-                                    fontSize: '14px',
+                                    fontSize: '15px',
                                     cursor: 'pointer'
                                 }}
                             >

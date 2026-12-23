@@ -11,11 +11,11 @@
 .soet-dash-root {
     display: flex;
     min-height: 100vh;
-    background-color: var(--cream-50, #FFFAF3);
-    font-family: var(--font-body, 'Inter', sans-serif);
-    color: var(--text-body, #3F3B5C);
+    background-color: var(--cream-50);
+    font-family: var(--font-body);
+    color: var(--text-body);
     position: relative;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 /* 2. SIDEBAR (DESKTOP >= 1024px) */
@@ -27,7 +27,7 @@
     position: sticky;
     top: 0;
     left: 0;
-    background: linear-gradient(180deg, var(--indigo-950, #14103A) 0%, var(--indigo-900, #1E1760) 100%);
+    background: var(--indigo-950);
     border-right: 1px solid rgba(232, 230, 250, 0.08);
     display: flex;
     flex-direction: column;
@@ -48,7 +48,7 @@
 }
 
 .soet-dash-brand:focus-visible {
-    outline: 2px solid var(--cream-300, #F9D29A);
+    outline: 2px solid var(--cream-300);
     outline-offset: 2px;
     border-radius: 8px;
 }
@@ -67,7 +67,7 @@
 }
 
 .soet-dash-brand-title {
-    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-family: var(--font-heading);
     font-size: 1.15rem;
     font-weight: 800;
     color: #ffffff;
@@ -76,11 +76,9 @@
 }
 
 .soet-dash-brand-subtitle {
-    font-size: 11px;
-    color: var(--cream-200, #FDE3BC);
+    font-size: 13px;
+    color: var(--cream-200);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
     margin-top: 2px;
     white-space: nowrap;
     overflow: hidden;
@@ -107,11 +105,9 @@
 }
 
 .soet-dash-nav-section-title {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: rgba(232, 230, 250, 0.45);
+    color: #A3B4CB;
     padding: 12px 12px 6px 12px;
 }
 
@@ -121,9 +117,9 @@
     gap: 12px;
     min-height: 44px;
     padding: 10px 14px;
-    border-radius: 10px;
-    color: rgba(232, 230, 250, 0.78);
-    font-size: 14px;
+    border-radius: 6px;
+    color: #D3DEEC;
+    font-size: 15px;
     font-weight: 500;
     text-decoration: none;
     background: transparent;
@@ -139,18 +135,17 @@
 .soet-dash-nav-item:hover {
     color: #ffffff;
     background: rgba(255, 255, 255, 0.06);
-    transform: translateX(2px);
 }
 
 .soet-dash-nav-item:focus-visible {
-    outline: 2px solid var(--cream-300, #F9D29A);
+    outline: 2px solid var(--cream-300);
     outline-offset: 2px;
 }
 
 .soet-dash-nav-item.active {
     color: #ffffff;
     font-weight: 700;
-    background: linear-gradient(90deg, rgba(74, 63, 192, 0.35) 0%, rgba(30, 23, 96, 0.15) 100%);
+    background: var(--indigo-800);
 }
 
 .soet-dash-nav-item.active::before {
@@ -160,7 +155,7 @@
     top: 8px;
     bottom: 8px;
     width: 3px;
-    background-color: var(--cream-300, #F9D29A);
+    background-color: var(--cream-300);
     border-radius: 0 3px 3px 0;
 }
 
@@ -178,7 +173,7 @@
 
 .soet-dash-nav-item:hover .soet-dash-nav-icon,
 .soet-dash-nav-item.active .soet-dash-nav-icon {
-    color: var(--cream-200, #FDE3BC);
+    color: var(--cream-200);
 }
 
 .soet-dash-nav-label {
@@ -191,9 +186,9 @@
 .soet-dash-nav-badge {
     padding: 2px 7px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
-    background-color: var(--maroon-700, #8B1A3D);
+    background-color: var(--maroon-700);
     color: #ffffff;
     line-height: 1.2;
 }
@@ -216,7 +211,7 @@
 }
 
 .soet-dash-user-name {
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 600;
     color: #ffffff;
     white-space: nowrap;
@@ -225,11 +220,9 @@
 }
 
 .soet-dash-user-role {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--cream-200, #FDE3BC);
+    color: var(--cream-200);
 }
 
 .soet-dash-logout-btn {
@@ -248,13 +241,13 @@
 }
 
 .soet-dash-logout-btn:hover {
-    background: var(--maroon-700, #8B1A3D);
-    border-color: var(--maroon-700, #8B1A3D);
+    background: var(--maroon-700);
+    border-color: var(--maroon-700);
     color: #ffffff;
 }
 
 .soet-dash-logout-btn:focus-visible {
-    outline: 2px solid var(--cream-300, #F9D29A);
+    outline: 2px solid var(--cream-300);
     outline-offset: 2px;
 }
 
@@ -265,7 +258,7 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    background-color: var(--cream-50, #FFFAF3);
+    background-color: var(--cream-50);
 }
 
 /* Topbar */
@@ -273,8 +266,8 @@
     height: 64px;
     min-height: 64px;
     background-color: #ffffff;
-    border-bottom: 1px solid var(--border-default, rgba(30, 23, 96, 0.08));
-    box-shadow: 0 2px 8px rgba(30, 23, 96, 0.03);
+    border-bottom: 1px solid var(--border-default);
+    box-shadow: 0 2px 8px rgba(12, 39, 71, 0.03);
     position: sticky;
     top: 0;
     z-index: 40;
@@ -296,10 +289,10 @@
     display: none;
     width: 40px;
     height: 40px;
-    border-radius: 10px;
-    border: 1px solid var(--border-input, rgba(30, 23, 96, 0.15));
+    border-radius: 6px;
+    border: 1px solid var(--border-input);
     background: transparent;
-    color: var(--indigo-900, #1E1760);
+    color: var(--indigo-900);
     align-items: center;
     justify-content: center;
     font-size: 18px;
@@ -308,7 +301,7 @@
 }
 
 .soet-dash-hamburger:hover {
-    background-color: var(--indigo-100, #E8E6FA);
+    background-color: var(--indigo-100);
 }
 
 .soet-dash-topbar-title-wrap {
@@ -318,10 +311,10 @@
 }
 
 .soet-dash-topbar-h1 {
-    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-family: var(--font-heading);
     font-size: 19px;
     font-weight: 700;
-    color: var(--indigo-900, #1E1760);
+    color: var(--indigo-900);
     line-height: 1.2;
     margin: 0;
     white-space: nowrap;
@@ -330,8 +323,8 @@
 }
 
 .soet-dash-topbar-crumb {
-    font-size: 12px;
-    color: var(--text-muted, #6B6787);
+    font-size: 13px;
+    color: var(--text-muted);
     margin: 2px 0 0 0;
     white-space: nowrap;
     overflow: hidden;
@@ -365,10 +358,10 @@
 .soet-bell-btn {
     width: 40px;
     height: 40px;
-    border-radius: 10px;
-    border: 1px solid var(--border-input, rgba(30, 23, 96, 0.15));
+    border-radius: 6px;
+    border: 1px solid var(--border-input);
     background: transparent;
-    color: var(--indigo-900, #1E1760);
+    color: var(--indigo-900);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -379,11 +372,11 @@
 }
 
 .soet-bell-btn:hover {
-    background-color: var(--indigo-100, #E8E6FA);
+    background-color: var(--indigo-100);
 }
 
 .soet-bell-btn:focus-visible {
-    outline: 2px solid var(--indigo-600, #4A3FC0);
+    outline: 2px solid var(--indigo-600);
     outline-offset: 2px;
 }
 
@@ -391,11 +384,11 @@
     position: absolute;
     top: -4px;
     right: -4px;
-    background-color: var(--maroon-700, #8B1A3D);
+    background-color: var(--maroon-700);
     color: #ffffff;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
-    font-family: var(--font-heading, sans-serif);
+    font-family: var(--font-heading);
     min-width: 18px;
     height: 18px;
     padding: 0 4px;
@@ -413,16 +406,16 @@
     width: 320px;
     max-width: calc(100vw - 32px);
     background-color: #ffffff;
-    border: 1px solid var(--border-default, rgba(30, 23, 96, 0.12));
-    border-radius: 16px;
-    box-shadow: 0 12px 32px rgba(30, 23, 96, 0.15);
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    box-shadow: 0 12px 32px rgba(12, 39, 71, 0.15);
     z-index: 1000;
     overflow: hidden;
 }
 
 .soet-bell-header {
     padding: 14px 16px;
-    border-bottom: 1px solid var(--border-default, rgba(30, 23, 96, 0.08));
+    border-bottom: 1px solid var(--border-default);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -430,25 +423,25 @@
 }
 
 .soet-bell-header-title {
-    font-family: var(--font-heading, sans-serif);
-    font-size: 14px;
+    font-family: var(--font-heading);
+    font-size: 15px;
     font-weight: 700;
-    color: var(--indigo-900, #1E1760);
+    color: var(--indigo-900);
     margin: 0;
 }
 
 .soet-bell-mark-all {
     background: none;
     border: none;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    color: var(--indigo-800, #2B2185);
+    color: var(--indigo-800);
     cursor: pointer;
     padding: 0;
 }
 
 .soet-bell-mark-all:hover {
-    color: var(--maroon-700, #8B1A3D);
+    color: var(--maroon-700);
     text-decoration: underline;
 }
 
@@ -460,19 +453,19 @@
 .soet-bell-empty {
     padding: 28px 16px;
     text-align: center;
-    color: var(--text-muted, #6B6787);
-    font-size: 13.5px;
+    color: var(--text-muted);
+    font-size: 15px;
 }
 
 .soet-bell-item {
     padding: 12px 16px;
-    border-bottom: 1px solid var(--border-default, rgba(30, 23, 96, 0.06));
+    border-bottom: 1px solid var(--border-default);
     cursor: pointer;
     transition: background 0.15s ease;
 }
 
 .soet-bell-item:hover {
-    background-color: var(--indigo-100, #E8E6FA);
+    background-color: var(--indigo-100);
 }
 
 .soet-bell-item.unread {
@@ -487,9 +480,9 @@
 }
 
 .soet-bell-item-title {
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 600;
-    color: var(--indigo-900, #1E1760);
+    color: var(--indigo-900);
     margin: 0;
 }
 
@@ -497,13 +490,13 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: var(--maroon-700, #8B1A3D);
+    background-color: var(--maroon-700);
     flex-shrink: 0;
 }
 
 .soet-bell-item-body {
-    font-size: 12.5px;
-    color: var(--text-body, #3F3B5C);
+    font-size: 14px;
+    color: var(--text-body);
     margin: 0 0 4px 0;
     white-space: nowrap;
     overflow: hidden;
@@ -511,26 +504,26 @@
 }
 
 .soet-bell-item-time {
-    font-size: 11px;
-    color: var(--text-muted, #6B6787);
+    font-size: 13px;
+    color: var(--text-muted);
 }
 
 .soet-bell-footer {
     padding: 10px 16px;
-    border-top: 1px solid var(--border-default, rgba(30, 23, 96, 0.08));
+    border-top: 1px solid var(--border-default);
     text-align: center;
-    background-color: var(--cream-50, #FFFAF3);
+    background-color: var(--cream-50);
 }
 
 .soet-bell-view-all {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    color: var(--indigo-800, #2B2185);
+    color: var(--indigo-800);
     text-decoration: none;
 }
 
 .soet-bell-view-all:hover {
-    color: var(--maroon-700, #8B1A3D);
+    color: var(--maroon-700);
     text-decoration: underline;
 }
 
@@ -586,4 +579,19 @@
     .soet-dash-content {
         padding: 20px 16px 36px 16px;
     }
+}
+
+/* Phones: page actions move to their own row, and chat shows one pane at a time */
+.soet-chat__back { display: none; }
+@media (max-width: 767px) {
+    .soet-dash-topbar { height: auto; flex-wrap: wrap; padding-block: 11px; gap: 10px 12px; }
+    .soet-dash-topbar-left { flex: 1 1 0; }
+    .soet-dash-topbar-right { display: contents; }
+    .soet-dash-actions { order: 3; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; }
+    .soet-dash-topbar-h1, .soet-dash-topbar-crumb { white-space: normal; }
+    .soet-dash-topbar-crumb { display: none; }
+    .soet-chat__back { display: inline-flex; }
+    .soet-chat > .soet-chat__rooms { display: none !important; width: 100% !important; }
+    .soet-chat.is-listing > .soet-chat__rooms { display: flex !important; }
+    .soet-chat.is-listing > .soet-chat__feed { display: none !important; }
 }

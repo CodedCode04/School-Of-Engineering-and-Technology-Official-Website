@@ -1,12 +1,128 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Button from '../components/Button';
-import StatsStrip from '../components/StatsStrip';
-import SectionHeader from '../components/SectionHeader';
 import SEO from '../components/SEO';
-import SeoInfoSection from '../components/SeoInfoSection';
+import Button from '../components/Button';
+import FAQSection from '../components/FAQSection';
+import Photo from '../components/site/Photo';
+import ProgrammeTable from '../components/site/ProgrammeTable';
+import Section from '../components/site/Section';
+import { APPLY_URL, MAIN_PHONE } from '../constants/contacts';
+import { DEPARTMENTS } from '../constants/departments';
+import { PLACEMENTS } from '../constants/placements';
+import useTabs from '../components/site/useTabs';
+import { PlacementRoll } from '../components/site/Placements';
+import {
+    APPROVED_PROGRAMS, BTECH_PROGRAMS, DIPLOMA_PROGRAMS, MTECH_PROGRAMS, WORKING_PROFESSIONALS_PROGRAMS,
+} from '../constants/programs';
+import { getAnnouncements } from '../services/announcement.service.js';
+
+const QUICK_LINKS = [
+    { to: '/admissions', icon: 'fa-user-graduate', title: 'Admissions' },
+    { href: 'https://vikram.mponline.gov.in/', icon: 'fa-credit-card', title: 'Pay fees and enrol' },
+    { href: 'https://btechresults.vikramuniv.ac.in/public/index.php', icon: 'fa-square-poll-vertical', title: 'Exam results' },
+    { to: '/syllabus', icon: 'fa-book-open', title: 'Syllabus' },
+    { to: '/faculty', icon: 'fa-users', title: 'Faculty directory' },
+    { to: '/login', icon: 'fa-right-to-bracket', title: 'Portal login' },
+];
+
+const FIGURES = [
+    ['1957', 'University founded'],
+    ['2011', 'SoET established'],
+    [APPROVED_PROGRAMS.length, 'AICTE-approved programmes'],
+    [PLACEMENTS.length, 'Placements on record'],
+];
+
+const LEVELS = {
+    btech: { label: 'B.Tech', programmes: BTECH_PROGRAMS },
+    mtech: { label: 'M.Tech', programmes: MTECH_PROGRAMS },
+    working: { label: 'M.Tech for working professionals', programmes: WORKING_PROFESSIONALS_PROGRAMS },
+    diploma: { label: 'Diploma', programmes: DIPLOMA_PROGRAMS },
+};
+
+const FAQ_ITEMS = [
+    {
+        question: 'Is SoET a government engineering college?',
+        answer: 'SOET, the School of Engineering and Technology at Samrat Vikramaditya University, Ujjain, is a government university engineering institute offering AICTE-approved technical education, experienced faculty, and practical learning opportunities.',
+    },
+    {
+        question: 'Which B.Tech and M.Tech branches can I study?',
+        answer: 'SOET offers B.Tech and M.Tech engineering programs in Computer Science, Electronics & Computer Science, AI & Data Science, Mechanical, Civil, Agricultural, and Electrical Engineering, subject to the current academic session and approved intake.',
+    },
+    {
+        question: 'How does admission work?',
+        answer: 'Applicants should follow the current MPDTE counselling process for eligible B.Tech admissions, including JEE Main requirements where applicable. M.Tech applicants should check GATE and university admission rules, eligibility, deadlines, and official notices for the relevant academic session.',
+    },
+    {
+        question: 'Why study engineering here?',
+        answer: 'SOET combines government university infrastructure, an accessible central Ujjain location, affordable public-university fees, academic excellence, modern laboratories, and placement and incubation support for engineering students in Madhya Pradesh.',
+    },
+];
+
+const SCHEMA = [
+    {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: 'School of Engineering and Technology, Samrat Vikramaditya University',
+        description: 'Official overview of SOET engineering education, programmes, facilities, and student support in Ujjain.',
+        url: 'https://soet.ac.in/',
+    },
+    {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: FAQ_ITEMS.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+    },
+];
+
+function LatestNotices() {
+    const [state, setState] = useState({ status: 'loading', items: [] });
+
+    useEffect(() => {
+        let live = true;
+        getAnnouncements()
+            .then((res) => live && setState({ status: 'ready', items: (res.data?.data || []).slice(0, 4) }))
+            .catch(() => live && setState({ status: 'error', items: [] }));
+        return () => { live = false; };
+    }, []);
+
+    return (
+        <div className="so-notices">
+            <h2>Latest notices</h2>
+            {state.status === 'loading' && <p role="status">Loading notices</p>}
+            {state.status === 'error' && <p>Notices could not be loaded. Try the announcements page in a minute.</p>}
+            {state.status === 'ready' && state.items.length === 0 && <p>There are no notices right now. New ones appear here first.</p>}
+            {state.items.length > 0 && (
+                <ul>
+                    {state.items.map((n) => (
+                        <li key={n._id}>
+                            <Link to="/announcements">{n.title}</Link>
+                            {n.publishAt && (
+                                <time dateTime={n.publishAt}>
+                                    {new Date(n.publishAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                                </time>
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            )}
+            <Button to="/announcements" variant="light" size="small">All announcements</Button>
+        </div>
+    );
+}
+
+function QuickLink({ to, href, icon, title }) {
+    const body = <><i className={`fas ${icon}`} aria-hidden="true"></i><span>{title}</span></>;
+    return to
+        ? <Link to={to}>{body}</Link>
+        : <a href={href} target="_blank" rel="noopener noreferrer">{body}<span className="so-sr"> (opens in a new tab)</span></a>;
+}
 
 export default function Home() {
+    const { active, tabProps, panelProps } = useTabs(Object.keys(LEVELS), 'level');
+
     return (
         <>
             <SEO
@@ -14,534 +130,149 @@ export default function Home() {
                 description="Explore B.Tech & M.Tech courses at SOET Samrat Vikramaditya University, the leading AICTE-approved government engineering college in Ujjain, Madhya Pradesh."
                 keywords="Engineering colleges in Ujjain, Engineering colleges in MP, Government engineering college in Ujjain, SOET Samrat Vikramaditya University"
                 canonicalUrl="/"
-                schemaData={[
-                    {
-                        '@context': 'https://schema.org',
-                        '@type': 'WebPage',
-                        name: 'School of Engineering and Technology, Samrat Vikramaditya University',
-                        description: 'Official overview of SOET engineering education, programmes, facilities, and student support in Ujjain.',
-                        url: 'https://soet.ac.in/',
-                    },
-                ]}
+                schemaData={SCHEMA}
             />
-            {/* ========================================
-                 HERO SECTION
-                 55/45 split, vertically centered, blueprint grid
-                 ======================================== */}
-            <section className="hero-section" aria-label="Hero Overview">
-                <div className="container">
-                    <div className="hero-grid">
-                        <div className="hero-content">
-                            <div className="hero-badge-pill">
-                                <i className="fas fa-award" aria-hidden="true"></i>
-                                <span>AICTE Approved | Academic Year 2026-27</span>
-                            </div>
-                            <h1 className="hero-title">
-                                School of Engineering &amp; Technology (SoET), Samrat Vikramaditya University
-                            </h1>
-                            <p className="hero-description">
-                                School of Engineering &amp; Technology (SoET), Samrat Vikramaditya Vishwavidyalaya Ujjain – Your premier destination for quality engineering education, industry exposure, and holistic development.
-                            </p>
-                            <div className="hero-ctas">
-                                <Button 
-                                    to="/about" 
-                                    variant="primary" 
-                                    icon={<i className="fas fa-arrow-right"></i>} 
-                                    iconPosition="right" 
-                                    ariaLabel="Discover SoET"
-                                >
-                                    Discover SoET
-                                </Button>
-                                <Button 
-                                    to="/academics" 
-                                    variant="secondary" 
-                                    icon={<i className="fas fa-graduation-cap"></i>} 
-                                    iconPosition="left" 
-                                    ariaLabel="View Programs"
-                                >
-                                    View Programs
-                                </Button>
-                            </div>
-                            <div className="hero-chips-row">
-                                <div className="hero-chip">
-                                    <i className="fas fa-users" aria-hidden="true"></i>
-                                    <span>30+ Expert Faculty</span>
-                                </div>
-                                <div className="hero-chip">
-                                    <i className="fas fa-building" aria-hidden="true"></i>
-                                    <span>6 Engineering Departments</span>
-                                </div>
-                                <div className="hero-chip">
-                                    <i className="fas fa-flask" aria-hidden="true"></i>
-                                    <span>Modern Labs</span>
-                                </div>
-                            </div>
-                        </div>
 
-                        <div className="hero-image-wrapper">
-                            <div className="hero-image-offset-block" aria-hidden="true"></div>
-                            <div className="hero-image-frame">
-                                <img 
-                                    src="/assets/images/College Pics/College/IMG-20241226-WA0011.jpg" 
-                                    alt="SOET Samrat Vikramaditya University campus building - modern engineering education facility in Ujjain"
-                                    className="hero-campus-photo"
-                                    loading="lazy"
-                                />
-                                <div className="hero-glass-overlay">
-                                    <h3>SoET Campus</h3>
-                                    <p>Samrat Vikramaditya Vishwavidyalaya, Ujjain</p>
-                                </div>
-                            </div>
-                        </div>
+            <section className="so-hero" aria-labelledby="hero-title">
+                <Photo name="campus-front" alt="" eager sizes="100vw" className="so-hero__photo" />
+                <div className="so-wrap so-hero__text">
+                    <h1 id="hero-title">Study engineering in Ujjain</h1>
+                    <p>
+                        The School of Engineering &amp; Technology is a teaching department of Samrat Vikramaditya
+                        University, Ujjain, offering B.Tech, M.Tech and diploma programmes.
+                    </p>
+                    <div className="so-actions">
+                        <Button href={APPLY_URL} target="_blank">Apply now</Button>
+                        <Button to="/departments" variant="light">Explore departments</Button>
                     </div>
                 </div>
             </section>
 
-            {/* STATS STRIP (overlapping hero bottom by 64px) */}
-            <StatsStrip overlap={true} />
+            <section className="so-figures" aria-label="SoET in figures">
+                <ul className="so-wrap">
+                    {FIGURES.map(([value, label]) => <li key={label}><strong>{value}</strong>{label}</li>)}
+                </ul>
+            </section>
 
-            {/* ========================================
-                 IMPORTANT RESOURCES (QUICK ACCESS)
-                 3x2 grid of equal-height tiles, left-aligned
-                 ======================================== */}
-            <section className="resources-section" aria-labelledby="resources-heading">
-                <div className="container">
-                    <SectionHeader
-                        eyebrow="Quick Access"
-                        title="Important Resources"
-                        subtitle="Essential links and services for students and faculty"
-                        id="resources-heading"
-                    />
-                    <div className="resources-grid">
-                        <a 
-                            href="https://vikram.mponline.gov.in/" 
-                            className="resource-tile priority" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            aria-label="Online Services - MPOnline portal for admission, exam fees, enrollment & services"
-                        >
-                            <div className="resource-tile-top">
-                                <div className="resource-icon-square" aria-hidden="true">
-                                    <i className="fas fa-laptop-code"></i>
-                                </div>
-                                <span className="resource-tile-arrow" aria-hidden="true">
-                                    <i className="fas fa-arrow-right"></i>
-                                </span>
-                            </div>
-                            <h3 className="resource-tile-title">Online Services</h3>
-                            <p className="resource-tile-desc">Admission, exam fees, enrollment & university services (MPOnline)</p>
-                        </a>
+            <nav className="so-quick" aria-label="Student services">
+                <ul className="so-wrap">
+                    {QUICK_LINKS.map((q) => <li key={q.title}><QuickLink {...q} /></li>)}
+                </ul>
+            </nav>
 
-                        <a 
-                            href="https://vikramuniv.ac.in/" 
-                            className="resource-tile" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            aria-label="University Portal - Samrat Vikramaditya Vishwavidyalaya official website"
-                        >
-                            <div className="resource-tile-top">
-                                <div className="resource-icon-square" aria-hidden="true">
-                                    <i className="fas fa-university"></i>
-                                </div>
-                                <span className="resource-tile-arrow" aria-hidden="true">
-                                    <i className="fas fa-arrow-right"></i>
-                                </span>
+            <section aria-labelledby="welcome-title">
+                <div className="so-wrap so-welcome">
+                    <div className="so-welcome__text">
+                        <h2 id="welcome-title">An engineering school inside a government university</h2>
+                        <p>
+                            SoET teaches computer science, electronics, mechanical, civil, electrical and agricultural
+                            engineering at the NAAC-accredited Samrat Vikramaditya University. Students learn in
+                            departmental laboratories and get placement and incubation support.
+                        </p>
+                        <div className="so-mission">
+                            <div>
+                                <h3>Our vision</h3>
+                                <p>To develop a technical culture through quality technical education, current knowledge and practical skills.</p>
                             </div>
-                            <h3 className="resource-tile-title">University Portal</h3>
-                            <p className="resource-tile-desc">Samrat Vikramaditya Vishwavidyalaya official website</p>
-                        </a>
+                            <div>
+                                <h3>Our mission</h3>
+                                <p>To prepare students for the engineering profession, develop their leadership and instil social and moral values.</p>
+                            </div>
+                        </div>
+                        <div className="so-actions">
+                            <Button to="/about" variant="secondary">About SoET</Button>
+                        </div>
+                    </div>
+                    <LatestNotices />
+                </div>
+            </section>
 
-                        <a 
-                            href="https://btechresults.vikramuniv.ac.in/public/index.php" 
-                            className="resource-tile" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            aria-label="Examination Results - Check your exam results"
-                        >
-                            <div className="resource-tile-top">
-                                <div className="resource-icon-square" aria-hidden="true">
-                                    <i className="fas fa-file-alt"></i>
-                                </div>
-                                <span className="resource-tile-arrow" aria-hidden="true">
-                                    <i className="fas fa-arrow-right"></i>
-                                </span>
+            <Section id="departments" wide title="Departments" intro="Each department has its own programmes, faculty and laboratory." tone="tint">
+                <ul className="so-depts">
+                    {DEPARTMENTS.map((d) => (
+                        <li key={d.slug}>
+                            <Photo name={d.photo} alt="" sizes="(min-width: 700px) 30vw, 100vw" />
+                            <div>
+                                <h3><Link to={`/departments/${d.slug}`}>{d.name}</Link></h3>
+                                <p>{d.summary}</p>
                             </div>
-                            <h3 className="resource-tile-title">Examination Results</h3>
-                            <p className="resource-tile-desc">Check your exam results</p>
-                        </a>
+                        </li>
+                    ))}
+                </ul>
+            </Section>
 
-                        <a 
-                            href="https://vikramuniv.ac.in/academic-calendar/" 
-                            className="resource-tile" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            aria-label="Academic Calendar - Important dates and events"
-                        >
-                            <div className="resource-tile-top">
-                                <div className="resource-icon-square" aria-hidden="true">
-                                    <i className="fas fa-calendar-alt"></i>
-                                </div>
-                                <span className="resource-tile-arrow" aria-hidden="true">
-                                    <i className="fas fa-arrow-right"></i>
-                                </span>
-                            </div>
-                            <h3 className="resource-tile-title">Academic Calendar</h3>
-                            <p className="resource-tile-desc">Important dates and events</p>
-                        </a>
+            <Section
+                id="programmes"
+                wide
+                title="Choose your programme"
+                intro="Every programme is approved by AICTE. Seats are the sanctioned intake for each year."
+            >
+                <div className="so-tabs" role="tablist" aria-label="Programme level">
+                    {Object.entries(LEVELS).map(([id, level]) => (
+                        <button key={id} {...tabProps(id)}>{level.label} <span>{level.programmes.length}</span></button>
+                    ))}
+                </div>
+                <div {...panelProps}>
+                    <ProgrammeTable programmes={LEVELS[active].programmes} caption={`${LEVELS[active].label} programmes`} />
+                </div>
+                <div className="so-actions">
+                    <Button to="/admissions">Check eligibility</Button>
+                    <Button to="/syllabus" variant="secondary">Download a syllabus</Button>
+                </div>
+            </Section>
 
-                        <Link 
-                            to="/about#faculty" 
-                            className="resource-tile"
-                            aria-label="Faculty Directory - Meet our faculty members"
-                        >
-                            <div className="resource-tile-top">
-                                <div className="resource-icon-square" aria-hidden="true">
-                                    <i className="fas fa-users"></i>
-                                </div>
-                                <span className="resource-tile-arrow" aria-hidden="true">
-                                    <i className="fas fa-arrow-right"></i>
-                                </span>
-                            </div>
-                            <h3 className="resource-tile-title">Faculty Directory</h3>
-                            <p className="resource-tile-desc">Meet our faculty members</p>
-                        </Link>
+            <section className="so-campus" aria-labelledby="campus-title">
+                <Photo name="survey-field" alt="Civil engineering students using a theodolite on a tripod during a field survey" sizes="(min-width: 900px) 60vw, 100vw" className="so-campus__lead" />
+                <div className="so-campus__text">
+                    <h2 id="campus-title">Learn it by doing it</h2>
+                    <p>
+                        Survey the campus with a theodolite, test materials in the civil lab, wire up trainer kits in
+                        electronics. Six departments run their own laboratories, alongside a library, an auditorium,
+                        sports grounds and a hostel.
+                    </p>
+                    <Button to="/facilities" variant="light">Tour the facilities</Button>
+                </div>
+                <Photo name="civil-samples" alt="Students gathered around a tray of mineral samples in the civil engineering lab" sizes="(min-width: 900px) 33vw, 50vw" />
+                <Photo name="computer-lab-desks" alt="Students working at desktop computers in the computer lab" sizes="(min-width: 900px) 33vw, 50vw" />
+                <Photo name="auditorium" alt="Rows of red seats in the university auditorium" sizes="(min-width: 900px) 33vw, 100vw" />
+            </section>
 
-                        <Link 
-                            to="/about#alumni" 
-                            className="resource-tile"
-                            aria-label="Alumni Network - Explore alumni success stories"
-                        >
-                            <div className="resource-tile-top">
-                                <div className="resource-icon-square" aria-hidden="true">
-                                    <i className="fas fa-user-graduate"></i>
-                                </div>
-                                <span className="resource-tile-arrow" aria-hidden="true">
-                                    <i className="fas fa-arrow-right"></i>
-                                </span>
-                            </div>
-                            <h3 className="resource-tile-title">Alumni Network</h3>
-                            <p className="resource-tile-desc">Explore alumni success stories</p>
-                        </Link>
+            <Section
+                id="placements"
+                title="Where graduates work"
+                intro="The Training and Placement Cell runs campus drives, mock interviews and industry sessions."
+                action={<Button to="/placement-cell" variant="secondary">About placements</Button>}
+            >
+                <PlacementRoll />
+            </Section>
+
+            <section className="so-society" aria-labelledby="society-title">
+                <Photo name="code-meet" alt="A full classroom at a Code_d_Code Society meeting" sizes="(min-width: 900px) 50vw, 100vw" />
+                <div className="so-society__text">
+                    <img src="/assets/photos/code-d-code.webp" alt="" width="224" height="224" loading="lazy" />
+                    <h2 id="society-title">Code_d_Code Society</h2>
+                    <p>
+                        The student coding society has more than 100 members. They run workshops and hackathons, build
+                        projects together, and made this website.
+                    </p>
+                    <Button href="https://www.codedcode.tech/society" target="_blank" variant="light">Visit the society</Button>
+                </div>
+            </section>
+
+            <section className="so-cta" aria-labelledby="cta-title">
+                <div className="so-wrap">
+                    <div>
+                        <h2 id="cta-title">Thinking of joining SoET?</h2>
+                        <p>Check that you qualify, see which documents to bring and speak to someone who takes admission calls.</p>
+                    </div>
+                    <div className="so-actions">
+                        <Button to="/admissions">Admission guide</Button>
+                        <Button href={`tel:${MAIN_PHONE.tel}`} variant="light">Call {MAIN_PHONE.label}</Button>
                     </div>
                 </div>
             </section>
 
-            {/* ========================================
-                 FEATURED ACADEMIC PROGRAMS
-                 3-column equal-height grid, mt-auto Learn More
-                 ======================================== */}
-            <section className="programs-section" aria-labelledby="programs-heading">
-                <div className="container">
-                    <SectionHeader
-                        eyebrow="Our Programs"
-                        title="Engineering Excellence"
-                        subtitle="Cutting-edge programs designed for the future"
-                        id="programs-heading"
-                    />
-                    <div className="programs-grid">
-                        <div className="program-card-modern">
-                            <div className="program-icon-box" aria-hidden="true">
-                                <i className="fas fa-laptop-code"></i>
-                            </div>
-                            <h3>Electronics &amp; Computer Science</h3>
-                            <p>AI, Machine Learning, IoT, and next-gen computing technologies</p>
-                            <div className="program-chips-list">
-                                <span className="program-tag-chip">AI Focus</span>
-                                <span className="program-tag-chip">Industry 4.0</span>
-                            </div>
-                            <Link to="/academics" className="program-learn-more">
-                                <span>Learn More</span>
-                                <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                            </Link>
-                        </div>
-
-                        <div className="program-card-modern">
-                            <div className="program-icon-box" aria-hidden="true">
-                                <i className="fas fa-cogs"></i>
-                            </div>
-                            <h3>Mechanical Engineering</h3>
-                            <p>Advanced manufacturing, robotics, and automation systems</p>
-                            <div className="program-chips-list">
-                                <span className="program-tag-chip">Robotics</span>
-                                <span className="program-tag-chip">CAD/CAM</span>
-                            </div>
-                            <Link to="/academics" className="program-learn-more">
-                                <span>Learn More</span>
-                                <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                            </Link>
-                        </div>
-
-                        <div className="program-card-modern">
-                            <div className="program-icon-box" aria-hidden="true">
-                                <i className="fas fa-bolt"></i>
-                            </div>
-                            <h3>Electrical Engineering</h3>
-                            <p>Power systems, renewable energy, and smart grid technologies</p>
-                            <div className="program-chips-list">
-                                <span className="program-tag-chip">Green Energy</span>
-                                <span className="program-tag-chip">Smart Grid</span>
-                            </div>
-                            <Link to="/academics" className="program-learn-more">
-                                <span>Learn More</span>
-                                <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                            </Link>
-                        </div>
-                    </div>
-
-                    <div className="programs-cta-wrapper">
-                        <Button 
-                            to="/academics" 
-                            variant="primary" 
-                            icon={<i className="fas fa-arrow-right"></i>} 
-                            iconPosition="right"
-                        >
-                            View All Programs
-                        </Button>
-                    </div>
-                </div>
-            </section>
-
-            {/* ========================================
-                 WHY CHOOSE SOET
-                 4x2 grid of white cards on cream-50
-                 ======================================== */}
-            <section className="why-choose-section" aria-labelledby="why-heading">
-                <div className="container">
-                    <SectionHeader
-                        eyebrow="Why SoET?"
-                        title="Why Choose Us?"
-                        subtitle="Empowering your engineering journey with excellence"
-                        id="why-heading"
-                    />
-                    <div className="why-features-grid">
-                        <div className="why-feature-tile">
-                            <div className="why-feature-icon-circle" aria-hidden="true">
-                                <i className="fas fa-award"></i>
-                            </div>
-                            <h3>AICTE Approved Programs</h3>
-                        </div>
-                        <div className="why-feature-tile">
-                            <div className="why-feature-icon-circle" aria-hidden="true">
-                                <i className="fas fa-chalkboard-teacher"></i>
-                            </div>
-                            <h3>Experienced &amp; Qualified Faculty</h3>
-                        </div>
-                        <div className="why-feature-tile">
-                            <div className="why-feature-icon-circle" aria-hidden="true">
-                                <i className="fas fa-flask"></i>
-                            </div>
-                            <h3>Modern Labs &amp; Infrastructure</h3>
-                        </div>
-                        <div className="why-feature-tile">
-                            <div className="why-feature-icon-circle" aria-hidden="true">
-                                <i className="fas fa-book-reader"></i>
-                            </div>
-                            <h3>Industry Oriented Curriculum</h3>
-                        </div>
-                        <div className="why-feature-tile">
-                            <div className="why-feature-icon-circle" aria-hidden="true">
-                                <i className="fas fa-briefcase"></i>
-                            </div>
-                            <h3>Internship &amp; Industry Exposure</h3>
-                        </div>
-                        <div className="why-feature-tile">
-                            <div className="why-feature-icon-circle" aria-hidden="true">
-                                <i className="fas fa-lightbulb"></i>
-                            </div>
-                            <h3>Research &amp; Innovation Environment</h3>
-                        </div>
-                        <div className="why-feature-tile">
-                            <div className="why-feature-icon-circle" aria-hidden="true">
-                                <i className="fas fa-laptop"></i>
-                            </div>
-                            <h3>Smart Classrooms</h3>
-                        </div>
-                        <div className="why-feature-tile">
-                            <div className="why-feature-icon-circle" aria-hidden="true">
-                                <i className="fas fa-user-graduate"></i>
-                            </div>
-                            <h3>Placement Assistance</h3>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-    {/* ========================================
-         CAMPUS LIFE & FACILITIES (BENTO GRID)
-         Showcasing infrastructure and vibrant student life
-         ======================================== */}
-    <section className="campus-life-section" aria-labelledby="campus-heading">
-        <div className="container">
-            <div className="campus-life-grid">
-                <div className="campus-life-text">
-                    <SectionHeader
-                        eyebrow="EXPERIENCE SOET"
-                        title="Beyond Academics"
-                        subtitle="Experience a vibrant campus life with state-of-the-art facilities, innovative labs, and exciting extracurricular activities that shape well-rounded engineers."
-                        align="left"
-                        id="campus-heading"
-                    />
-                    <div className="campus-features-grid">
-                        <div className="campus-feature-chip">
-                            <div className="campus-feature-icon" aria-hidden="true">
-                                <i className="fas fa-flask"></i>
-                            </div>
-                            <span>Modern Laboratories</span>
-                        </div>
-                        <div className="campus-feature-chip">
-                            <div className="campus-feature-icon" aria-hidden="true">
-                                <i className="fas fa-book-open"></i>
-                            </div>
-                            <span>Digital Library</span>
-                        </div>
-                        <div className="campus-feature-chip">
-                            <div className="campus-feature-icon" aria-hidden="true">
-                                <i className="fas fa-users"></i>
-                            </div>
-                            <span>Student Societies</span>
-                        </div>
-                        <div className="campus-feature-chip">
-                            <div className="campus-feature-icon" aria-hidden="true">
-                                <i className="fas fa-trophy"></i>
-                            </div>
-                            <span>Competitions</span>
-                        </div>
-                    </div>
-                    <div className="campus-cta-wrap">
-                        <Button 
-                            to="/facilities" 
-                            variant="primary"
-                            icon="fas fa-external-link-alt"
-                            iconPosition="right"
-                        >
-                            Explore Facilities
-                        </Button>
-                    </div>
-                </div>
-
-                <div className="campus-bento-grid">
-                    <div className="bento-card bento-main">
-                        <img 
-                            src="/assets/images/College Pics/College/IMG-20241226-WA0010.jpg" 
-                            alt="SOET Samrat Vikramaditya University main academic building exterior"
-                            loading="lazy" 
-                        />
-                        <div className="bento-glass-bar">
-                            <span>Academic Building</span>
-                        </div>
-                    </div>
-                    <div className="bento-card">
-                        <img 
-                            src="/assets/images/College Pics/LAB/Computer Lab.jpg" 
-                            alt="SOET Samrat Vikramaditya University computer laboratory for engineering students"
-                            loading="lazy" 
-                        />
-                        <div className="bento-glass-bar">
-                            <span>Computer Lab</span>
-                        </div>
-                    </div>
-                    <div className="bento-card">
-                        <img 
-                            src="/assets/images/College Pics/LAB/Electronics Lab.jpg" 
-                            alt="SOET Samrat Vikramaditya University electronics laboratory with modern equipment"
-                            loading="lazy" 
-                        />
-                        <div className="bento-glass-bar">
-                            <span>Electronics Lab</span>
-                        </div>
-                    </div>
-                    <div className="bento-card">
-                        <img 
-                            src="/assets/images/College Pics/LAB/Civil Lab.jpg" 
-                            alt="SOET Samrat Vikramaditya University civil engineering laboratory"
-                            loading="lazy" 
-                        />
-                        <div className="bento-glass-bar">
-                            <span>Civil Engineering Lab</span>
-                        </div>
-                    </div>
-                    <div className="bento-card">
-                        <img 
-                            src="/assets/images/College Pics/LAB/Mechenical Lab.jpg" 
-                            alt="SOET Samrat Vikramaditya University mechanical engineering laboratory"
-                            loading="lazy" 
-                        />
-                        <div className="bento-glass-bar">
-                            <span>Mechanical Lab</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {/* ========================================
-         CODE_D_CODE SOCIETY
-         Student-led coding and technology community
-         ======================================== */}
-    <section className="society-section pattern-dots-dark" aria-labelledby="society-heading">
-        <div className="society-watermark-code" aria-hidden="true">&lt;/&gt;</div>
-        <div className="container">
-            <SectionHeader
-                eyebrow="STUDENT COMMUNITY"
-                title="Code_d_Code Society"
-                subtitle="Empowering the next generation of developers through innovation and collaboration."
-                align="center"
-                dark={true}
-                id="society-heading"
-            />
-            <div className="society-glass-card">
-                <div className="society-card-body">
-                    <div className="society-left-block">
-                        <div className="society-logo-wrapper">
-                            <img 
-                                src="/assets/images/Code_D_Code Logo.png" 
-                                alt="Code_d_Code Society logo at SOET Samrat Vikramaditya University"
-                                className="society-logo-img"
-                                loading="lazy"
-                            />
-                        </div>
-                        <div className="society-desc-block">
-                            <h3 className="society-block-title">About the Society</h3>
-                            <p className="society-block-text">
-                                Code_d_Code Society is a vibrant community of passionate coders and tech enthusiasts. We focus on building coding skills, fostering innovation, and preparing students for successful careers in technology.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="society-stats-grid">
-                        <div className="society-stat-card">
-                            <span className="society-stat-number">100+</span>
-                            <span className="society-stat-label">Active Members</span>
-                        </div>
-                        <div className="society-stat-card">
-                            <span className="society-stat-number">50+</span>
-                            <span className="society-stat-label">Projects</span>
-                        </div>
-                        <div className="society-stat-card">
-                            <span className="society-stat-number">25+</span>
-                            <span className="society-stat-label">Events</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="society-action-row">
-                    <Button 
-                        href="https://www.codedcode.tech/society" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        variant="cream"
-                        icon="fas fa-external-link-alt"
-                        iconPosition="right"
-                    >
-                        Visit Our Website
-                    </Button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <SeoInfoSection />
-    </>
+            <FAQSection id="faq" title="Questions about SoET" items={FAQ_ITEMS} tone="tint" />
+        </>
     );
 }

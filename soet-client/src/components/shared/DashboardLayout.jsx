@@ -62,7 +62,8 @@ export default function DashboardLayout({
         };
     }, [drawerOpen]);
 
-    const roleName = user?.role ? user.role.toUpperCase() : 'PORTAL';
+    const ROLE_NAMES = { hod: 'Head of department', tpo: 'Placement officer', admin: 'Administrator', teacher: 'Faculty', student: 'Student', alumni: 'Alumni' };
+    const roleName = ROLE_NAMES[user?.role] || 'Portal';
     const homeRoute = user?.role ? `/${user.role}-dashboard` : '/';
 
     const renderNavIcon = (icon) => {
@@ -93,13 +94,13 @@ export default function DashboardLayout({
                 {/* Brand Lockup */}
                 <Link to={homeRoute} className="soet-dash-brand" aria-label="SoET Portal Home">
                     <img
-                        src="/assets/images/Vikram-university_Logo.png"
-                        alt="SoET Crest"
+                        src="/assets/photos/seal.webp"
+                        alt=""
                         className="soet-dash-logo"
                     />
                     <div className="soet-dash-brand-text">
                         <span className="soet-dash-brand-title">SoET Portal</span>
-                        <span className="soet-dash-brand-subtitle">{roleName} CONSOLE</span>
+                        <span className="soet-dash-brand-subtitle">{roleName}</span>
                     </div>
                 </Link>
 
@@ -175,15 +176,15 @@ export default function DashboardLayout({
                             {user?.name || 'Authorized User'}
                         </span>
                         <span className="soet-dash-user-role">
-                            {user?.role || 'Guest'}
+                            {roleName}
                         </span>
                     </div>
                     <button
                         type="button"
                         onClick={logout}
                         className="soet-dash-logout-btn"
-                        title="Sign Out"
-                        aria-label="Sign Out of Portal"
+                        title="Log out"
+                        aria-label="Log out"
                     >
                         <i className="fas fa-sign-out-alt" aria-hidden="true"></i>
                     </button>
@@ -215,7 +216,7 @@ export default function DashboardLayout({
 
                     <div className="soet-dash-topbar-right">
                         {headerActions && (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div className="soet-dash-actions">
                                 {headerActions}
                             </div>
                         )}

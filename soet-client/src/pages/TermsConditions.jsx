@@ -15,9 +15,9 @@ export default function TermsConditions() {
                 subtitle="Terms for using the SOET website and its information."
                 breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Terms & Conditions' }]}
             />
-            <main className="legal-page">
-                <div className="container legal-content">
-                    <p className="legal-updated">Last updated: June 11, 2026</p>
+            <div className="so-section">
+                <div className="so-wrap"><div className="so-prose">
+                    <p className="so-meta">Last updated: June 11, 2026</p>
                     <h2>Using this website</h2>
                     <p>This website provides general information about the School of Engineering and Technology, Samrat Vikramaditya University, Ujjain, including programmes, facilities, activities, notices, and contact information. Please verify admission, fee, examination, and academic details through the official university or government portal where applicable.</p>
                     <h2>Accuracy and availability</h2>
@@ -28,8 +28,8 @@ export default function TermsConditions() {
                     <p>Unless otherwise stated, website text, branding, and original materials are intended for institutional use. Do not reproduce or use them in a misleading way without appropriate permission.</p>
                     <h2>Contact</h2>
                     <p>Questions about these terms can be sent to <a href="mailto:soetvikramujn@gmail.com">soetvikramujn@gmail.com</a>.</p>
-                </div>
-            </main>
+                </div></div>
+            </div>
         </>
     );
 }

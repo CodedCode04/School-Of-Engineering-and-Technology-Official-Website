@@ -6,7 +6,9 @@ import SEO from '../components/SEO';
 const PUBLIC_PAGES = [
     ['Home', '/', 'Overview of SOET, Samrat Vikramaditya University, Ujjain, its programmes, facilities, and student opportunities.'],
     ['About SOET', '/about', 'Institutional background, faculty, departments, and academic leadership.'],
-    ['Engineering Programs & Admissions', '/academics', 'Programmes, eligibility guidance, admission steps, and official application links.'],
+    ['Engineering Programs', '/programs', 'Every B.Tech, M.Tech and diploma programme, with seats and duration.'],
+    ['Departments', '/departments', 'Programmes, staff, laboratory and syllabus for each department.'],
+    ['Admissions', '/admissions', 'Eligibility, application steps, documents, fees and admission contacts.'],
     ['Activities & Student Clubs', '/activities', 'Events, training, placement activities, and student communities.'],
     ['Placement Cell', '/placement-cell', 'Training, internships, campus recruitment, notable placements, and recruiting partners.'],
     ['Announcements', '/announcements', 'Current notices and important updates for the SOET community.'],
@@ -33,22 +35,19 @@ export default function Sitemap() {
                 }}
             />
             <PageBanner
-                title="Website Sitemap"
-                subtitle="Find public SOET information, services, policies, and contact resources."
+                title="Sitemap"
+                subtitle="Every public page on this site."
                 breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Sitemap' }]}
             />
-            <main className="sitemap-page">
-                <div className="container">
-                    <div className="sitemap-grid">
+            <div className="so-section">
+                <div className="so-wrap">
+                    <ul className="so-services so-services--three">
                         {PUBLIC_PAGES.map(([label, path, description]) => (
-                            <article className="sitemap-card" key={path}>
-                                <h2><Link to={path}>{label}</Link></h2>
-                                <p>{description}</p>
-                            </article>
+                            <li key={path}><Link to={path}><strong>{label}</strong><span>{description}</span></Link></li>
                         ))}
-                    </div>
+                    </ul>
                 </div>
-            </main>
+            </div>
         </>
     );
 }

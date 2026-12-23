@@ -44,10 +44,10 @@ export default function AlumniDashboard() {
 
     if (loading) {
         return (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#FFFAF3' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--cream-50)' }}>
                 <div style={{ textAlign: 'center' }}>
-                    <i className="fas fa-circle-notch fa-spin fa-2x" style={{ color: '#1E1760', marginBottom: '12px' }} />
-                    <p style={{ margin: 0, fontWeight: 600, color: '#1E1760' }}>Loading Alumni Portal...</p>
+                    <i className="fas fa-circle-notch fa-spin fa-2x" style={{ color: 'var(--indigo-900)', marginBottom: '12px' }} />
+                    <p style={{ margin: 0, fontWeight: 600, color: 'var(--indigo-900)' }}>Loading</p>
                 </div>
             </div>
         );
@@ -59,27 +59,27 @@ export default function AlumniDashboard() {
 
     if (user?.status === 'pending') {
         return (
-            <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#FFFAF3', padding: '20px' }}>
-                <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #E8E6FA', padding: '40px', maxWidth: '500px', width: '100%', textAlign: 'center', boxShadow: '0 10px 25px rgba(0,0,0,0.05)' }}>
-                    <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#FFFBEB', color: '#D97706', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', margin: '0 auto 16px auto' }}>
+            <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--cream-50)', padding: '20px' }}>
+                <div style={{ background: '#ffffff', borderRadius: '6px', border: '1px solid var(--line)', padding: '40px', maxWidth: '500px', width: '100%', textAlign: 'center', boxShadow: '0 10px 25px rgba(0,0,0,0.05)' }}>
+                    <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'var(--warn-100)', color: 'var(--warn-700)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', margin: '0 auto 16px auto' }}>
                         <i className="fas fa-clock" />
                     </div>
-                    <h2 style={{ color: '#1E1760', margin: '0 0 10px 0', fontSize: '22px', fontWeight: 800 }}>
-                        Verification Pending
+                    <h2 style={{ color: 'var(--indigo-900)', margin: '0 0 10px 0', fontSize: '22px', fontWeight: 800 }}>
+                        Waiting for verification
                     </h2>
-                    <p style={{ color: '#6B7280', fontSize: '14px', lineHeight: 1.5, margin: '0 0 24px 0' }}>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.5, margin: '0 0 24px 0' }}>
                         Your alumni registration has been submitted and is awaiting administrator verification. You will receive access to the portal once approved.
                     </p>
                     <button
                         onClick={logout}
                         style={{
                             padding: '10px 24px',
-                            background: '#EF4444',
+                            background: 'var(--danger-700)',
                             color: '#ffffff',
                             border: 'none',
-                            borderRadius: '8px',
+                            borderRadius: '6px',
                             fontWeight: 600,
-                            fontSize: '14px',
+                            fontSize: '15px',
                             cursor: 'pointer'
                         }}
                     >
@@ -92,7 +92,7 @@ export default function AlumniDashboard() {
 
     return (
         <DashboardLayout
-            title="Alumni Network Portal"
+            title="Alumni network"
             subtitle="Connect with graduates, share opportunities, mentor students, and share milestones"
             navItems={navItems}
             activeKey={activeKey}
@@ -106,25 +106,25 @@ export default function AlumniDashboard() {
                             alignItems: 'center',
                             gap: '7px',
                             padding: '8px 14px',
-                            background: '#10B981',
+                            background: 'var(--indigo-800)',
                             color: '#ffffff',
-                            borderRadius: '8px',
+                            borderRadius: '6px',
                             fontWeight: 600,
-                            fontSize: '13px',
+                            fontSize: '14px',
                             textDecoration: 'none',
-                            boxShadow: '0 2px 4px rgba(16, 185, 129, 0.25)',
+                            boxShadow: 'none',
                             transition: 'all 0.15s ease'
                         }}
                     >
                         <i className="fas fa-comments" />
-                        <span>Chat Rooms</span>
+                        <span>Chat</span>
                         <span style={{
-                            background: '#047857',
+                            background: 'var(--ok-700)',
                             color: '#fff',
-                            fontSize: '10px',
+                            fontSize: '12px',
                             padding: '2px 5px',
-                            borderRadius: '10px',
-                            textTransform: 'uppercase'
+                            borderRadius: '6px',
+                            textTransform: 'capitalize'
                         }}>Live</span>
                     </Link>
                 </div>

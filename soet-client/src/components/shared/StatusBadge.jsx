@@ -22,6 +22,11 @@ const STATUS_CONFIGS = {
         icon: 'fas fa-check-circle',
         label: 'Verified'
     },
+    published: {
+        className: 'soet-badge-active',
+        icon: 'fas fa-check-circle',
+        label: 'Published'
+    },
     active: {
         className: 'soet-badge-active',
         icon: 'fas fa-check-circle',

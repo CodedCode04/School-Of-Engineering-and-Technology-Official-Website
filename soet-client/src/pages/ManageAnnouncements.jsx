@@ -34,6 +34,14 @@ export default function ManageAnnouncements() {
     const navItems = getRoleNavItems(role, 'announcements');
     const dashboardRoute = getRoleDashboardRoute(role);
 
+    // Quill's toolbar buttons are icons without names, so give screen readers something to announce.
+    useEffect(() => {
+        document.querySelectorAll('.ql-toolbar button, .ql-toolbar .ql-picker-label').forEach((el) => {
+            const kind = el.classList.contains('ql-picker-label') ? 'Heading level' : el.className.replace('ql-', '').replace('ql-active', '').trim();
+            el.setAttribute('aria-label', [kind, el.value].filter(Boolean).join(' '));
+        });
+    }, []);
+
     useEffect(() => {
         fetchAnnouncements();
         fetchBranches();
@@ -159,7 +167,7 @@ export default function ManageAnnouncements() {
 
     return (
         <DashboardLayout
-            title="Manage Announcements"
+            title="Announcements"
             subtitle="Publish, edit, and schedule official circulars & notices"
             navItems={navItems}
             activeKey="announcements"
@@ -170,8 +178,8 @@ export default function ManageAnnouncements() {
                         onClick={() => navigate('/chat')}
                         className="soet-btn soet-btn-secondary soet-btn-sm"
                     >
-                        <i className="fas fa-comments" style={{ color: '#8B1A3D' }}></i>
-                        <span>Chat Rooms</span>
+                        <i className="fas fa-comments" style={{ color: 'var(--maroon-700)' }}></i>
+                        <span>Chat</span>
                     </button>
                     <button
                         type="button"
@@ -186,41 +194,41 @@ export default function ManageAnnouncements() {
         >
             <div style={{
                 display: 'grid',
-                gridTemplateColumns: 'minmax(320px, 420px) 1fr',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
                 gap: '24px',
                 alignItems: 'start'
             }}>
                 {/* Form Section */}
-                <Card style={{ position: 'sticky', top: '80px' }}>
+                <Card>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
-                        <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#1E1760' }}>
+                        <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: 'var(--indigo-900)' }}>
                             {isEditing ? 'Edit Announcement' : 'Compose Notice'}
-                        </h3>
+                        </h2>
                         {isEditing && (
                             <button
                                 type="button"
                                 onClick={resetForm}
                                 style={{
                                     border: 'none',
-                                    background: '#F1F0F5',
-                                    color: '#666',
+                                    background: 'var(--line)',
+                                    color: 'var(--text-muted)',
                                     padding: '4px 10px',
                                     borderRadius: '6px',
-                                    fontSize: '12px',
+                                    fontSize: '13px',
                                     cursor: 'pointer'
                                 }}
                             >
-                                Cancel Edit
+                                Cancel
                             </button>
                         )}
                     </div>
 
                     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                         <div>
-                            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
+                            <label htmlFor="manageannouncements-field-1" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
                                 Notice Title *
                             </label>
-                            <input
+                            <input id="manageannouncements-field-1"
                                 type="text"
                                 value={formData.title}
                                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
@@ -229,9 +237,9 @@ export default function ManageAnnouncements() {
                                 style={{
                                     width: '100%',
                                     padding: '10px 14px',
-                                    borderRadius: '8px',
-                                    border: '1px solid rgba(30, 23, 96, 0.2)',
-                                    fontSize: '14px',
+                                    borderRadius: '6px',
+                                    border: '1px solid rgba(12, 39, 71, 0.2)',
+                                    fontSize: '15px',
                                     outline: 'none',
                                     boxSizing: 'border-box'
                                 }}
@@ -239,10 +247,10 @@ export default function ManageAnnouncements() {
                         </div>
 
                         <div>
-                            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
+                            <label style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
                                 Content & Body *
                             </label>
-                            <div style={{ backgroundColor: '#ffffff', borderRadius: '8px', overflow: 'hidden' }}>
+                            <div style={{ backgroundColor: '#ffffff', borderRadius: '6px', overflow: 'hidden' }}>
                                 <ReactQuill
                                     theme="snow"
                                     value={formData.body}
@@ -255,19 +263,19 @@ export default function ManageAnnouncements() {
 
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                             <div>
-                                <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#1E1760', marginBottom: '4px' }}>
+                                <label htmlFor="manageannouncements-field-2" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '4px' }}>
                                     Category
                                 </label>
-                                <select
+                                <select id="manageannouncements-field-2"
                                     value={formData.category}
                                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                                     disabled={user?.role === 'tpo'}
                                     style={{
                                         width: '100%',
                                         padding: '9px 12px',
-                                        borderRadius: '8px',
-                                        border: '1px solid rgba(30, 23, 96, 0.2)',
-                                        fontSize: '13px',
+                                        borderRadius: '6px',
+                                        border: '1px solid rgba(12, 39, 71, 0.2)',
+                                        fontSize: '14px',
                                         outline: 'none',
                                         backgroundColor: '#fff'
                                     }}
@@ -282,23 +290,23 @@ export default function ManageAnnouncements() {
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#1E1760', marginBottom: '4px' }}>
-                                    Target Branch
+                                <label htmlFor="manageannouncements-field-3" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '4px' }}>
+                                    Branch
                                 </label>
-                                <select
+                                <select id="manageannouncements-field-3"
                                     value={formData.branch}
                                     onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
                                     style={{
                                         width: '100%',
                                         padding: '9px 12px',
-                                        borderRadius: '8px',
-                                        border: '1px solid rgba(30, 23, 96, 0.2)',
-                                        fontSize: '13px',
+                                        borderRadius: '6px',
+                                        border: '1px solid rgba(12, 39, 71, 0.2)',
+                                        fontSize: '14px',
                                         outline: 'none',
                                         backgroundColor: '#fff'
                                     }}
                                 >
-                                    <option value="All">All Branches</option>
+                                    <option value="All">All branches</option>
                                     {branches.map(b => (
                                         <option key={b._id} value={b._id}>{b.name}</option>
                                     ))}
@@ -312,10 +320,10 @@ export default function ManageAnnouncements() {
                                 id="isImportant"
                                 checked={formData.isImportant}
                                 onChange={(e) => setFormData({ ...formData, isImportant: e.target.checked })}
-                                style={{ width: '16px', height: '16px', accentColor: '#8B1A3D', cursor: 'pointer' }}
+                                style={{ width: '16px', height: '16px', accentColor: 'var(--maroon-700)', cursor: 'pointer' }}
                             />
-                            <label htmlFor="isImportant" style={{ fontSize: '13px', fontWeight: 600, color: '#1E1760', cursor: 'pointer' }}>
-                                Pin as High-Priority Notice 📌
+                            <label htmlFor="isImportant" style={{ fontSize: '14px', fontWeight: 600, color: 'var(--indigo-900)', cursor: 'pointer' }}>
+                                Pin to the top
                             </label>
                         </div>
 
@@ -341,28 +349,28 @@ export default function ManageAnnouncements() {
                         gap: '12px'
                     }}>
                         <div>
-                            <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#1E1760' }}>
-                                Published Announcements
-                            </h3>
-                            <span style={{ fontSize: '12px', color: '#6B6787' }}>
+                            <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: 'var(--indigo-900)' }}>
+                                Published
+                            </h2>
+                            <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                                 Showing {filteredAnnouncements.length} records
                             </span>
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <label style={{ fontSize: '12px', fontWeight: 600, color: '#6B6787' }}>Filter:</label>
-                            <select
+                            <label htmlFor="manageannouncements-field-4" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)' }}>Filter:</label>
+                            <select id="manageannouncements-field-4"
                                 value={filterCategory}
                                 onChange={e => setFilterCategory(e.target.value)}
                                 style={{
                                     padding: '6px 12px',
                                     borderRadius: '6px',
                                     border: '1px solid rgba(30,23,96,0.15)',
-                                    fontSize: '12px',
+                                    fontSize: '13px',
                                     backgroundColor: '#fff'
                                 }}
                             >
-                                <option value="All">All Categories</option>
+                                <option value="All">All categories</option>
                                 <option value="General">General</option>
                                 <option value="Academic">Academic</option>
                                 <option value="Exam">Exam</option>
@@ -374,21 +382,21 @@ export default function ManageAnnouncements() {
                     </div>
 
                     {isLoading ? (
-                        <div style={{ padding: '40px', textAlign: 'center', color: '#6B6787' }}>
-                            <i className="fas fa-circle-notch fa-spin" style={{ color: '#8B1A3D', fontSize: '24px', marginBottom: '8px' }}></i>
+                        <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>
+                            <i className="fas fa-circle-notch fa-spin" style={{ color: 'var(--maroon-700)', fontSize: '24px', marginBottom: '8px' }}></i>
                             <div>Loading announcements...</div>
                         </div>
                     ) : filteredAnnouncements.length === 0 ? (
-                        <div style={{ padding: '40px', textAlign: 'center', color: '#6B6787', backgroundColor: '#FBFBFE', borderRadius: '12px' }}>
-                            <i className="fas fa-bullhorn" style={{ fontSize: '32px', color: '#9CA3AF', marginBottom: '8px' }}></i>
-                            <div style={{ fontSize: '14px', fontWeight: 600 }}>No announcements found</div>
-                            <div style={{ fontSize: '12px', marginTop: '4px' }}>Compose and publish a notice to broadcast to the institution.</div>
+                        <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)', backgroundColor: 'var(--cream-50)', borderRadius: '6px' }}>
+                            <i className="fas fa-bullhorn" style={{ fontSize: '32px', color: 'var(--text-muted)', marginBottom: '8px' }}></i>
+                            <div style={{ fontSize: '15px', fontWeight: 600 }}>No announcements found</div>
+                            <div style={{ fontSize: '13px', marginTop: '4px' }}>Compose and publish a notice to broadcast to the institution.</div>
                         </div>
                     ) : (
-                        <div style={{ overflowX: 'auto', borderRadius: '8px', border: '1px solid rgba(30,23,96,0.08)' }}>
-                            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
+                        <div style={{ overflowX: 'auto', borderRadius: '6px', border: '1px solid rgba(30,23,96,0.08)' }}>
+                            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px', textAlign: 'left' }}>
                                 <thead>
-                                    <tr style={{ backgroundColor: '#F8F7FC', borderBottom: '2px solid rgba(30,23,96,0.08)', color: '#1E1760', fontWeight: 700 }}>
+                                    <tr style={{ backgroundColor: 'var(--cream-50)', borderBottom: '2px solid rgba(30,23,96,0.08)', color: 'var(--indigo-900)', fontWeight: 700 }}>
                                         <th style={{ padding: '12px 14px' }}>Notice</th>
                                         <th style={{ padding: '12px 14px' }}>Category</th>
                                         <th style={{ padding: '12px 14px' }}>Status</th>
@@ -402,24 +410,24 @@ export default function ManageAnnouncements() {
                                             key={item._id}
                                             style={{
                                                 borderBottom: '1px solid rgba(30,23,96,0.06)',
-                                                backgroundColor: item.isImportant ? '#FFFDF5' : 'transparent'
+                                                backgroundColor: item.isImportant ? 'var(--warn-100)' : 'transparent'
                                             }}
                                         >
                                             <td style={{ padding: '12px 14px' }}>
-                                                <div style={{ fontWeight: 700, color: '#1E1760', fontSize: '13.5px' }}>
+                                                <div style={{ fontWeight: 700, color: 'var(--indigo-900)', fontSize: '15px' }}>
                                                     {item.title}
                                                 </div>
-                                                <div style={{ fontSize: '11px', color: '#888', marginTop: '2px' }}>
+                                                <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
                                                     {new Date(item.createdAt).toLocaleDateString()}
                                                 </div>
                                             </td>
                                             <td style={{ padding: '12px 14px' }}>
                                                 <span style={{
-                                                    backgroundColor: '#EFF6FF',
-                                                    color: '#1D4ED8',
+                                                    backgroundColor: 'var(--indigo-100)',
+                                                    color: 'var(--indigo-800)',
                                                     padding: '3px 8px',
                                                     borderRadius: '4px',
-                                                    fontSize: '11px',
+                                                    fontSize: '13px',
                                                     fontWeight: 600
                                                 }}>
                                                     {item.category}
@@ -427,11 +435,11 @@ export default function ManageAnnouncements() {
                                             </td>
                                             <td style={{ padding: '12px 14px' }}>
                                                 <span style={{
-                                                    backgroundColor: item.status === 'published' ? '#ECFDF5' : '#FFFBEB',
-                                                    color: item.status === 'published' ? '#047857' : '#B45309',
+                                                    backgroundColor: item.status === 'published' ? 'var(--ok-100)' : 'var(--warn-100)',
+                                                    color: item.status === 'published' ? 'var(--ok-700)' : 'var(--warn-700)',
                                                     padding: '3px 8px',
                                                     borderRadius: '4px',
-                                                    fontSize: '11px',
+                                                    fontSize: '13px',
                                                     fontWeight: 600,
                                                     textTransform: 'capitalize'
                                                 }}>
@@ -440,11 +448,11 @@ export default function ManageAnnouncements() {
                                             </td>
                                             <td style={{ padding: '12px 14px' }}>
                                                 {item.isImportant ? (
-                                                    <span style={{ color: '#8B1A3D', fontWeight: 700, fontSize: '12px' }}>
+                                                    <span style={{ color: 'var(--maroon-700)', fontWeight: 700, fontSize: '13px' }}>
                                                         <i className="fas fa-thumbtack"></i> Pinned
                                                     </span>
                                                 ) : (
-                                                    <span style={{ color: '#aaa', fontSize: '12px' }}>Standard</span>
+                                                    <span style={{ color: 'var(--text-muted)', fontSize: '13px' }}>Standard</span>
                                                 )}
                                             </td>
                                             <td style={{ padding: '12px 14px', textAlign: 'right' }}>
@@ -458,9 +466,9 @@ export default function ManageAnnouncements() {
                                                             borderRadius: '6px',
                                                             border: '1px solid rgba(30,23,96,0.15)',
                                                             background: '#ffffff',
-                                                            color: '#1E1760',
+                                                            color: 'var(--indigo-900)',
                                                             cursor: 'pointer',
-                                                            fontSize: '12px'
+                                                            fontSize: '13px'
                                                         }}
                                                     >
                                                         <i className="fas fa-edit"></i>
@@ -472,11 +480,11 @@ export default function ManageAnnouncements() {
                                                         style={{
                                                             padding: '5px 10px',
                                                             borderRadius: '6px',
-                                                            border: '1px solid #FCA5A5',
-                                                            background: '#FEE2E2',
-                                                            color: '#B91C1C',
+                                                            border: '1px solid var(--danger-100)',
+                                                            background: 'var(--danger-100)',
+                                                            color: 'var(--danger-700)',
                                                             cursor: 'pointer',
-                                                            fontSize: '12px'
+                                                            fontSize: '13px'
                                                         }}
                                                     >
                                                         <i className="fas fa-trash-alt"></i>
