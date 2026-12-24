@@ -7,7 +7,7 @@ export default function ProtectedRoute({ children, allowedRoles = [] }) {
     const location = useLocation();
 
     if (loading) {
-        return <div className="loading-spinner">Loading...</div>;
+        return <div className="soet-page-loading" role="status">Loading</div>;
     }
 
     if (!user) {

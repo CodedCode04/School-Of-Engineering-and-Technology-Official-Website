@@ -1,285 +1,113 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Button from './Button';
-import '../styles/mobile.css';
+import { openSearch } from './site/SiteSearch';
+import { APPLY_URL, MAIN_PHONE } from '../constants/contacts';
+
+const NAV = [
+    { to: '/', label: 'Home' },
+    { to: '/about', label: 'About' },
+    { to: '/programs', label: 'Programmes' },
+    { to: '/departments', label: 'Departments' },
+    { to: '/admissions', label: 'Admissions' },
+    { to: '/faculty', label: 'Faculty' },
+    { to: '/facilities', label: 'Facilities' },
+    { to: '/activities', label: 'Activities' },
+    { to: '/placement-cell', label: 'Placements' },
+    { to: '/contact', label: 'Contact' },
+];
+
+const UTILITY = [
+    { to: '/announcements', label: 'Announcements' },
+    { to: '/syllabus', label: 'Syllabus' },
+    { to: '/login', label: 'Portal login' },
+];
+
+function Brand() {
+    return (
+        <Link to="/" className="so-brand" aria-label="SoET home">
+            <img src="/assets/photos/seal.webp" alt="" width="279" height="224" />
+            <span className="so-brand__name">
+                <strong>School of Engineering &amp; Technology</strong>
+                <span lang="hi">सम्राट विक्रमादित्य विश्वविद्यालय, उज्जैन</span>
+            </span>
+        </Link>
+    );
+}
 
 export default function Header() {
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [isScrolled, setIsScrolled] = useState(false);
-    const location = useLocation();
+    const menuRef = useRef(null);
+    const [isOpen, setIsOpen] = useState(false);
+    const { pathname } = useLocation();
 
-    // Close mobile menu on route change
+    // A native modal dialog gives us focus trapping, Escape and inert page content.
     useEffect(() => {
-        setIsMobileMenuOpen(false);
-    }, [location.pathname]);
+        const menu = menuRef.current;
+        if (isOpen && !menu.open) menu.showModal();
+        if (!isOpen && menu.open) menu.close();
+        document.documentElement.classList.toggle('so-locked', isOpen);
+        return () => document.documentElement.classList.remove('so-locked');
+    }, [isOpen]);
 
-    // Handle scroll state for navbar shadow
-    useEffect(() => {
-        const handleScroll = () => {
-            if (window.scrollY > 15) {
-                setIsScrolled(true);
-            } else {
-                setIsScrolled(false);
-            }
-        };
-
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll();
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    // Handle body scroll lock & Escape key
-    useEffect(() => {
-        if (isMobileMenuOpen) {
-            document.body.style.overflow = 'hidden';
-            const handleKeyDown = (e) => {
-                if (e.key === 'Escape') {
-                    setIsMobileMenuOpen(false);
-                }
-            };
-            window.addEventListener('keydown', handleKeyDown);
-            return () => {
-                document.body.style.overflow = '';
-                window.removeEventListener('keydown', handleKeyDown);
-            };
-        } else {
-            document.body.style.overflow = '';
-        }
-    }, [isMobileMenuOpen]);
-
-    const toggleMenu = () => {
-        setIsMobileMenuOpen(prev => !prev);
-    };
+    useEffect(() => setIsOpen(false), [pathname]);
 
     return (
         <>
-            {/* 1. TOP UTILITY BAR (40px, non-sticky, indigo-950) */}
-            <div className="top-bar" role="region" aria-label="Quick Contacts and Portal">
-                <div className="container">
-                    <div className="top-links">
-                        <a href="mailto:contact@soet.ac.in" aria-label="Email SoET: contact@soet.ac.in">
-                            <i className="fas fa-envelope" aria-hidden="true"></i>
-                            <span className="top-link-text">contact@soet.ac.in</span>
-                        </a>
-                        <a href="tel:+919893295134" aria-label="Call SoET: +91 9893295134">
-                            <i className="fas fa-phone" aria-hidden="true"></i>
-                            <span className="top-link-text">+91 9893295134</span>
-                        </a>
+            <div className="so-utility" role="region" aria-label="Quick links">
+                <div className="so-wrap">
+                    <div className="so-utility__contact">
+                        <a href="tel:+919893295134">+91 98932 95134</a>
+                        <a href="mailto:contact@soet.ac.in">contact@soet.ac.in</a>
                     </div>
-                    
-                    <div className="utility-actions">
-                        <div className="utility-text-links">
-                            <Link 
-                                to="/announcements" 
-                                className={`utility-link ${location.pathname === '/announcements' ? 'utility-link-active' : ''}`}
-                                aria-label="Announcements"
-                                aria-current={location.pathname === '/announcements' ? 'page' : undefined}
-                            >
-                                <i className="fas fa-bell" aria-hidden="true"></i>
-                                <span>Announcements</span>
-                            </Link>
-                            <span className="utility-divider" aria-hidden="true"></span>
-                            <Link 
-                                to="/syllabus" 
-                                className={`utility-link ${location.pathname === '/syllabus' ? 'utility-link-active' : ''}`} 
-                                aria-label="Syllabus"
-                                aria-current={location.pathname === '/syllabus' ? 'page' : undefined}
-                            >
-                                <i className="fas fa-book-open" aria-hidden="true"></i>
-                                <span>Syllabus</span>
-                            </Link>
-                            <span className="utility-divider" aria-hidden="true"></span>
-                        </div>
-                        <Link 
-                            to="/login" 
-                            className="portal-login-btn" 
-                            aria-label="Portal Login"
-                        >
-                            <i className="fas fa-sign-in-alt" aria-hidden="true"></i>
-                            <span>Portal Login</span>
-                        </Link>
-                    </div>
+                    <nav aria-label="Student links">
+                        <button type="button" className="so-utility__search" aria-haspopup="dialog" onClick={openSearch}>Search</button>
+                        {UTILITY.map(({ to, label }) => <NavLink key={to} to={to}>{label}</NavLink>)}
+                        <a className="so-utility__call" href={`tel:${MAIN_PHONE.tel}`}>Call us</a>
+                    </nav>
                 </div>
             </div>
 
-            {/* 2. NAVBAR (72px, sticky, backdrop-blur) */}
-            <header className={`header ${isScrolled ? 'header-scrolled' : ''}`} role="banner">
-                <div className="container header-container">
-                    {/* Logo Lockup */}
-                    <Link to="/" className="logo-lockup" aria-label="SoET Home">
-                        <img 
-                            src="/assets/images/Vikram-university_Logo.png" 
-                            alt="SOET Samrat Vikramaditya University logo"
-                            className="logo-lockup-img"
-                            width="48"
-                            height="48"
-                            loading="lazy"
-                        />
-                        <span className="logo-lockup-brand">SoET</span>
-                        <span className="logo-lockup-divider" aria-hidden="true"></span>
-                        <div className="logo-lockup-text">
-                            <span className="logo-lockup-name">School of Engineering &amp; Technology</span>
-                            <span className="logo-lockup-sub">Samrat Vikramaditya Vishwavidyalaya, Ujjain</span>
-                        </div>
-                    </Link>
-
-                    {/* Desktop Navigation */}
-                    <nav className="desktop-nav" role="navigation" aria-label="Primary Navigation">
-                        <ul>
-                            <li>
-                                <NavLink to="/" end className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
-                                    Home
-                                </NavLink>
-                            </li>
-                            <li>
-                                <NavLink to="/faculty" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
-                                    Faculty
-                                </NavLink>
-                            </li>
-                            <li>
-                                <NavLink to="/programs" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
-                                    Programs
-                                </NavLink>
-                            </li>
-                            <li>
-                                <NavLink to="/facilities" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
-                                    Facilities
-                                </NavLink>
-                            </li>
-                            <li>
-                                <NavLink to="/activities" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
-                                    Activities
-                                </NavLink>
-                            </li>
-                            <li>
-                                <NavLink to="/placement-cell" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
-                                    Placement Cell
-                                </NavLink>
-                            </li>
-                            <li>
-                                <NavLink to="/contact" className={({ isActive }) => `desktop-nav-link ${isActive ? 'active' : ''}`}>
-                                    Contact
-                                </NavLink>
-                            </li>
-                        </ul>
-                        <div className="nav-actions">
-                            <Button
-                                href="https://dte.mponline.gov.in/portal/services/onlinecounselling/counshomepage/home.aspx"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                variant="primary"
-                                size="small"
-                                icon={<i className="fas fa-arrow-right"></i>}
-                                iconPosition="right"
-                                ariaLabel="Apply for Admission"
-                            >
-                                Admission
-                            </Button>
-                        </div>
-                    </nav>
-
-                    {/* Mobile Hamburger Toggle */}
-                    <button 
-                        className="mobile-menu-toggle" 
-                        aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-                        aria-expanded={isMobileMenuOpen}
-                        onClick={toggleMenu}
-                    >
-                        <i className={isMobileMenuOpen ? "fas fa-times" : "fas fa-bars"} aria-hidden="true"></i>
-                    </button>
+            <header className="so-masthead">
+                <div className="so-wrap">
+                    <Brand />
+                    <ul className="so-badges" aria-label="Accreditation">
+                        <li><strong>NAAC</strong><span>Accredited university</span></li>
+                        <li><strong>AICTE</strong><span>Approved programmes</span></li>
+                        <li><strong>Government</strong><span>State university, Ujjain</span></li>
+                    </ul>
                 </div>
             </header>
 
-            {/* 3. MOBILE SLIDE-IN DRAWER */}
-            <div 
-                className={`drawer-backdrop ${isMobileMenuOpen ? 'active' : ''}`} 
-                onClick={() => setIsMobileMenuOpen(false)}
-                aria-hidden="true"
-            />
-            <div 
-                className={`mobile-drawer ${isMobileMenuOpen ? 'open' : ''}`}
-                role="dialog"
-                aria-modal="true"
-                aria-label="Mobile Navigation Drawer"
-            >
-                <div className="mobile-drawer-header">
-                    <div className="logo-lockup">
-                        <img 
-                            src="/assets/images/Vikram-university_Logo.png" 
-                            alt="SOET Samrat Vikramaditya University logo"
-                            className="logo-lockup-img"
-                            width="36"
-                            height="36"
-                            loading="eager"
-                        />
-                        <span className="logo-lockup-brand" style={{ fontSize: '1.3rem' }}>SoET</span>
-                    </div>
-                    <button 
-                        className="drawer-close-btn" 
-                        aria-label="Close menu"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                        <i className="fas fa-times" aria-hidden="true"></i>
+            <div className="so-header" role="region" aria-label="Main menu">
+                <div className="so-wrap">
+                    <Brand />
+                    <nav className="so-nav" aria-label="Main">
+                        {NAV.map(({ to, label }) => <NavLink key={to} to={to} end={to === '/'}>{label}</NavLink>)}
+                    </nav>
+                    <Button href={APPLY_URL} target="_blank" size="small" className="so-header__apply">Apply now</Button>
+                    <button type="button" className="so-menu-toggle" aria-haspopup="dialog" aria-expanded={isOpen} onClick={() => setIsOpen(true)}>
+                        Menu
                     </button>
                 </div>
-
-                <div className="mobile-drawer-body">
-                    <NavLink to="/" end className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
-                        <span>Home</span>
-                        <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
-                    </NavLink>
-                    <NavLink to="/faculty" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
-                        <span>Faculty</span>
-                        <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
-                    </NavLink>
-                    <NavLink to="/programs" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
-                        <span>Programs</span>
-                        <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
-                    </NavLink>
-                    <NavLink to="/facilities" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
-                        <span>Facilities</span>
-                        <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
-                    </NavLink>
-                    <NavLink to="/activities" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
-                        <span>Activities</span>
-                        <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
-                    </NavLink>
-                    <NavLink to="/placement-cell" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
-                        <span>Placement Cell</span>
-                        <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
-                    </NavLink>
-                    <NavLink to="/contact" className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}>
-                        <span>Contact</span>
-                        <i className="fas fa-chevron-right" style={{ fontSize: '11px', opacity: 0.6 }}></i>
-                    </NavLink>
-
-                    <div className="drawer-utility-section">
-                        <NavLink to="/announcements" className="mobile-drawer-link">
-                            <span><i className="fas fa-bell" style={{ marginRight: '8px' }}></i>Announcements</span>
-                        </NavLink>
-                        <NavLink to="/syllabus" className="mobile-drawer-link">
-                            <span><i className="fas fa-book-open" style={{ marginRight: '8px' }}></i>Syllabus</span>
-                        </NavLink>
-                        <NavLink to="/login" className="mobile-drawer-link">
-                            <span><i className="fas fa-sign-in-alt" style={{ marginRight: '8px' }}></i>Portal Login</span>
-                        </NavLink>
-                    </div>
-                </div>
-
-                <div className="mobile-drawer-footer">
-                    <Button
-                        href="https://dte.mponline.gov.in/portal/services/onlinecounselling/counshomepage/home.aspx"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="primary"
-                        icon={<i className="fas fa-arrow-right"></i>}
-                        iconPosition="right"
-                        style={{ width: '100%', justifyContent: 'center' }}
-                    >
-                        Admission 2026-27
-                    </Button>
-                </div>
             </div>
+
+            <dialog ref={menuRef} className="so-menu" aria-label="Site menu" onClose={() => setIsOpen(false)}>
+                <div className="so-menu__top">
+                    <Brand />
+                    <button type="button" className="so-menu-toggle" onClick={() => setIsOpen(false)}>Close</button>
+                </div>
+                <button type="button" className="so-menu__search" onClick={() => { setIsOpen(false); openSearch(); }}>Search this site</button>
+                <nav aria-label="Main">
+                    {NAV.map(({ to, label }) => <NavLink key={to} to={to} onClick={() => setIsOpen(false)}>{label}</NavLink>)}
+                </nav>
+                <nav aria-label="Student links" className="so-menu__utility">
+                    {UTILITY.map(({ to, label }) => <NavLink key={to} to={to} onClick={() => setIsOpen(false)}>{label}</NavLink>)}
+                </nav>
+                <div className="so-menu__actions">
+                    <Button href={APPLY_URL} target="_blank">Apply now</Button>
+                    <Button href={`tel:${MAIN_PHONE.tel}`} variant="secondary">Call {MAIN_PHONE.label}</Button>
+                </div>
+            </dialog>
         </>
     );
 }

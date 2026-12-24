@@ -90,11 +90,11 @@ export default function AdminLogin() {
                             <img src="/assets/images/Vikram-university_Logo.png" alt="SOET Samrat Vikramaditya University logo" loading="eager" />
                             <h1><i className="fas fa-user-shield"></i> Admin Login</h1>
                             <p>School of Engineering and Technology</p>
-                            <p style={{ fontSize: '0.9rem', color: '#999', marginTop: '5px' }}>Samrat Vikramaditya Vishwavidyalaya, Ujjain</p>
+                            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '5px' }}>Samrat Vikramaditya Vishwavidyalaya, Ujjain</p>
                         </div>
 
                         {status.message && (
-                            <div className={`alert alert-${status.type}`} style={{ padding: '15px', marginBottom: '20px', borderRadius: '5px', backgroundColor: status.type === 'success' ? '#d4edda' : status.type === 'error' ? '#f8d7da' : '#e2e3e5', color: status.type === 'success' ? '#155724' : status.type === 'error' ? '#721c24' : '#383d41' }}>
+                            <div className={`alert alert-${status.type}`} style={{ padding: '15px', marginBottom: '20px', borderRadius: '5px', backgroundColor: status.type === 'success' ? 'var(--ok-100)' : status.type === 'error' ? 'var(--danger-100)' : '#e2e3e5', color: status.type === 'success' ? 'var(--ok-700)' : status.type === 'error' ? 'var(--danger-700)' : '#383d41' }}>
                                 {status.type === 'success' && <i className="fas fa-check-circle"></i>}
                                 {' '}{status.message}
                             </div>

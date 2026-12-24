@@ -262,11 +262,11 @@ export default function ChatLayout() {
     const getRoleBadgeStyle = (role) => {
         switch ((role || '').toLowerCase()) {
             case 'admin': return { bg: '#F3E8FF', color: '#6B21A8', label: 'Admin' };
-            case 'hod': return { bg: '#FDF2F4', color: '#8B1A3D', label: 'HOD' };
-            case 'teacher': return { bg: '#EFF6FF', color: '#1D4ED8', label: 'Faculty' };
-            case 'tpo': return { bg: '#FEF3C7', color: '#92400E', label: 'TPO' };
-            case 'alumni': return { bg: '#FFFBEB', color: '#B45309', label: 'Alumni' };
-            default: return { bg: '#ECFDF5', color: '#047857', label: 'Student' };
+            case 'hod': return { bg: 'var(--danger-100)', color: 'var(--maroon-700)', label: 'HOD' };
+            case 'teacher': return { bg: 'var(--indigo-100)', color: 'var(--indigo-800)', label: 'Faculty' };
+            case 'tpo': return { bg: 'var(--warn-100)', color: 'var(--warn-700)', label: 'TPO' };
+            case 'alumni': return { bg: 'var(--warn-100)', color: 'var(--warn-700)', label: 'Alumni' };
+            default: return { bg: 'var(--ok-100)', color: 'var(--ok-700)', label: 'Student' };
         }
     };
 
@@ -276,23 +276,23 @@ export default function ChatLayout() {
     );
 
     return (
-        <div style={{
+        <div className={`soet-chat ${mobileRoomsOpen ? 'is-listing' : ''}`} style={{
             display: 'flex',
-            height: 'calc(100vh - 160px)',
-            minHeight: '620px',
+            height: 'calc(100dvh - 160px)',
+            minHeight: '460px',
             backgroundColor: '#ffffff',
-            borderRadius: '16px',
-            border: '1px solid rgba(30, 23, 96, 0.12)',
-            boxShadow: '0 8px 24px rgba(30, 23, 96, 0.08)',
+            borderRadius: '6px',
+            border: '1px solid rgba(12, 39, 71, 0.12)',
+            boxShadow: '0 8px 24px rgba(12, 39, 71, 0.08)',
             overflow: 'hidden',
             position: 'relative'
         }}>
             {/* LEFT SIDEBAR: CHANNELS LIST */}
-            <div style={{
+            <div className="soet-chat__rooms" style={{
                 width: '320px',
                 minWidth: '280px',
-                backgroundColor: '#F8F7FC',
-                borderRight: '1px solid rgba(30, 23, 96, 0.08)',
+                backgroundColor: 'var(--cream-50)',
+                borderRight: '1px solid rgba(12, 39, 71, 0.08)',
                 display: 'flex',
                 flexDirection: 'column',
                 transition: 'all 0.3s ease',
@@ -301,7 +301,7 @@ export default function ChatLayout() {
                 {/* Header */}
                 <div style={{
                     padding: '18px 20px',
-                    borderBottom: '1px solid rgba(30, 23, 96, 0.08)',
+                    borderBottom: '1px solid rgba(12, 39, 71, 0.08)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -312,35 +312,36 @@ export default function ChatLayout() {
                             margin: 0,
                             fontSize: '1.05rem',
                             fontWeight: 800,
-                            color: '#1E1760',
+                            color: 'var(--indigo-900)',
                             letterSpacing: '-0.01em',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '8px'
                         }}>
-                            <i className="fas fa-comments" style={{ color: '#8B1A3D' }}></i>
+                            <i className="fas fa-comments" style={{ color: 'var(--maroon-700)' }}></i>
                             Chat Channels
                         </h2>
-                        <span style={{ fontSize: '11px', color: '#6B6787', fontWeight: 500 }}>
+                        <span style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500 }}>
                             {rooms.length} accessible channels
                         </span>
                     </div>
                     <button
                         type="button"
                         onClick={fetchRooms}
-                        title="Refresh Channels"
+                        title="Refresh channels"
+                        aria-label="Refresh channels"
                         style={{
                             width: '32px',
                             height: '32px',
-                            borderRadius: '8px',
-                            border: '1px solid rgba(30, 23, 96, 0.1)',
+                            borderRadius: '6px',
+                            border: '1px solid rgba(12, 39, 71, 0.1)',
                             background: '#ffffff',
-                            color: '#1E1760',
+                            color: 'var(--indigo-900)',
                             cursor: 'pointer',
                             display: 'inline-flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            fontSize: '12px'
+                            fontSize: '13px'
                         }}
                     >
                         <i className={`fas fa-sync-alt ${loadingRooms ? 'fa-spin' : ''}`}></i>
@@ -348,36 +349,37 @@ export default function ChatLayout() {
                 </div>
 
                 {/* Search Bar */}
-                <div style={{ padding: '12px 16px', borderBottom: '1px solid rgba(30, 23, 96, 0.06)' }}>
+                <div style={{ padding: '12px 16px', borderBottom: '1px solid rgba(12, 39, 71, 0.06)' }}>
                     <div style={{
                         display: 'flex',
                         alignItems: 'center',
                         gap: '8px',
                         backgroundColor: '#ffffff',
-                        border: '1px solid rgba(30, 23, 96, 0.15)',
-                        borderRadius: '10px',
+                        border: '1px solid rgba(12, 39, 71, 0.15)',
+                        borderRadius: '6px',
                         padding: '6px 12px'
                     }}>
-                        <i className="fas fa-search" style={{ color: '#888', fontSize: '12px' }}></i>
+                        <i className="fas fa-search" style={{ color: 'var(--text-muted)', fontSize: '13px' }}></i>
                         <input
                             type="text"
-                            placeholder="Filter channels..."
+                            placeholder="Filter channels"
+                            aria-label="Filter channels"
                             value={searchRoom}
                             onChange={e => setSearchRoom(e.target.value)}
                             style={{
                                 border: 'none',
                                 outline: 'none',
                                 width: '100%',
-                                fontSize: '13px',
+                                fontSize: '14px',
                                 background: 'transparent',
-                                color: '#1E1760'
+                                color: 'var(--indigo-900)'
                             }}
                         />
                         {searchRoom && (
                             <button
                                 type="button"
                                 onClick={() => setSearchRoom('')}
-                                style={{ border: 'none', background: 'none', color: '#999', cursor: 'pointer', padding: 0 }}
+                                style={{ border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 0 }}
                             >
                                 <i className="fas fa-times-circle"></i>
                             </button>
@@ -388,15 +390,15 @@ export default function ChatLayout() {
                 {/* Rooms List */}
                 <div style={{ flex: 1, overflowY: 'auto', padding: '8px' }}>
                     {loadingRooms ? (
-                        <div style={{ padding: '24px', textAlign: 'center', color: '#6B6787', fontSize: '13px' }}>
-                            <i className="fas fa-circle-notch fa-spin" style={{ marginRight: '8px', color: '#8B1A3D' }}></i>
+                        <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '14px' }}>
+                            <i className="fas fa-circle-notch fa-spin" style={{ marginRight: '8px', color: 'var(--maroon-700)' }}></i>
                             Loading channels...
                         </div>
                     ) : filteredRooms.length === 0 ? (
-                        <div style={{ padding: '32px 16px', textAlign: 'center', color: '#6B6787' }}>
+                        <div style={{ padding: '32px 16px', textAlign: 'center', color: 'var(--text-muted)' }}>
                             <i className="fas fa-comment-slash" style={{ fontSize: '24px', marginBottom: '8px', opacity: 0.5 }}></i>
-                            <div style={{ fontSize: '13px', fontWeight: 600 }}>No channels found</div>
-                            <div style={{ fontSize: '11px', marginTop: '4px' }}>Try a different search or contact admin.</div>
+                            <div style={{ fontSize: '14px', fontWeight: 600 }}>No channels found</div>
+                            <div style={{ fontSize: '13px', marginTop: '4px' }}>Try a different search or contact admin.</div>
                         </div>
                     ) : (
                         filteredRooms.map(room => {
@@ -405,18 +407,22 @@ export default function ChatLayout() {
                             const iconClass = getRoomIcon(room);
 
                             return (
-                                <div
+                                <button
+                                    type="button"
                                     key={room._id}
+                                    aria-current={isSelected ? 'true' : undefined}
                                     onClick={() => {
                                         setActiveRoom(room);
                                         setMobileRoomsOpen(false);
                                     }}
                                     style={{
                                         display: 'flex',
+                                        width: '100%',
+                                        textAlign: 'left',
                                         alignItems: 'center',
                                         gap: '12px',
                                         padding: '12px 14px',
-                                        borderRadius: '10px',
+                                        borderRadius: '6px',
                                         cursor: 'pointer',
                                         marginBottom: '4px',
                                         backgroundColor: isSelected ? 'rgba(139, 26, 61, 0.08)' : 'transparent',
@@ -424,7 +430,7 @@ export default function ChatLayout() {
                                         transition: 'all 0.15s ease'
                                     }}
                                     onMouseEnter={e => {
-                                        if (!isSelected) e.currentTarget.style.backgroundColor = 'rgba(30, 23, 96, 0.04)';
+                                        if (!isSelected) e.currentTarget.style.backgroundColor = 'rgba(12, 39, 71, 0.04)';
                                     }}
                                     onMouseLeave={e => {
                                         if (!isSelected) e.currentTarget.style.backgroundColor = 'transparent';
@@ -433,13 +439,13 @@ export default function ChatLayout() {
                                     <div style={{
                                         width: '36px',
                                         height: '36px',
-                                        borderRadius: '10px',
-                                        backgroundColor: isSelected ? '#8B1A3D' : '#E8E6FA',
-                                        color: isSelected ? '#ffffff' : '#2B2185',
+                                        borderRadius: '6px',
+                                        backgroundColor: isSelected ? 'var(--maroon-700)' : 'var(--line)',
+                                        color: isSelected ? '#ffffff' : 'var(--indigo-800)',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
-                                        fontSize: '14px',
+                                        fontSize: '15px',
                                         flexShrink: 0
                                     }}>
                                         <i className={`fas ${iconClass}`}></i>
@@ -447,8 +453,8 @@ export default function ChatLayout() {
                                     <div style={{ flex: 1, minWidth: 0 }}>
                                         <div style={{
                                             fontWeight: isSelected ? 700 : 600,
-                                            fontSize: '13.5px',
-                                            color: isSelected ? '#8B1A3D' : '#1E1760',
+                                            fontSize: '15px',
+                                            color: isSelected ? 'var(--maroon-700)' : 'var(--indigo-900)',
                                             whiteSpace: 'nowrap',
                                             overflow: 'hidden',
                                             textOverflow: 'ellipsis'
@@ -456,8 +462,8 @@ export default function ChatLayout() {
                                             # {room.name}
                                         </div>
                                         <div style={{
-                                            fontSize: '11px',
-                                            color: '#6B6787',
+                                            fontSize: '13px',
+                                            color: 'var(--text-muted)',
                                             whiteSpace: 'nowrap',
                                             overflow: 'hidden',
                                             textOverflow: 'ellipsis',
@@ -471,10 +477,10 @@ export default function ChatLayout() {
                                             width: '6px',
                                             height: '6px',
                                             borderRadius: '50%',
-                                            backgroundColor: '#8B1A3D'
+                                            backgroundColor: 'var(--maroon-700)'
                                         }}></div>
                                     )}
-                                </div>
+                                </button>
                             );
                         })
                     )}
@@ -483,7 +489,7 @@ export default function ChatLayout() {
                 {/* User Current Session info */}
                 <div style={{
                     padding: '12px 16px',
-                    borderTop: '1px solid rgba(30, 23, 96, 0.08)',
+                    borderTop: '1px solid rgba(12, 39, 71, 0.08)',
                     backgroundColor: '#ffffff',
                     display: 'flex',
                     alignItems: 'center',
@@ -493,21 +499,21 @@ export default function ChatLayout() {
                         width: '32px',
                         height: '32px',
                         borderRadius: '50%',
-                        backgroundColor: '#1E1760',
+                        backgroundColor: 'var(--indigo-900)',
                         color: '#ffffff',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         fontWeight: 700,
-                        fontSize: '13px'
+                        fontSize: '14px'
                     }}>
                         {(user?.name || 'U').charAt(0).toUpperCase()}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: '13px', fontWeight: 600, color: '#1E1760', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--indigo-900)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             {user?.name || 'Authorized Member'}
                         </div>
-                        <div style={{ fontSize: '11px', color: '#6B6787', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        <div style={{ fontSize: '13px', color: 'var(--text-muted)', textTransform: 'capitalize' }}>
                             {user?.role || 'Guest'}
                         </div>
                     </div>
@@ -516,12 +522,12 @@ export default function ChatLayout() {
                             width: '8px',
                             height: '8px',
                             borderRadius: '50%',
-                            backgroundColor: socketConnected ? '#10B981' : '#F59E0B',
+                            backgroundColor: socketConnected ? 'var(--indigo-800)' : 'var(--warn-700)',
                             display: 'inline-block'
                         }}></span>
                         <span style={{
-                            fontSize: '11px',
-                            color: socketConnected ? '#10B981' : '#B45309',
+                            fontSize: '13px',
+                            color: socketConnected ? 'var(--indigo-800)' : 'var(--warn-700)',
                             fontWeight: 600
                         }}>
                             {socketConnected ? 'Live' : 'Standard'}
@@ -531,7 +537,7 @@ export default function ChatLayout() {
             </div>
 
             {/* RIGHT SIDE: ACTIVE CHANNEL CHAT AREA */}
-            <div style={{
+            <div className="soet-chat__feed" style={{
                 flex: 1,
                 display: 'flex',
                 flexDirection: 'column',
@@ -543,47 +549,31 @@ export default function ChatLayout() {
                         {/* Channel Header */}
                         <div style={{
                             padding: '16px 24px',
-                            borderBottom: '1px solid rgba(30, 23, 96, 0.08)',
+                            borderBottom: '1px solid rgba(12, 39, 71, 0.08)',
                             backgroundColor: '#ffffff',
                             display: 'flex',
                             alignItems: 'center',
-                            justifyContent: 'space-between',
                             gap: '16px',
                             flexWrap: 'wrap'
                         }}>
+                            <button type="button" className="soet-chat__back soet-btn soet-btn-secondary soet-btn-sm" onClick={() => setMobileRoomsOpen(true)}>All channels</button>
                             <div>
                                 <h3 style={{
                                     margin: 0,
                                     fontSize: '1.15rem',
                                     fontWeight: 800,
-                                    color: '#1E1760',
+                                    color: 'var(--indigo-900)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     gap: '8px'
                                 }}>
-                                    <span style={{ color: '#8B1A3D' }}>#</span> {activeRoom.name}
+                                    <span style={{ color: 'var(--maroon-700)' }}>#</span> {activeRoom.name}
                                 </h3>
-                                <div style={{ fontSize: '12px', color: '#6B6787', marginTop: '2px' }}>
-                                    {getRoomCategory(activeRoom)} • Real-time discussion for verified institutional members
+                                <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                                    {getRoomCategory(activeRoom)} • Verified members only
                                 </div>
                             </div>
 
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                <span style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '6px',
-                                    padding: '4px 10px',
-                                    borderRadius: '999px',
-                                    backgroundColor: '#E8E6FA',
-                                    color: '#1E1760',
-                                    fontSize: '12px',
-                                    fontWeight: 600
-                                }}>
-                                    <i className="fas fa-lock" style={{ fontSize: '10px' }}></i>
-                                    Encrypted Portal Channel
-                                </span>
-                            </div>
                         </div>
 
                         {/* Message Feed */}
@@ -594,21 +584,21 @@ export default function ChatLayout() {
                             display: 'flex',
                             flexDirection: 'column',
                             gap: '16px',
-                            backgroundColor: '#FCFBFE'
+                            backgroundColor: 'var(--cream-50)'
                         }}>
                             {loadingMessages ? (
-                                <div style={{ margin: 'auto', textAlign: 'center', color: '#6B6787' }}>
-                                    <i className="fas fa-circle-notch fa-spin" style={{ fontSize: '24px', color: '#8B1A3D', marginBottom: '8px' }}></i>
+                                <div style={{ margin: 'auto', textAlign: 'center', color: 'var(--text-muted)' }}>
+                                    <i className="fas fa-circle-notch fa-spin" style={{ fontSize: '24px', color: 'var(--maroon-700)', marginBottom: '8px' }}></i>
                                     <div>Loading message stream...</div>
                                 </div>
                             ) : messages.length === 0 ? (
-                                <div style={{ margin: 'auto', textAlign: 'center', color: '#6B6787', maxWidth: '360px' }}>
+                                <div style={{ margin: 'auto', textAlign: 'center', color: 'var(--text-muted)', maxWidth: '360px' }}>
                                     <div style={{
                                         width: '64px',
                                         height: '64px',
                                         borderRadius: '50%',
-                                        backgroundColor: '#E8E6FA',
-                                        color: '#2B2185',
+                                        backgroundColor: 'var(--line)',
+                                        color: 'var(--indigo-800)',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
@@ -617,10 +607,10 @@ export default function ChatLayout() {
                                     }}>
                                         <i className="fas fa-comment-dots"></i>
                                     </div>
-                                    <h4 style={{ margin: '0 0 6px 0', color: '#1E1760', fontSize: '1rem', fontWeight: 700 }}>
+                                    <h4 style={{ margin: '0 0 6px 0', color: 'var(--indigo-900)', fontSize: '1rem', fontWeight: 700 }}>
                                         No messages in #{activeRoom.name} yet
                                     </h4>
-                                    <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.5 }}>
+                                    <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.5 }}>
                                         Be the first to start the discussion! Send an update, question, or document attachment below.
                                     </p>
                                 </div>
@@ -649,23 +639,23 @@ export default function ChatLayout() {
                                                 marginBottom: '4px',
                                                 justifyContent: isMine ? 'flex-end' : 'flex-start'
                                             }}>
-                                                <span style={{ fontSize: '12px', fontWeight: 700, color: '#1E1760' }}>
+                                                <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--indigo-900)' }}>
                                                     {isMine ? 'You' : (msg.sender?.name || 'Portal Member')}
                                                 </span>
                                                 {msg.sender?.role && (
                                                     <span style={{
-                                                        fontSize: '10px',
+                                                        fontSize: '12px',
                                                         fontWeight: 700,
                                                         padding: '1px 6px',
                                                         borderRadius: '4px',
                                                         backgroundColor: roleBadge.bg,
                                                         color: roleBadge.color,
-                                                        textTransform: 'uppercase'
+                                                        textTransform: 'capitalize'
                                                     }}>
                                                         {roleBadge.label}
                                                     </span>
                                                 )}
-                                                <span style={{ fontSize: '11px', color: '#888' }}>
+                                                <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                                                     {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                                 </span>
                                             </div>
@@ -674,26 +664,26 @@ export default function ChatLayout() {
                                             <div style={{
                                                 padding: '12px 16px',
                                                 backgroundColor: msg.deleted
-                                                    ? '#F1F0F5'
-                                                    : (isMine ? '#1E1760' : '#ffffff'),
+                                                    ? 'var(--line)'
+                                                    : (isMine ? 'var(--indigo-900)' : '#ffffff'),
                                                 color: msg.deleted
-                                                    ? '#888'
-                                                    : (isMine ? '#ffffff' : '#1E1760'),
-                                                borderRadius: '16px',
+                                                    ? 'var(--text-muted)'
+                                                    : (isMine ? '#ffffff' : 'var(--indigo-900)'),
+                                                borderRadius: '6px',
                                                 borderTopRightRadius: isMine ? '4px' : '16px',
                                                 borderTopLeftRadius: !isMine ? '4px' : '16px',
                                                 border: msg.deleted
-                                                    ? '1px dashed #ccc'
-                                                    : (isMine ? 'none' : '1px solid rgba(30, 23, 96, 0.1)'),
+                                                    ? '1px dashed var(--line-strong)'
+                                                    : (isMine ? 'none' : '1px solid rgba(12, 39, 71, 0.1)'),
                                                 boxShadow: isMine
-                                                    ? '0 4px 12px rgba(30, 23, 96, 0.15)'
+                                                    ? '0 4px 12px rgba(12, 39, 71, 0.15)'
                                                     : '0 2px 8px rgba(0, 0, 0, 0.04)',
                                                 wordBreak: 'break-word',
-                                                fontSize: '14px',
+                                                fontSize: '15px',
                                                 lineHeight: 1.5
                                             }}>
                                                 {msg.deleted ? (
-                                                    <span style={{ fontStyle: 'italic', fontSize: '13px' }}>
+                                                    <span style={{ fontStyle: 'italic', fontSize: '14px' }}>
                                                         <i className="fas fa-ban" style={{ marginRight: '6px' }}></i>
                                                         This message was deleted
                                                     </span>
@@ -710,7 +700,7 @@ export default function ChatLayout() {
                                                                         href={msg.attachment.startsWith('http') ? msg.attachment : msg.attachment}
                                                                         target="_blank"
                                                                         rel="noreferrer"
-                                                                        style={{ display: 'block', borderRadius: '8px', overflow: 'hidden' }}
+                                                                        style={{ display: 'block', borderRadius: '6px', overflow: 'hidden' }}
                                                                     >
                                                                         <img
                                                                             src={msg.attachment.startsWith('http') ? msg.attachment : msg.attachment}
@@ -719,7 +709,7 @@ export default function ChatLayout() {
                                                                                 maxWidth: '280px',
                                                                                 maxHeight: '200px',
                                                                                 objectFit: 'cover',
-                                                                                borderRadius: '8px',
+                                                                                borderRadius: '6px',
                                                                                 border: '1px solid rgba(0,0,0,0.1)'
                                                                             }}
                                                                         />
@@ -735,10 +725,10 @@ export default function ChatLayout() {
                                                                             gap: '8px',
                                                                             padding: '8px 12px',
                                                                             backgroundColor: isMine ? 'rgba(255,255,255,0.15)' : '#F4F2FA',
-                                                                            borderRadius: '8px',
-                                                                            color: isMine ? '#ffffff' : '#2B2185',
+                                                                            borderRadius: '6px',
+                                                                            color: isMine ? '#ffffff' : 'var(--indigo-800)',
                                                                             textDecoration: 'none',
-                                                                            fontSize: '13px',
+                                                                            fontSize: '14px',
                                                                             fontWeight: 600
                                                                         }}
                                                                     >
@@ -766,15 +756,13 @@ export default function ChatLayout() {
                                                         style={{
                                                             background: 'none',
                                                             border: 'none',
-                                                            color: '#E11D48',
+                                                            color: 'var(--maroon-700)',
                                                             cursor: 'pointer',
-                                                            fontSize: '11px',
+                                                            fontSize: '13px',
                                                             padding: '2px 6px',
-                                                            opacity: 0.7,
+                                                            opacity: 1,
                                                             transition: 'opacity 0.2s'
                                                         }}
-                                                        onMouseEnter={e => e.currentTarget.style.opacity = '1'}
-                                                        onMouseLeave={e => e.currentTarget.style.opacity = '0.7'}
                                                     >
                                                         <i className="fas fa-trash-alt" style={{ marginRight: '4px' }}></i>
                                                         Delete
@@ -792,13 +780,13 @@ export default function ChatLayout() {
                         {file && (
                             <div style={{
                                 padding: '8px 20px',
-                                backgroundColor: '#FFFBEB',
-                                borderTop: '1px solid #FDE68A',
+                                backgroundColor: 'var(--warn-100)',
+                                borderTop: '1px solid var(--warn-100)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
-                                fontSize: '13px',
-                                color: '#92400E'
+                                fontSize: '14px',
+                                color: 'var(--warn-700)'
                             }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                     <i className="fas fa-paperclip"></i>
@@ -813,7 +801,7 @@ export default function ChatLayout() {
                                     style={{
                                         border: 'none',
                                         background: 'none',
-                                        color: '#B45309',
+                                        color: 'var(--warn-700)',
                                         cursor: 'pointer',
                                         fontWeight: 700
                                     }}
@@ -828,7 +816,7 @@ export default function ChatLayout() {
                             onSubmit={handleSend}
                             style={{
                                 padding: '16px 20px',
-                                borderTop: '1px solid rgba(30, 23, 96, 0.08)',
+                                borderTop: '1px solid rgba(12, 39, 71, 0.08)',
                                 backgroundColor: '#ffffff',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -840,20 +828,20 @@ export default function ChatLayout() {
                                 type="file"
                                 ref={fileInputRef}
                                 onChange={e => setFile(e.target.files[0] || null)}
-                                style={{ display: 'none' }}
+                                className="soet-file"
+                                aria-label="Attach a file"
                                 id="chat-file-input"
                             />
                             <label
                                 htmlFor="chat-file-input"
                                 title="Attach file or image"
-                                aria-label="Attach file or image"
                                 style={{
                                     width: '42px',
                                     height: '42px',
-                                    borderRadius: '12px',
-                                    border: '1px solid rgba(30, 23, 96, 0.15)',
-                                    backgroundColor: file ? '#8B1A3D' : '#F8F7FC',
-                                    color: file ? '#ffffff' : '#1E1760',
+                                    borderRadius: '6px',
+                                    border: '1px solid rgba(12, 39, 71, 0.15)',
+                                    backgroundColor: file ? 'var(--maroon-700)' : 'var(--cream-50)',
+                                    color: file ? '#ffffff' : 'var(--indigo-900)',
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -876,16 +864,16 @@ export default function ChatLayout() {
                                     style={{
                                         width: '100%',
                                         padding: '12px 18px',
-                                        borderRadius: '12px',
-                                        border: '1.5px solid rgba(30, 23, 96, 0.18)',
-                                        fontSize: '14px',
+                                        borderRadius: '6px',
+                                        border: '1.5px solid rgba(12, 39, 71, 0.18)',
+                                        fontSize: '15px',
                                         outline: 'none',
                                         boxSizing: 'border-box',
-                                        color: '#1E1760',
+                                        color: 'var(--indigo-900)',
                                         transition: 'border-color 0.2s ease'
                                     }}
-                                    onFocus={e => e.target.style.borderColor = '#8B1A3D'}
-                                    onBlur={e => e.target.style.borderColor = 'rgba(30, 23, 96, 0.18)'}
+                                    onFocus={e => e.target.style.borderColor = 'var(--maroon-700)'}
+                                    onBlur={e => e.target.style.borderColor = 'rgba(12, 39, 71, 0.18)'}
                                 />
                             </div>
 
@@ -896,19 +884,19 @@ export default function ChatLayout() {
                                 style={{
                                     height: '44px',
                                     padding: '0 20px',
-                                    borderRadius: '12px',
-                                    backgroundColor: '#8B1A3D',
+                                    borderRadius: '6px',
+                                    backgroundColor: 'var(--maroon-700)',
                                     color: '#ffffff',
                                     border: 'none',
                                     fontWeight: 700,
-                                    fontSize: '14px',
+                                    fontSize: '15px',
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: '8px',
                                     cursor: (isSending || (!text.trim() && !file)) ? 'not-allowed' : 'pointer',
                                     opacity: (isSending || (!text.trim() && !file)) ? 0.6 : 1,
                                     flexShrink: 0,
-                                    boxShadow: '0 4px 12px rgba(139, 26, 61, 0.25)',
+                                    boxShadow: 'none',
                                     transition: 'all 0.2s ease'
                                 }}
                             >
@@ -917,7 +905,7 @@ export default function ChatLayout() {
                                 ) : (
                                     <>
                                         <span>Send</span>
-                                        <i className="fas fa-paper-plane" style={{ fontSize: '12px' }}></i>
+                                        <i className="fas fa-paper-plane" style={{ fontSize: '13px' }}></i>
                                     </>
                                 )}
                             </button>
@@ -930,15 +918,15 @@ export default function ChatLayout() {
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#6B6787',
+                        color: 'var(--text-muted)',
                         padding: '40px'
                     }}>
                         <div style={{
                             width: '80px',
                             height: '80px',
                             borderRadius: '50%',
-                            backgroundColor: '#E8E6FA',
-                            color: '#2B2185',
+                            backgroundColor: 'var(--line)',
+                            color: 'var(--indigo-800)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -947,8 +935,8 @@ export default function ChatLayout() {
                         }}>
                             <i className="fas fa-comments"></i>
                         </div>
-                        <h3 style={{ margin: '0 0 8px 0', color: '#1E1760', fontSize: '1.25rem' }}>Select a Channel</h3>
-                        <p style={{ margin: 0, fontSize: '14px', maxWidth: '360px', textAlign: 'center' }}>
+                        <h3 style={{ margin: '0 0 8px 0', color: 'var(--indigo-900)', fontSize: '1.25rem' }}>Select a Channel</h3>
+                        <p style={{ margin: 0, fontSize: '15px', maxWidth: '360px', textAlign: 'center' }}>
                             Choose any departmental, faculty, or campus channel from the sidebar to view conversations.
                         </p>
                     </div>

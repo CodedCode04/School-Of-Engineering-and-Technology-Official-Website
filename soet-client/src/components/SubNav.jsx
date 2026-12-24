@@ -1,100 +1,50 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
-/**
- * Reusable SubNav component:
- * - Sticky chip bar positioned right below the sticky main navbar
- * - Smooth-scrolls to target sections
- * - IntersectionObserver scroll-spy highlights the currently viewed section
- * - Horizontally scrollable on mobile devices with smooth behavior
- */
-export default function SubNav({
-    items = [],
-    ariaLabel = 'In-page navigation',
-    className = ''
-}) {
+/** Sticky in-page navigation that tracks the section being read. */
+export default function SubNav({ items = [], ariaLabel = 'On this page' }) {
     const [activeId, setActiveId] = useState(items[0]?.id || '');
-    const navRef = useRef(null);
-    const isManualClick = useRef(false);
+    const listRef = useRef(null);
 
     useEffect(() => {
-        if (!items || items.length === 0) return;
+        const sections = items.map(({ id }) => document.getElementById(id)).filter(Boolean);
+        if (!sections.length) return undefined;
 
-        const handleIntersection = (entries) => {
-            if (isManualClick.current) return;
-
-            // Find visible sections sorted by intersection ratio and position
-            const intersectingEntries = entries.filter((entry) => entry.isIntersecting);
-            if (intersectingEntries.length > 0) {
-                // Pick the one closest to top or highest intersection ratio
-                const topMost = intersectingEntries.reduce((prev, curr) => {
-                    return curr.intersectionRatio > prev.intersectionRatio ? curr : prev;
-                });
-                if (topMost && topMost.target && topMost.target.id) {
-                    setActiveId(topMost.target.id);
-                }
+        // The current section is the last one whose top has passed under the bar.
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            const line = 190;
+            let current = sections[0].id;
+            for (const el of sections) {
+                if (el.getBoundingClientRect().top <= line) current = el.id;
             }
+            setActiveId(current);
         };
-
-        const observerOptions = {
-            root: null,
-            rootMargin: '-100px 0px -40% 0px',
-            threshold: [0, 0.2, 0.5, 0.8]
-        };
-
-        const observer = new IntersectionObserver(handleIntersection, observerOptions);
-
-        items.forEach((item) => {
-            const el = document.getElementById(item.id);
-            if (el) observer.observe(el);
-        });
-
+        const onScroll = () => { frame ||= requestAnimationFrame(update); };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
         return () => {
-            observer.disconnect();
+            window.removeEventListener('scroll', onScroll);
+            cancelAnimationFrame(frame);
         };
     }, [items]);
 
-    const scrollToSection = (e, id) => {
-        e.preventDefault();
-        const targetEl = document.getElementById(id);
-        if (targetEl) {
-            isManualClick.current = true;
-            setActiveId(id);
-
-            // Scroll the target element into view
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-            // Allow observer to resume after scroll finishes
-            setTimeout(() => {
-                isManualClick.current = false;
-            }, 800);
-        }
-    };
+    // Keep the active link visible when the bar itself scrolls sideways.
+    useEffect(() => {
+        const list = listRef.current;
+        const link = list?.querySelector('[aria-current]');
+        if (link) list.scrollTo({ left: link.offsetLeft - list.clientWidth / 2 + link.clientWidth / 2, behavior: 'smooth' });
+    }, [activeId]);
 
     return (
-        <aside className={`subnav-sticky-wrapper ${className}`.trim()} aria-label={ariaLabel}>
-            <div className="container subnav-container">
-                <nav className="subnav-chip-bar" role="navigation" ref={navRef}>
-                    <ul className="subnav-chip-list" role="tablist">
-                        {items.map((item) => {
-                            const isActive = activeId === item.id;
-                            return (
-                                <li key={item.id} role="presentation" className="subnav-chip-item">
-                                    <a
-                                        href={`#${item.id}`}
-                                        role="tab"
-                                        aria-selected={isActive}
-                                        className={`subnav-chip-btn ${isActive ? 'active' : ''}`}
-                                        onClick={(e) => scrollToSection(e, item.id)}
-                                    >
-                                        {item.icon && <i className={`${item.icon} subnav-icon`} aria-hidden="true" />}
-                                        <span className="subnav-label">{item.label}</span>
-                                    </a>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </nav>
-            </div>
-        </aside>
+        <nav className="so-subnav" aria-label={ariaLabel}>
+            <ul className="so-wrap" ref={listRef}>
+                {items.map(({ id, label }) => (
+                    <li key={id}>
+                        <a href={`#${id}`} aria-current={activeId === id ? 'location' : undefined}>{label}</a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
     );
 }

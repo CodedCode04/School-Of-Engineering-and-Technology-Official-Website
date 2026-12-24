@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
@@ -8,46 +8,50 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
 
 import Home from './pages/Home';
-import About from './pages/About';
-import Academics from './pages/Academics';
-import Activities from './pages/Activities';
-import PlacementCell from './pages/PlacementCell';
-import Announcements from './pages/Announcements';
-import Contact from './pages/Contact';
-import Facilities from './pages/Facilities';
-import Syllabus from './pages/Syllabus';
-import NotFound from './pages/NotFound';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsConditions from './pages/TermsConditions';
-import RefundPaymentPolicy from './pages/RefundPaymentPolicy';
-import Sitemap from './pages/Sitemap';
+const About = lazy(() => import('./pages/About'));
+const Academics = lazy(() => import('./pages/Academics'));
+const Activities = lazy(() => import('./pages/Activities'));
+const PlacementCell = lazy(() => import('./pages/PlacementCell'));
+const Announcements = lazy(() => import('./pages/Announcements'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Facilities = lazy(() => import('./pages/Facilities'));
+const Syllabus = lazy(() => import('./pages/Syllabus'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const Unauthorized = lazy(() => import('./pages/Unauthorized'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsConditions = lazy(() => import('./pages/TermsConditions'));
+const RefundPaymentPolicy = lazy(() => import('./pages/RefundPaymentPolicy'));
+const Sitemap = lazy(() => import('./pages/Sitemap'));
 
-import Login from './pages/Login';
-import Register from './pages/Register';
-import AwaitingApproval from './pages/AwaitingApproval';
-import ProfileCompletion from './pages/ProfileCompletion';
-import VerificationPending from './pages/VerificationPending';
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const AwaitingApproval = lazy(() => import('./pages/AwaitingApproval'));
+const ProfileCompletion = lazy(() => import('./pages/ProfileCompletion'));
+const VerificationPending = lazy(() => import('./pages/VerificationPending'));
 
-import AdminDashboard from './pages/AdminDashboard';
-import HodDashboard from './pages/HodDashboard';
-import TeacherDashboard from './pages/TeacherDashboard';
-import StudentDashboard from './pages/StudentDashboard';
-import StudentDocs from './pages/StudentDocs';
-import StudentPortfolio from './pages/StudentPortfolio';
-import TpoDashboard from './pages/TpoDashboard';
-import AlumniDashboard from './pages/AlumniDashboard';
-import AlumniProfileCompletion from './pages/AlumniProfileCompletion';
-import AlumniDirectory from './pages/AlumniDirectory';
-import JobReferrals from './pages/JobReferrals';
-import MentorshipRequests from './pages/MentorshipRequests';
-import SuccessStories from './pages/SuccessStories';
-import ManageAnnouncements from './pages/ManageAnnouncements';
-import ManageSyllabus from './pages/ManageSyllabus';
-import AuditLog from './pages/AuditLog';
-import NotificationsPage from './pages/NotificationsPage';
-import SendNotificationPage from './pages/SendNotificationPage';
-import ChatPage from './pages/ChatPage';
-import ChatModeration from './pages/ChatModeration';
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const HodDashboard = lazy(() => import('./pages/HodDashboard'));
+const TeacherDashboard = lazy(() => import('./pages/TeacherDashboard'));
+const StudentDashboard = lazy(() => import('./pages/StudentDashboard'));
+const StudentDocs = lazy(() => import('./pages/StudentDocs'));
+const StudentPortfolio = lazy(() => import('./pages/StudentPortfolio'));
+const TpoDashboard = lazy(() => import('./pages/TpoDashboard'));
+const AlumniDashboard = lazy(() => import('./pages/AlumniDashboard'));
+const Departments = lazy(() => import('./pages/Departments'));
+const Department = lazy(() => import('./pages/Department'));
+const Admissions = lazy(() => import('./pages/Admissions'));
+const AlumniProfileCompletion = lazy(() => import('./pages/AlumniProfileCompletion'));
+const AlumniDirectory = lazy(() => import('./pages/AlumniDirectory'));
+const JobReferrals = lazy(() => import('./pages/JobReferrals'));
+const MentorshipRequests = lazy(() => import('./pages/MentorshipRequests'));
+const SuccessStories = lazy(() => import('./pages/SuccessStories'));
+const ManageAnnouncements = lazy(() => import('./pages/ManageAnnouncements'));
+const ManageSyllabus = lazy(() => import('./pages/ManageSyllabus'));
+const AuditLog = lazy(() => import('./pages/AuditLog'));
+const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
+const SendNotificationPage = lazy(() => import('./pages/SendNotificationPage'));
+const ChatPage = lazy(() => import('./pages/ChatPage'));
+const ChatModeration = lazy(() => import('./pages/ChatModeration'));
 
 export default function App() {
   return (
@@ -55,6 +59,7 @@ export default function App() {
       <AuthProvider>
         <NotificationProvider>
           <Toaster position="top-right" />
+          <Suspense fallback={<div className="loading-spinner" role="status">Loading...</div>}>
           <Routes>
           {/* Public Routes with Layout */}
           <Route element={<Layout />}>
@@ -64,8 +69,9 @@ export default function App() {
             <Route path="/academics" element={<Academics />} />
             <Route path="/programs" element={<Academics />} />
             <Route path="/courses" element={<Academics />} />
-            <Route path="/admissions" element={<Academics />} />
-            <Route path="/departments" element={<Academics />} />
+            <Route path="/admissions" element={<Admissions />} />
+            <Route path="/departments" element={<Departments />} />
+            <Route path="/departments/:slug" element={<Department />} />
             <Route path="/activities" element={<Activities />} />
             <Route path="/placement-cell" element={<PlacementCell />} />
             <Route path="/announcements" element={<Announcements />} />
@@ -76,6 +82,7 @@ export default function App() {
             <Route path="/terms-and-conditions" element={<TermsConditions />} />
             <Route path="/refund-and-payment-policy" element={<RefundPaymentPolicy />} />
             <Route path="/sitemap" element={<Sitemap />} />
+            <Route path="/unauthorized" element={<Unauthorized />} />
             <Route path="*" element={<NotFound />} />
           </Route>
 
@@ -112,7 +119,7 @@ export default function App() {
           <Route path="/alumni-directory" element={<ProtectedRoute allowedRoles={['admin', 'hod', 'tpo', 'student', 'alumni']}><AlumniDirectory /></ProtectedRoute>} />
           <Route path="/job-referrals" element={<ProtectedRoute allowedRoles={['admin', 'hod', 'student', 'tpo', 'alumni']}><JobReferrals /></ProtectedRoute>} />
           <Route path="/mentorship-requests" element={<ProtectedRoute allowedRoles={['student', 'alumni']}><MentorshipRequests /></ProtectedRoute>} />
-          <Route path="/success-stories" element={<Layout><SuccessStories /></Layout>} />
+          <Route path="/success-stories" element={<Layout><SuccessStories standalone /></Layout>} />
 
           {/* Dev-only UI Kit Showcase */}
           {import.meta.env.DEV && (
@@ -131,6 +138,7 @@ export default function App() {
           <Route path="/pages/about.html" element={<Navigate to="/about" replace />} />
           <Route path="/about.html" element={<Navigate to="/about" replace />} />
         </Routes>
+          </Suspense>
         </NotificationProvider>
       </AuthProvider>
     </BrowserRouter>

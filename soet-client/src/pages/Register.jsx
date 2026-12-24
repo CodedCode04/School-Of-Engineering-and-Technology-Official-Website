@@ -177,7 +177,7 @@ export default function Register() {
                     {import.meta.env.VITE_GOOGLE_CLIENT_ID && (
                         <div className="soet-auth-divider" role="separator">
                             <div className="soet-auth-divider-line"></div>
-                            <span className="soet-auth-divider-text">OR REGISTER WITH EMAIL</span>
+                            <span className="soet-auth-divider-text">or use your email</span>
                             <div className="soet-auth-divider-line"></div>
                         </div>
                     )}
@@ -185,7 +185,7 @@ export default function Register() {
             )}
 
             <form onSubmit={handleSubmit} noValidate={false} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                <Field id="reg-name" label="Full Name" required>
+                <Field id="reg-name" label="Full name" required>
                     <Input 
                         id="reg-name"
                         type="text" 
@@ -220,12 +220,11 @@ export default function Register() {
                             onChange={e => setPassword(e.target.value)} 
                             required 
                             autoComplete="new-password"
-                            placeholder="Create account password"
                         />
                     </Field>
                 )}
 
-                <Field id="reg-branch" label="Branch / Specialization" required>
+                <Field id="reg-branch" label="Branch" required>
                     <Select 
                         id="reg-branch"
                         value={branch} 
@@ -237,7 +236,7 @@ export default function Register() {
                                 ? 'Loading branches...'
                                 : branchesError
                                     ? 'Branches unavailable'
-                                    : 'Select Branch / Program'
+                                    : 'Choose your branch'
                         }
                     >
                         {branchPrograms.map(prog => {
@@ -254,7 +253,7 @@ export default function Register() {
                         })}
                     </Select>
                     {branchesError && (
-                        <small role="alert" style={{ color: 'var(--maroon-600, #A3234B)' }}>
+                        <small role="alert" style={{ color: 'var(--maroon-600)' }}>
                             {branchesError}
                         </small>
                     )}
@@ -265,26 +264,22 @@ export default function Register() {
                         type="submit" 
                         variant="primary"
                         loading={isSubmitting}
-                        icon="fas fa-arrow-right"
-                        iconPosition="right"
                         style={{ width: '100%' }}
                     >
-                        {googleRegistration ? 'Complete Registration' : 'Register'}
+                        {googleRegistration ? 'Finish registration' : 'Create account'}
                     </Button>
                     
                     <div style={{ textAlign: 'center' }}>
                         <Link 
                             to="/login" 
                             style={{ 
-                                color: 'var(--indigo-800, #2B2185)', 
-                                textDecoration: 'none', 
-                                fontSize: '14px', 
+                                color: 'var(--indigo-800)', 
+                                textDecoration: 'underline', 
+                                fontSize: '15px', 
                                 fontWeight: '600'
                             }}
-                            onMouseEnter={e => e.currentTarget.style.textDecoration = 'underline'}
-                            onMouseLeave={e => e.currentTarget.style.textDecoration = 'none'}
                         >
-                            Already have an account? Login
+                            Already have an account? Log in
                         </Link>
                     </div>
                 </div>

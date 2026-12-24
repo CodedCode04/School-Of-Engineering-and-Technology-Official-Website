@@ -34,10 +34,10 @@ export default function StudentDocs() {
 
     if (loading) {
         return (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#FFFAF3' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--cream-50)' }}>
                 <div style={{ textAlign: 'center' }}>
-                    <i className="fas fa-circle-notch fa-spin fa-2x" style={{ color: '#1E1760', marginBottom: '12px' }} />
-                    <p style={{ margin: 0, fontWeight: 600, color: '#1E1760' }}>Loading Digital ID Card...</p>
+                    <i className="fas fa-circle-notch fa-spin fa-2x" style={{ color: 'var(--indigo-900)', marginBottom: '12px' }} />
+                    <p style={{ margin: 0, fontWeight: 600, color: 'var(--indigo-900)' }}>Loading Digital ID Card...</p>
                 </div>
             </div>
         );
@@ -59,25 +59,25 @@ export default function StudentDocs() {
                             alignItems: 'center',
                             gap: '7px',
                             padding: '8px 14px',
-                            background: '#10B981',
+                            background: 'var(--indigo-800)',
                             color: '#ffffff',
-                            borderRadius: '8px',
+                            borderRadius: '6px',
                             fontWeight: 600,
-                            fontSize: '13px',
+                            fontSize: '14px',
                             textDecoration: 'none',
-                            boxShadow: '0 2px 4px rgba(16, 185, 129, 0.25)',
+                            boxShadow: 'none',
                             transition: 'all 0.15s ease'
                         }}
                     >
                         <i className="fas fa-comments" />
                         <span>Chat Rooms</span>
                         <span style={{
-                            background: '#047857',
+                            background: 'var(--ok-700)',
                             color: '#fff',
-                            fontSize: '10px',
+                            fontSize: '12px',
                             padding: '2px 5px',
-                            borderRadius: '10px',
-                            textTransform: 'uppercase'
+                            borderRadius: '6px',
+                            textTransform: 'capitalize'
                         }}>Live</span>
                     </Link>
                 </div>
@@ -88,23 +88,23 @@ export default function StudentDocs() {
                 <div
                     style={{
                         background: '#ffffff',
-                        borderRadius: '16px',
-                        border: '1px solid #E8E6FA',
+                        borderRadius: '6px',
+                        border: '1px solid var(--line)',
                         padding: '32px',
                         marginBottom: '28px',
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.02)'
+                        boxShadow: 'none'
                     }}
                 >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #F3F4F6', paddingBottom: '16px', marginBottom: '24px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--line)', paddingBottom: '16px', marginBottom: '24px' }}>
                         <div>
-                            <h2 style={{ margin: '0 0 4px 0', fontSize: '20px', fontWeight: 800, color: '#1E1760' }}>
+                            <h2 style={{ margin: '0 0 4px 0', fontSize: '20px', fontWeight: 800, color: 'var(--indigo-900)' }}>
                                 Official Digital ID Card
                             </h2>
-                            <p style={{ margin: 0, fontSize: '13px', color: '#6B7280' }}>
+                            <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-muted)' }}>
                                 Verified institutional credential issued by School of Engineering &amp; Technology, Samrat Vikramaditya University, Ujjain.
                             </p>
                         </div>
-                        <span style={{ background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                        <span style={{ background: 'var(--ok-100)', color: 'var(--ok-700)', border: '1px solid var(--ok-100)', padding: '4px 12px', borderRadius: '6px', fontSize: '13px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                             <i className="fas fa-check-circle" /> Digitally Verified
                         </span>
                     </div>
@@ -118,19 +118,19 @@ export default function StudentDocs() {
                 <div
                     style={{
                         background: '#ffffff',
-                        borderRadius: '16px',
-                        border: '1px solid #E8E6FA',
+                        borderRadius: '6px',
+                        border: '1px solid var(--line)',
                         padding: '24px',
-                        boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
+                        boxShadow: 'none'
                     }}
                 >
-                    <h3 style={{ margin: '0 0 12px 0', fontSize: '16px', fontWeight: 700, color: '#1E1760' }}>
+                    <h3 style={{ margin: '0 0 12px 0', fontSize: '16px', fontWeight: 700, color: 'var(--indigo-900)' }}>
                         Academic Documents &amp; Certificates
                     </h3>
-                    <div style={{ background: '#F9FAFB', border: '1px dashed #D1D5DB', borderRadius: '12px', padding: '24px', textAlign: 'center', color: '#6B7280' }}>
-                        <i className="fas fa-folder-open fa-2x" style={{ color: '#9CA3AF', marginBottom: '8px', display: 'block' }} />
-                        <p style={{ margin: '0 0 4px 0', fontSize: '13px', fontWeight: 600 }}>No additional documents pending</p>
-                        <p style={{ margin: 0, fontSize: '12px', color: '#9CA3AF' }}>Semester grade cards and provisional degrees will appear here once published by the examination branch.</p>
+                    <div style={{ background: 'var(--cream-50)', border: '1px dashed var(--line-strong)', borderRadius: '6px', padding: '24px', textAlign: 'center', color: 'var(--text-muted)' }}>
+                        <i className="fas fa-folder-open fa-2x" style={{ color: 'var(--text-muted)', marginBottom: '8px', display: 'block' }} />
+                        <p style={{ margin: '0 0 4px 0', fontSize: '14px', fontWeight: 600 }}>No additional documents pending</p>
+                        <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>Semester grade cards and provisional degrees will appear here once published by the examination branch.</p>
                     </div>
                 </div>
             </div>

@@ -12,42 +12,48 @@
    Centralized color scheme and design tokens
    Easy to maintain and modify
    ======================================== */
+/* System fonts scaled to the web fonts' widths, so text does not re-wrap when they load. */
+@font-face { font-family: 'Serif fallback'; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 93%; }
+@font-face { font-family: 'Sans fallback'; src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular'); size-adjust: 93%; }
+
 :root {
     /* Indigo Scale */
-    --indigo-950: #14103A;
-    --indigo-900: #1E1760;
-    --indigo-800: #2B2185;
-    --indigo-600: #4A3FC0;
-    --indigo-100: #E8E6FA;
+    --ok-700: #0B6B48; --ok-100: #DFF3EA; --danger-700: #B3123C; --danger-100: #FBE4EA;
+    --warn-700: #8A5300; --warn-100: #FFF3D1; --line: #DCE1E8; --line-strong: #C3CBD6;
+    --indigo-950: #081A33;
+    --indigo-900: #0C2747;
+    --indigo-800: #123A68;
+    --indigo-600: #1D5FA8;
+    --indigo-100: #E4EDF7;
 
     /* Maroon Scale */
-    --maroon-900: #5E0F26;
-    --maroon-700: #8B1A3D;
-    --maroon-600: #A3234B;
-    --maroon-100: #F9E3E9;
+    --maroon-900: #62111D;
+    --maroon-700: #8A1C2B;
+    --maroon-600: #A32536;
+    --maroon-100: #F8E5E7;
 
-    /* Cream / Peach Scale */
-    --cream-50: #FFFAF3;
-    --cream-100: #FFF1DC;
-    --cream-200: #FDE3BC;
-    --cream-300: #F9D29A;
+    /* Limewash / Marigold Scale (names kept for the dashboards that use them) */
+    --cream-50: #F6F7F9;   /* limewash: page ground */
+    --cream-100: #EBEEF2;
+    --cream-200: #F7E8C3;  /* pale marigold: chips, highlights */
+    --cream-300: #E9B949;  /* marigold: the sun, active accents on dark */
 
     /* Typography Tokens */
-    --text-heading: #1E1760;
-    --text-body: #3F3B5C;
-    --text-muted: #6B6787;
+    --text-heading: #0C2747;
+    --text-body: #333F4F;
+    --text-muted: #566171;
     --text-light: #FFFFFF;
 
-    --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-heading: 'Source Serif 4', 'Serif fallback', 'Noto Sans Devanagari', Georgia, serif;
+    --font-body: 'Source Sans 3', 'Sans fallback', 'Noto Sans Devanagari', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Source Sans 3', -apple-system, 'Segoe UI', sans-serif;
 
     /* Geometry & Depth */
-    --radius-card: 12px;
+    --radius-card: 6px;
     --radius-pill: 999px;
-    --shadow-soft: 0 8px 24px rgba(30, 23, 96, 0.08);
-    --shadow-hover: 0 16px 32px rgba(30, 23, 96, 0.14);
-    --shadow-subtle: 0 4px 12px rgba(30, 23, 96, 0.05);
+    --shadow-soft: 0 8px 24px rgba(12, 39, 71, 0.08);
+    --shadow-hover: 0 16px 32px rgba(12, 39, 71, 0.14);
+    --shadow-subtle: 0 4px 12px rgba(12, 39, 71, 0.05);
 
     /* Dimensions */
     --container-max-width: 1280px;
@@ -205,7 +211,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .btn-shared:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 14px rgba(30, 23, 96, 0.15);
+    box-shadow: 0 4px 14px rgba(12, 39, 71, 0.15);
 }
 
 .btn-shared:active {
@@ -368,7 +374,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .faq-item {
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.1);
+    border: 1px solid rgba(12, 39, 71, 0.1);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-soft);
     padding: 0 24px;
@@ -436,7 +442,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .sitemap-card {
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-soft);
     padding: 24px;
@@ -483,8 +489,8 @@ h1, h2, h3, h4, h5, h6 {
 .pattern-blueprint {
     background-color: var(--cream-100);
     background-image: 
-        linear-gradient(to right, rgba(30, 23, 96, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 23, 96, 0.05) 1px, transparent 1px);
+        linear-gradient(to right, rgba(12, 39, 71, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 39, 71, 0.05) 1px, transparent 1px);
     background-size: 32px 32px;
 }
 
@@ -640,7 +646,7 @@ h1, h2, h3, h4, h5, h6 {
     z-index: 1000;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid rgba(30, 23, 96, 0.06);
+    border-bottom: 1px solid rgba(12, 39, 71, 0.06);
     transition: box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -684,7 +690,7 @@ h1, h2, h3, h4, h5, h6 {
 .logo-lockup-divider {
     width: 1px;
     height: 36px;
-    background-color: rgba(30, 23, 96, 0.15);
+    background-color: rgba(12, 39, 71, 0.15);
     flex-shrink: 0;
 }
 
@@ -922,8 +928,8 @@ h1, h2, h3, h4, h5, h6 {
     position: relative;
     background: linear-gradient(135deg, var(--cream-100) 0%, var(--cream-200) 100%);
     background-image: 
-        linear-gradient(to right, rgba(30, 23, 96, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 23, 96, 0.05) 1px, transparent 1px);
+        linear-gradient(to right, rgba(12, 39, 71, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 39, 71, 0.05) 1px, transparent 1px);
     background-size: 32px 32px;
     min-height: calc(100vh - var(--header-height));
     max-height: 720px;
@@ -1046,7 +1052,7 @@ h1, h2, h3, h4, h5, h6 {
     padding: 8px 16px;
     background: rgba(255, 255, 255, 0.75);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: var(--radius-pill);
     font-size: 13px;
     font-weight: 600;
@@ -1154,7 +1160,7 @@ h1, h2, h3, h4, h5, h6 {
     background-color: var(--white);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-soft);
-    border: 1px solid rgba(30, 23, 96, 0.06);
+    border: 1px solid rgba(12, 39, 71, 0.06);
     display: grid;
     grid-template-columns: repeat(var(--stats-cols, 5), 1fr);
     width: 100%;
@@ -1184,7 +1190,7 @@ h1, h2, h3, h4, h5, h6 {
     top: 15%;
     height: 70%;
     width: 1px;
-    background-color: rgba(30, 23, 96, 0.08);
+    background-color: rgba(12, 39, 71, 0.08);
 }
 
 .stat-icon-wrapper {
@@ -1252,12 +1258,12 @@ h1, h2, h3, h4, h5, h6 {
         display: none !important;
     }
     .stat-column:nth-child(even) {
-        border-left: 1px solid rgba(30, 23, 96, 0.08);
+        border-left: 1px solid rgba(12, 39, 71, 0.08);
     }
     .stat-column:nth-child(odd):last-child {
         grid-column: span 2;
         border-left: none;
-        border-top: 1px solid rgba(30, 23, 96, 0.08);
+        border-top: 1px solid rgba(12, 39, 71, 0.08);
         padding-top: var(--space-16);
     }
     .stat-number {
@@ -6127,7 +6133,7 @@ section {
 
 .resource-tile {
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.1);
+    border: 1px solid rgba(12, 39, 71, 0.1);
     border-radius: var(--radius-card);
     padding: var(--space-24);
     display: flex;
@@ -6318,7 +6324,7 @@ section {
 .program-card-modern {
     background-color: var(--white);
     border-radius: var(--radius-card);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     position: relative;
     padding: var(--space-32) var(--space-24) var(--space-24);
     display: flex;
@@ -6401,7 +6407,7 @@ section {
     color: var(--maroon-700);
     text-decoration: none;
     padding-top: var(--space-16);
-    border-top: 1px solid rgba(30, 23, 96, 0.06);
+    border-top: 1px solid rgba(12, 39, 71, 0.06);
     transition: color 0.2s ease, gap 0.2s ease;
 }
 
@@ -6452,7 +6458,7 @@ section {
 
 .why-feature-tile {
     background-color: var(--cream-50);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: var(--radius-card);
     padding: var(--space-24);
     box-shadow: var(--shadow-subtle);
@@ -6541,7 +6547,7 @@ section {
 .campus-feature-chip:hover {
     border-color: var(--indigo-800);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(30, 23, 96, 0.06);
+    box-shadow: 0 4px 12px rgba(12, 39, 71, 0.06);
 }
 
 .campus-feature-icon {
@@ -6587,7 +6593,7 @@ section {
     border-radius: var(--radius-card);
     overflow: hidden;
     background-color: var(--cream-100);
-    box-shadow: 0 4px 16px rgba(30, 23, 96, 0.08);
+    box-shadow: 0 4px 16px rgba(12, 39, 71, 0.08);
 }
 
 .bento-card.bento-main {
@@ -8347,8 +8353,8 @@ section {
     padding: 40px !important;
     border-radius: var(--radius-card, 16px);
     background-color: #ffffff;
-    border: 1px solid rgba(30, 23, 96, 0.08);
-    box-shadow: 0 8px 24px rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
+    box-shadow: 0 8px 24px rgba(12, 39, 71, 0.08);
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: center;
@@ -8459,7 +8465,7 @@ section {
     height: 48px !important;
     min-height: 48px !important;
     padding: 0 16px;
-    border: 1px solid rgba(30, 23, 96, 0.2);
+    border: 1px solid rgba(12, 39, 71, 0.2);
     border-radius: var(--radius-control, 12px);
     font-family: inherit;
     font-size: 16px;
@@ -8548,7 +8554,7 @@ section {
 .newsletter-alert-info {
     background-color: var(--cream-100);
     color: var(--indigo-900);
-    border: 1px solid rgba(30, 23, 96, 0.15);
+    border: 1px solid rgba(12, 39, 71, 0.15);
 }
 
 @media (max-width: 768px) {
@@ -10018,7 +10024,7 @@ section {
 .legal-content {
     max-width: 860px;
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-soft);
     padding: clamp(24px, 5vw, 56px);
@@ -10067,8 +10073,8 @@ section {
     background: rgba(255, 250, 243, 0.96); /* cream-50 with blur */
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(30, 23, 96, 0.1);
-    box-shadow: 0 4px 12px rgba(30, 23, 96, 0.04);
+    border-bottom: 1px solid rgba(12, 39, 71, 0.1);
+    box-shadow: 0 4px 12px rgba(12, 39, 71, 0.04);
     transition: all var(--transition-normal);
 }
 
@@ -10184,16 +10190,16 @@ section {
 
 .card-variant-default {
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     box-shadow: var(--shadow-soft);
 }
 
 .card-variant-vision {
     background-color: var(--cream-100);
     border-top: 4px solid var(--indigo-800);
-    border-left: 1px solid rgba(30, 23, 96, 0.08);
-    border-right: 1px solid rgba(30, 23, 96, 0.08);
-    border-bottom: 1px solid rgba(30, 23, 96, 0.08);
+    border-left: 1px solid rgba(12, 39, 71, 0.08);
+    border-right: 1px solid rgba(12, 39, 71, 0.08);
+    border-bottom: 1px solid rgba(12, 39, 71, 0.08);
     box-shadow: var(--shadow-soft);
 }
 
@@ -10207,7 +10213,7 @@ section {
 
 .card-variant-director {
     background-color: var(--cream-100);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     box-shadow: var(--shadow-soft);
 }
 
@@ -10224,7 +10230,7 @@ section {
     flex-direction: column;
     height: 100%;
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: var(--radius-card);
     padding: var(--space-32);
     box-shadow: var(--shadow-soft);
@@ -10233,8 +10239,8 @@ section {
 
 .feature-card-root:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 32px rgba(30, 23, 96, 0.12);
-    border-color: rgba(30, 23, 96, 0.18);
+    box-shadow: 0 14px 32px rgba(12, 39, 71, 0.12);
+    border-color: rgba(12, 39, 71, 0.18);
 }
 
 .feature-card-header {
@@ -10457,7 +10463,7 @@ section {
     border-radius: var(--radius-card);
     overflow: hidden;
     box-shadow: var(--shadow-soft);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
 }
 
 .overview-campus-img {
@@ -10476,7 +10482,7 @@ section {
     font-size: 13px;
     color: var(--text-muted);
     font-family: var(--font-body);
-    border-top: 1px solid rgba(30, 23, 96, 0.06);
+    border-top: 1px solid rgba(12, 39, 71, 0.06);
 }
 
 .overview-image-caption i {
@@ -10511,9 +10517,9 @@ section {
 .vm-card-vision {
     background-color: var(--cream-100);
     border-top: 4px solid var(--indigo-800);
-    border-left: 1px solid rgba(30, 23, 96, 0.08);
-    border-right: 1px solid rgba(30, 23, 96, 0.08);
-    border-bottom: 1px solid rgba(30, 23, 96, 0.08);
+    border-left: 1px solid rgba(12, 39, 71, 0.08);
+    border-right: 1px solid rgba(12, 39, 71, 0.08);
+    border-bottom: 1px solid rgba(12, 39, 71, 0.08);
 }
 
 .vm-card-mission {
@@ -10594,7 +10600,7 @@ section {
 
 .value-card {
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: var(--radius-card);
     padding: var(--space-24);
     box-shadow: var(--shadow-soft);
@@ -10605,7 +10611,7 @@ section {
 
 .value-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(30, 23, 96, 0.1);
+    box-shadow: 0 12px 28px rgba(12, 39, 71, 0.1);
 }
 
 .value-card-icon {
@@ -10707,7 +10713,7 @@ section {
 .journey-card {
     width: 45%;
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: var(--radius-card);
     padding: var(--space-24);
     box-shadow: var(--shadow-soft);
@@ -10717,7 +10723,7 @@ section {
 
 .journey-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(30, 23, 96, 0.1);
+    box-shadow: 0 12px 28px rgba(12, 39, 71, 0.1);
 }
 
 .journey-card-header {
@@ -10843,7 +10849,7 @@ section {
 .leadership-director-card {
     background-color: var(--cream-100);
     border-radius: 16px;
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     box-shadow: var(--shadow-soft);
     padding: 32px;
     display: flex;
@@ -10870,7 +10876,7 @@ section {
 
 .leadership-director-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 14px 32px rgba(30, 23, 96, 0.1);
+    box-shadow: 0 14px 32px rgba(12, 39, 71, 0.1);
 }
 
 .director-avatar-wrapper {
@@ -10886,7 +10892,7 @@ section {
     font-weight: 800;
     letter-spacing: 0.04em;
     user-select: none;
-    box-shadow: 0 4px 12px rgba(30, 23, 96, 0.15);
+    box-shadow: 0 4px 12px rgba(12, 39, 71, 0.15);
 }
 
 .initials-avatar-director {
@@ -10953,7 +10959,7 @@ section {
 
 .hod-card {
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     padding: 24px;
     box-shadow: var(--shadow-soft);
@@ -10973,8 +10979,8 @@ section {
 
 .hod-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(30, 23, 96, 0.1);
-    border-color: rgba(30, 23, 96, 0.16);
+    box-shadow: 0 12px 28px rgba(12, 39, 71, 0.1);
+    border-color: rgba(12, 39, 71, 0.16);
 }
 
 .initials-avatar-hod {
@@ -11064,7 +11070,7 @@ section {
     width: 100%;
     height: 48px;
     padding: 0 16px 0 46px;
-    border: 1.5px solid rgba(30, 23, 96, 0.15);
+    border: 1.5px solid rgba(12, 39, 71, 0.15);
     border-radius: var(--radius-pill);
     font-family: var(--font-body);
     font-size: 14.5px;
@@ -11120,7 +11126,7 @@ section {
     font-weight: 600;
     color: var(--text-body);
     background: var(--cream-50);
-    border: 1px solid rgba(30, 23, 96, 0.1);
+    border: 1px solid rgba(12, 39, 71, 0.1);
     border-radius: var(--radius-pill);
     cursor: pointer;
     white-space: nowrap;
@@ -11145,7 +11151,7 @@ section {
     font-size: 11px;
     font-family: var(--font-mono);
     border-radius: var(--radius-pill);
-    background: rgba(30, 23, 96, 0.08);
+    background: rgba(12, 39, 71, 0.08);
     color: inherit;
 }
 
@@ -11174,7 +11180,7 @@ section {
 
 .faculty-card-modern {
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     padding: 20px;
     box-shadow: var(--shadow-soft);
@@ -11193,8 +11199,8 @@ section {
 
 .faculty-card-modern:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(30, 23, 96, 0.1);
-    border-color: rgba(30, 23, 96, 0.16);
+    box-shadow: 0 12px 28px rgba(12, 39, 71, 0.1);
+    border-color: rgba(12, 39, 71, 0.16);
 }
 
 .faculty-card-featured-modern {
@@ -11296,7 +11302,7 @@ section {
 .faculty-card-footer {
     margin-top: auto;
     padding-top: 12px;
-    border-top: 1px solid rgba(30, 23, 96, 0.08);
+    border-top: 1px solid rgba(12, 39, 71, 0.08);
     width: 100%;
     box-sizing: border-box;
 }
@@ -11342,7 +11348,7 @@ section {
     padding: var(--space-48) var(--space-24);
     background: var(--cream-50);
     border-radius: var(--radius-card);
-    border: 1px dashed rgba(30, 23, 96, 0.15);
+    border: 1px dashed rgba(12, 39, 71, 0.15);
     margin-bottom: var(--space-48);
 }
 
@@ -11518,7 +11524,7 @@ section {
     font-weight: 800;
     letter-spacing: 0.04em;
     user-select: none;
-    box-shadow: 0 4px 12px rgba(30, 23, 96, 0.15);
+    box-shadow: 0 4px 12px rgba(12, 39, 71, 0.15);
 }
 
 .initials-avatar-alumni {
@@ -11587,7 +11593,7 @@ section {
 .placement-card-footer {
     margin-top: auto;
     padding-top: 12px;
-    border-top: 1px solid rgba(30, 23, 96, 0.08);
+    border-top: 1px solid rgba(12, 39, 71, 0.08);
 }
 
 .placement-tag-badge {
@@ -11890,7 +11896,7 @@ section {
     border-radius: 16px;
     overflow: hidden;
     box-shadow: var(--shadow-soft);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     aspect-ratio: 4 / 3;
 }
 
@@ -11938,7 +11944,7 @@ section {
     flex-direction: column;
     height: 100%;
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
@@ -11946,7 +11952,7 @@ section {
 
 .program-card-btech:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 32px rgba(30, 23, 96, 0.12);
+    box-shadow: 0 14px 32px rgba(12, 39, 71, 0.12);
     border-color: var(--indigo-600);
 }
 
@@ -11991,7 +11997,7 @@ section {
 }
 
 .program-card-footer {
-    border-top: 1px solid rgba(30, 23, 96, 0.08);
+    border-top: 1px solid rgba(12, 39, 71, 0.08);
     padding-top: 16px;
     margin-top: auto;
 }
@@ -12173,13 +12179,13 @@ section {
 
 .program-tile-light {
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     box-shadow: var(--shadow-soft);
 }
 
 .program-tile-light:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(30, 23, 96, 0.12);
+    box-shadow: 0 12px 28px rgba(12, 39, 71, 0.12);
     border-color: var(--indigo-600);
 }
 
@@ -12291,7 +12297,7 @@ section {
     display: flex;
     flex-direction: column;
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     box-shadow: var(--shadow-soft);
     border-radius: 16px;
     box-sizing: border-box;
@@ -12304,7 +12310,7 @@ section {
     color: var(--indigo-900);
     margin: 0 0 24px 0;
     padding-bottom: 16px;
-    border-bottom: 1px solid rgba(30, 23, 96, 0.08);
+    border-bottom: 1px solid rgba(12, 39, 71, 0.08);
     text-align: left;
 }
 
@@ -12452,7 +12458,7 @@ section {
 
 .eligibility-divider {
     border: none;
-    border-top: 1px solid rgba(30, 23, 96, 0.08);
+    border-top: 1px solid rgba(12, 39, 71, 0.08);
     margin: 24px 0;
     width: 100%;
 }
@@ -12504,7 +12510,7 @@ section {
     border-radius: 16px;
     padding: 24px;
     border: 1px solid rgba(253, 227, 188, 0.8);
-    box-shadow: 0 4px 16px rgba(30, 23, 96, 0.04);
+    box-shadow: 0 4px 16px rgba(12, 39, 71, 0.04);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -12515,7 +12521,7 @@ section {
 
 .stats-variant-tiles .stat-column:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(30, 23, 96, 0.08);
+    box-shadow: 0 8px 24px rgba(12, 39, 71, 0.08);
 }
 
 .stats-variant-tiles .stat-column::after {
@@ -12584,7 +12590,7 @@ section {
     flex-direction: column !important;
     height: 100%;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     box-sizing: border-box;
@@ -12593,7 +12599,7 @@ section {
 
 .lab-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(30, 23, 96, 0.12);
+    box-shadow: 0 12px 32px rgba(12, 39, 71, 0.12);
 }
 
 .lab-card-image-wrap {
@@ -12766,7 +12772,7 @@ section {
     appearance: none;
     -webkit-appearance: none;
     background-color: var(--indigo-950);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     overflow: hidden;
     position: relative;
@@ -12784,8 +12790,8 @@ section {
 
 .gallery-card-btn:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(30, 23, 96, 0.16);
-    border-color: rgba(30, 23, 96, 0.2);
+    box-shadow: 0 12px 32px rgba(12, 39, 71, 0.16);
+    border-color: rgba(12, 39, 71, 0.2);
 }
 
 .gallery-card-btn:focus-visible {
@@ -12981,7 +12987,7 @@ section {
     flex-direction: column !important;
     height: 100%;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     box-sizing: border-box;
@@ -12990,7 +12996,7 @@ section {
 
 .campus-infra-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(30, 23, 96, 0.12);
+    box-shadow: 0 12px 32px rgba(12, 39, 71, 0.12);
 }
 
 .infra-image-wrap {
@@ -13144,7 +13150,7 @@ section {
     flex-direction: column !important;
     height: 100%;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     box-sizing: border-box;
@@ -13153,7 +13159,7 @@ section {
 
 .safety-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(30, 23, 96, 0.12);
+    box-shadow: 0 12px 32px rgba(12, 39, 71, 0.12);
 }
 
 .safety-icon-circle {
@@ -13215,7 +13221,7 @@ section {
     flex-direction: column !important;
     height: 100%;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     box-sizing: border-box;
@@ -13224,7 +13230,7 @@ section {
 
 .tech-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(30, 23, 96, 0.12);
+    box-shadow: 0 12px 32px rgba(12, 39, 71, 0.12);
 }
 
 .tech-icon-circle {
@@ -13370,7 +13376,7 @@ section {
     overflow: hidden;
     aspect-ratio: 4 / 3;
     background-color: var(--indigo-100);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     box-shadow: var(--shadow-card);
 }
 
@@ -13398,10 +13404,10 @@ section {
     align-items: center;
     gap: 8px;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.12);
+    border: 1px solid rgba(12, 39, 71, 0.12);
     border-radius: 999px;
     padding: 6px;
-    box-shadow: 0 8px 24px rgba(30, 23, 96, 0.06);
+    box-shadow: 0 8px 24px rgba(12, 39, 71, 0.06);
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -13593,7 +13599,7 @@ section {
     flex-direction: column;
     height: 100%;
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
     overflow: visible;
@@ -13602,8 +13608,8 @@ section {
 
 .event-card-root:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 32px rgba(30, 23, 96, 0.12);
-    border-color: rgba(30, 23, 96, 0.18);
+    box-shadow: 0 14px 32px rgba(12, 39, 71, 0.12);
+    border-color: rgba(12, 39, 71, 0.18);
 }
 
 .event-card-media-wrap {
@@ -13738,7 +13744,7 @@ section {
     flex-direction: column;
     height: 100%;
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: var(--radius-card);
     padding: 24px;
     box-shadow: var(--shadow-card);
@@ -13747,8 +13753,8 @@ section {
 
 .activity-info-card-root:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(30, 23, 96, 0.11);
-    border-color: rgba(30, 23, 96, 0.16);
+    box-shadow: 0 14px 30px rgba(12, 39, 71, 0.11);
+    border-color: rgba(12, 39, 71, 0.16);
 }
 
 .activity-info-header {
@@ -14107,8 +14113,8 @@ section {
 
 .skill-major-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 32px rgba(30, 23, 96, 0.12);
-    border-color: rgba(30, 23, 96, 0.16);
+    box-shadow: 0 14px 32px rgba(12, 39, 71, 0.12);
+    border-color: rgba(12, 39, 71, 0.16);
 }
 
 .skill-major-header {
@@ -14436,7 +14442,7 @@ section {
     flex-direction: column;
     height: 100%;
     background: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: var(--radius-card);
     padding: 24px;
     box-shadow: var(--shadow-card);
@@ -14445,8 +14451,8 @@ section {
 
 .activity-club-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 32px rgba(30, 23, 96, 0.12);
-    border-color: rgba(30, 23, 96, 0.16);
+    box-shadow: 0 14px 32px rgba(12, 39, 71, 0.12);
+    border-color: rgba(12, 39, 71, 0.16);
 }
 
 .club-card-header {
@@ -14612,7 +14618,7 @@ section {
     flex-direction: column;
     justify-content: center;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
@@ -14621,7 +14627,7 @@ section {
 .contact-info-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-hover);
-    border-color: rgba(30, 23, 96, 0.16);
+    border-color: rgba(12, 39, 71, 0.16);
 }
 
 .contact-info-card-inner {
@@ -14730,7 +14736,7 @@ section {
     display: flex;
     flex-direction: column;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
 }
@@ -14783,7 +14789,7 @@ section {
 .contact-alert-info {
     background-color: var(--cream-100);
     color: var(--indigo-900);
-    border: 1px solid rgba(30, 23, 96, 0.15);
+    border: 1px solid rgba(12, 39, 71, 0.15);
 }
 
 .contact-alert-icon {
@@ -14845,7 +14851,7 @@ section {
     font-size: 16px;
     height: 48px;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.2);
+    border: 1px solid rgba(12, 39, 71, 0.2);
     border-radius: 12px;
     color: var(--text-heading);
     padding: 0 16px;
@@ -14976,7 +14982,7 @@ section {
     justify-content: space-between;
     text-decoration: none;
     color: inherit;
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     background-color: var(--white);
     box-shadow: var(--shadow-soft);
@@ -14988,7 +14994,7 @@ section {
 .contact-action-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-hover);
-    border-color: rgba(30, 23, 96, 0.16);
+    border-color: rgba(12, 39, 71, 0.16);
     color: inherit;
 }
 
@@ -15131,7 +15137,7 @@ section {
     justify-content: space-between;
     height: 100%;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     text-align: left;
@@ -15141,7 +15147,7 @@ section {
 .contact-dept-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-hover);
-    border-color: rgba(30, 23, 96, 0.16);
+    border-color: rgba(12, 39, 71, 0.16);
 }
 
 .contact-dept-header {
@@ -15244,7 +15250,7 @@ section {
     flex-direction: column;
     justify-content: space-between;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     text-align: left;
@@ -15256,7 +15262,7 @@ section {
     aspect-ratio: 16 / 10;
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid rgba(30, 23, 96, 0.12);
+    border: 1px solid rgba(12, 39, 71, 0.12);
     background-color: var(--cream-100);
     margin-bottom: 20px;
 }
@@ -15278,8 +15284,8 @@ section {
     gap: 12px;
     background-color: var(--cream-100);
     background-image: 
-        linear-gradient(to right, rgba(30, 23, 96, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 23, 96, 0.05) 1px, transparent 1px);
+        linear-gradient(to right, rgba(12, 39, 71, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 39, 71, 0.05) 1px, transparent 1px);
     background-size: 24px 24px;
     pointer-events: none;
 }
@@ -15379,7 +15385,7 @@ section {
     flex-direction: column;
     justify-content: center;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     text-align: left;
@@ -15389,7 +15395,7 @@ section {
 .contact-transport-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-hover);
-    border-color: rgba(30, 23, 96, 0.16);
+    border-color: rgba(12, 39, 71, 0.16);
 }
 
 .contact-transport-row {
@@ -15546,7 +15552,7 @@ section {
     padding: 20px !important;
     margin-bottom: 32px;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
 }
@@ -15599,7 +15605,7 @@ section {
     gap: 6px;
     transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.2);
+    border: 1px solid rgba(12, 39, 71, 0.2);
     color: var(--indigo-800);
     flex-shrink: 0;
     scroll-snap-align: start;
@@ -15609,7 +15615,7 @@ section {
 
 .announcements-chip:hover {
     background-color: var(--indigo-100);
-    border-color: rgba(30, 23, 96, 0.3);
+    border-color: rgba(12, 39, 71, 0.3);
 }
 
 .announcements-chip:focus-visible {
@@ -15651,7 +15657,7 @@ section {
     height: 44px;
     padding: 0 40px 0 44px;
     border-radius: 12px;
-    border: 1px solid rgba(30, 23, 96, 0.2);
+    border: 1px solid rgba(12, 39, 71, 0.2);
     background-color: var(--white);
     font-family: var(--font-body);
     font-size: 16px;
@@ -15686,7 +15692,7 @@ section {
     height: 26px;
     border-radius: 50%;
     border: none;
-    background: rgba(30, 23, 96, 0.08);
+    background: rgba(12, 39, 71, 0.08);
     color: var(--indigo-900);
     display: flex;
     align-items: center;
@@ -15697,7 +15703,7 @@ section {
 }
 
 .announcements-search-clear:hover {
-    background: rgba(30, 23, 96, 0.18);
+    background: rgba(12, 39, 71, 0.18);
 }
 
 .announcements-search-clear:focus-visible {
@@ -15715,7 +15721,7 @@ section {
     text-align: center;
     gap: 12px;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
 }
@@ -15779,7 +15785,7 @@ section {
     align-items: flex-start;
     padding: 24px !important;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
 }
@@ -15874,7 +15880,7 @@ section {
     align-items: flex-start;
     text-align: left;
     transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
-    border: 1px solid rgba(30, 23, 96, 0.08);
+    border: 1px solid rgba(12, 39, 71, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     background-color: var(--white);
@@ -16132,13 +16138,13 @@ section {
     background-color: var(--white);
     border: 1px solid rgba(253, 227, 188, 0.8);
     border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(30, 23, 96, 0.04);
+    box-shadow: 0 4px 16px rgba(12, 39, 71, 0.04);
     transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 
 .placement-pillar-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(30, 23, 96, 0.08);
+    box-shadow: 0 8px 24px rgba(12, 39, 71, 0.08);
 }
 
 .placement-pillar-icon {
@@ -16213,7 +16219,7 @@ section {
     gap: 8px;
     padding: 8px 16px;
     background-color: var(--white);
-    border: 1px solid rgba(30, 23, 96, 0.1);
+    border: 1px solid rgba(12, 39, 71, 0.1);
     border-radius: var(--radius-pill);
     color: var(--indigo-900);
     font-family: var(--font-body);
@@ -16231,7 +16237,7 @@ section {
 .placement-partner-chip:hover {
     transform: translateY(-2px);
     border-color: var(--cream-300);
-    box-shadow: 0 6px 16px rgba(30, 23, 96, 0.1);
+    box-shadow: 0 6px 16px rgba(12, 39, 71, 0.1);
 }
 
 .placement-tpo-groups {
@@ -16283,7 +16289,7 @@ section {
     background-color: var(--white);
     border: 1px solid rgba(253, 227, 188, 0.8);
     border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(30, 23, 96, 0.04);
+    box-shadow: 0 4px 16px rgba(12, 39, 71, 0.04);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -16293,7 +16299,7 @@ section {
 
 .placement-student-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(30, 23, 96, 0.08);
+    box-shadow: 0 8px 24px rgba(12, 39, 71, 0.08);
 }
 
 .placement-team-name {
@@ -16347,7 +16353,7 @@ section {
 
 .placement-process-step:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(30, 23, 96, 0.08);
+    box-shadow: 0 8px 24px rgba(12, 39, 71, 0.08);
 }
 
 .placement-process-top {

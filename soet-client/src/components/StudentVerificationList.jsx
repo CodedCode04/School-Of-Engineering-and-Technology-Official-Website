@@ -140,7 +140,7 @@ export default function StudentVerificationList() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                borderBottom: '2px solid rgba(30, 23, 96, 0.08)',
+                borderBottom: '2px solid rgba(12, 39, 71, 0.08)',
                 marginBottom: '20px',
                 flexWrap: 'wrap',
                 gap: '12px'
@@ -153,10 +153,10 @@ export default function StudentVerificationList() {
                             padding: '12px 20px',
                             border: 'none',
                             background: 'transparent',
-                            borderBottom: tab === 'pending' ? '3px solid #8B1A3D' : '3px solid transparent',
-                            color: tab === 'pending' ? '#8B1A3D' : '#6B6787',
+                            borderBottom: tab === 'pending' ? '3px solid var(--maroon-700)' : '3px solid transparent',
+                            color: tab === 'pending' ? 'var(--maroon-700)' : 'var(--text-muted)',
                             fontWeight: tab === 'pending' ? 800 : 600,
-                            fontSize: '14px',
+                            fontSize: '15px',
                             cursor: 'pointer',
                             display: 'inline-flex',
                             alignItems: 'center',
@@ -167,11 +167,11 @@ export default function StudentVerificationList() {
                         <span>Pending Verifications</span>
                         {tab === 'pending' && students.length > 0 && (
                             <span style={{
-                                backgroundColor: '#8B1A3D',
+                                backgroundColor: 'var(--maroon-700)',
                                 color: '#ffffff',
                                 borderRadius: '999px',
                                 padding: '1px 7px',
-                                fontSize: '11px',
+                                fontSize: '13px',
                                 fontWeight: 700
                             }}>
                                 {students.length}
@@ -186,10 +186,10 @@ export default function StudentVerificationList() {
                             padding: '12px 20px',
                             border: 'none',
                             background: 'transparent',
-                            borderBottom: tab === 'verified' ? '3px solid #8B1A3D' : '3px solid transparent',
-                            color: tab === 'verified' ? '#8B1A3D' : '#6B6787',
+                            borderBottom: tab === 'verified' ? '3px solid var(--maroon-700)' : '3px solid transparent',
+                            color: tab === 'verified' ? 'var(--maroon-700)' : 'var(--text-muted)',
                             fontWeight: tab === 'verified' ? 800 : 600,
-                            fontSize: '14px',
+                            fontSize: '15px',
                             cursor: 'pointer',
                             display: 'inline-flex',
                             alignItems: 'center',
@@ -207,7 +207,7 @@ export default function StudentVerificationList() {
                         type="button"
                         onClick={handleBulkApprove}
                         className="soet-btn soet-btn-primary soet-btn-sm"
-                        style={{ backgroundColor: '#047857', border: 'none' }}
+                        style={{ backgroundColor: 'var(--ok-700)', border: 'none' }}
                     >
                         <i className="fas fa-check-double"></i>
                         <span>Approve Selected ({selectedStudents.length})</span>
@@ -223,17 +223,17 @@ export default function StudentVerificationList() {
                 gap: '12px',
                 marginBottom: '20px',
                 flexWrap: 'wrap',
-                backgroundColor: '#F8F7FC',
+                backgroundColor: 'var(--cream-50)',
                 padding: '14px 18px',
-                borderRadius: '12px',
-                border: '1px solid rgba(30, 23, 96, 0.08)'
+                borderRadius: '6px',
+                border: '1px solid rgba(12, 39, 71, 0.08)'
             }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: '240px' }}>
                     <div style={{
                         position: 'relative',
                         flex: 1
                     }}>
-                        <i className="fas fa-search" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#888', fontSize: '13px' }}></i>
+                        <i className="fas fa-search" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', fontSize: '14px' }}></i>
                         <input
                             type="text"
                             placeholder="Search by student name or enrollment number..."
@@ -242,9 +242,9 @@ export default function StudentVerificationList() {
                             style={{
                                 width: '100%',
                                 padding: '9px 12px 9px 34px',
-                                borderRadius: '8px',
-                                border: '1px solid rgba(30, 23, 96, 0.15)',
-                                fontSize: '13.5px',
+                                borderRadius: '6px',
+                                border: '1px solid rgba(12, 39, 71, 0.15)',
+                                fontSize: '15px',
                                 outline: 'none',
                                 boxSizing: 'border-box'
                             }}
@@ -252,15 +252,16 @@ export default function StudentVerificationList() {
                     </div>
 
                     <select
+                        aria-label="Programme"
                         value={filterCourse}
                         onChange={e => setFilterCourse(e.target.value)}
                         style={{
                             padding: '9px 14px',
-                            borderRadius: '8px',
-                            border: '1px solid rgba(30, 23, 96, 0.15)',
-                            fontSize: '13.5px',
+                            borderRadius: '6px',
+                            border: '1px solid rgba(12, 39, 71, 0.15)',
+                            fontSize: '15px',
                             backgroundColor: '#ffffff',
-                            color: '#1E1760',
+                            color: 'var(--indigo-900)',
                             outline: 'none',
                             cursor: 'pointer'
                         }}
@@ -272,61 +273,61 @@ export default function StudentVerificationList() {
                     </select>
                 </div>
 
-                <div style={{ fontSize: '13px', color: '#6B6787', fontWeight: 500 }}>
+                <div style={{ fontSize: '14px', color: 'var(--text-muted)', fontWeight: 500 }}>
                     Showing <strong>{filteredStudents.length}</strong> {filteredStudents.length === 1 ? 'student' : 'students'}
                 </div>
             </div>
 
             {/* Students Table */}
             {isLoading ? (
-                <div style={{ padding: '40px', textAlign: 'center', color: '#6B6787' }}>
-                    <i className="fas fa-circle-notch fa-spin" style={{ fontSize: '24px', color: '#8B1A3D', marginBottom: '10px' }}></i>
+                <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>
+                    <i className="fas fa-circle-notch fa-spin" style={{ fontSize: '24px', color: 'var(--maroon-700)', marginBottom: '10px' }}></i>
                     <div>Loading records...</div>
                 </div>
             ) : filteredStudents.length === 0 ? (
                 <div style={{
                     padding: '48px 20px',
                     textAlign: 'center',
-                    backgroundColor: '#FAFAFD',
-                    borderRadius: '12px',
-                    border: '1px dashed rgba(30, 23, 96, 0.15)',
-                    color: '#6B6787'
+                    backgroundColor: 'var(--cream-50)',
+                    borderRadius: '6px',
+                    border: '1px dashed rgba(12, 39, 71, 0.15)',
+                    color: 'var(--text-muted)'
                 }}>
-                    <i className="fas fa-user-slash" style={{ fontSize: '32px', color: '#9CA3AF', marginBottom: '12px' }}></i>
-                    <h3 style={{ margin: '0 0 4px 0', color: '#1E1760', fontSize: '1rem', fontWeight: 700 }}>
+                    <i className="fas fa-user-slash" style={{ fontSize: '32px', color: 'var(--text-muted)', marginBottom: '12px' }}></i>
+                    <h3 style={{ margin: '0 0 4px 0', color: 'var(--indigo-900)', fontSize: '1rem', fontWeight: 700 }}>
                         {tab === 'pending' ? 'No pending student verifications' : 'No verified students found'}
                     </h3>
-                    <p style={{ margin: 0, fontSize: '13px' }}>
+                    <p style={{ margin: 0, fontSize: '14px' }}>
                         {searchTerm || filterCourse ? 'Try clearing your search filters above.' : 'All incoming student registrations have been reviewed.'}
                     </p>
                 </div>
             ) : (
                 <div style={{
                     overflowX: 'auto',
-                    borderRadius: '12px',
-                    border: '1px solid rgba(30, 23, 96, 0.1)'
+                    borderRadius: '6px',
+                    border: '1px solid rgba(12, 39, 71, 0.1)'
                 }}>
                     <table style={{
                         width: '100%',
                         borderCollapse: 'collapse',
                         backgroundColor: '#ffffff',
                         textAlign: 'left',
-                        fontSize: '13.5px'
+                        fontSize: '15px'
                     }}>
                         <thead>
                             <tr style={{
-                                backgroundColor: '#F8F7FC',
-                                borderBottom: '2px solid rgba(30, 23, 96, 0.08)',
-                                color: '#1E1760',
+                                backgroundColor: 'var(--cream-50)',
+                                borderBottom: '2px solid rgba(12, 39, 71, 0.08)',
+                                color: 'var(--indigo-900)',
                                 fontWeight: 700,
-                                fontSize: '12.5px',
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.04em'
+                                fontSize: '14px',
+                                textTransform: 'capitalize'
                             }}>
                                 {tab === 'pending' && (
                                     <th style={{ padding: '14px 16px', width: '40px' }}>
                                         <input
                                             type="checkbox"
+                                            aria-label="Select all students"
                                             onChange={handleSelectAll}
                                             checked={selectedStudents.length === filteredStudents.length && filteredStudents.length > 0}
                                         />
@@ -348,17 +349,18 @@ export default function StudentVerificationList() {
                                     <tr
                                         key={s._id}
                                         style={{
-                                            borderBottom: '1px solid rgba(30, 23, 96, 0.06)',
-                                            backgroundColor: isSelected ? '#FFF8F9' : 'transparent',
+                                            borderBottom: '1px solid rgba(12, 39, 71, 0.06)',
+                                            backgroundColor: isSelected ? 'var(--danger-100)' : 'transparent',
                                             transition: 'background-color 0.15s ease'
                                         }}
-                                        onMouseEnter={e => { if (!isSelected) e.currentTarget.style.backgroundColor = 'rgba(30, 23, 96, 0.02)'; }}
+                                        onMouseEnter={e => { if (!isSelected) e.currentTarget.style.backgroundColor = 'rgba(12, 39, 71, 0.02)'; }}
                                         onMouseLeave={e => { if (!isSelected) e.currentTarget.style.backgroundColor = 'transparent'; }}
                                     >
                                         {tab === 'pending' && (
                                             <td style={{ padding: '14px 16px' }}>
                                                 <input
                                                     type="checkbox"
+                                                    aria-label={`Select ${s.name}`}
                                                     checked={isSelected}
                                                     onChange={() => handleSelect(s._id)}
                                                 />
@@ -372,7 +374,7 @@ export default function StudentVerificationList() {
                                                     style={{
                                                         width: '44px',
                                                         height: '44px',
-                                                        borderRadius: '8px',
+                                                        borderRadius: '6px',
                                                         objectFit: 'cover',
                                                         border: '1px solid rgba(0,0,0,0.1)'
                                                     }}
@@ -386,9 +388,9 @@ export default function StudentVerificationList() {
                                                 style={{
                                                     width: '44px',
                                                     height: '44px',
-                                                    borderRadius: '8px',
-                                                    backgroundColor: '#E8E6FA',
-                                                    color: '#2B2185',
+                                                    borderRadius: '6px',
+                                                    backgroundColor: 'var(--line)',
+                                                    color: 'var(--indigo-800)',
                                                     display: photoUrl ? 'none' : 'flex',
                                                     alignItems: 'center',
                                                     justifyContent: 'center',
@@ -400,29 +402,29 @@ export default function StudentVerificationList() {
                                             </div>
                                         </td>
                                         <td style={{ padding: '14px 16px' }}>
-                                            <div style={{ fontWeight: 700, color: '#1E1760', fontSize: '14px' }}>
+                                            <div style={{ fontWeight: 700, color: 'var(--indigo-900)', fontSize: '15px' }}>
                                                 {s.name}
                                             </div>
-                                            <div style={{ fontSize: '12px', color: '#6B6787', marginTop: '2px', fontFamily: 'monospace' }}>
+                                            <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px', fontFamily: 'var(--font-body)' }}>
                                                 {s.enrollmentNo || 'No Enrollment No'}
                                             </div>
                                             {s.fatherName && (
-                                                <div style={{ fontSize: '11px', color: '#888', marginTop: '1px' }}>
+                                                <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '1px' }}>
                                                     S/D of {s.fatherName}
                                                 </div>
                                             )}
                                         </td>
                                         <td style={{ padding: '14px 16px' }}>
-                                            <div style={{ fontWeight: 600, color: '#1E1760' }}>
+                                            <div style={{ fontWeight: 600, color: 'var(--indigo-900)' }}>
                                                 {s.course || 'B.Tech'}
                                             </div>
-                                            <div style={{ fontSize: '12px', color: '#6B6787', marginTop: '1px' }}>
+                                            <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '1px' }}>
                                                 {s.branch?.name || s.department || 'Engineering'}
                                             </div>
                                         </td>
                                         <td style={{ padding: '14px 16px', color: '#3F3B5C' }}>
                                             <div>{s.sessionBatch || '2023-2027'}</div>
-                                            <div style={{ fontSize: '11px', color: '#888' }}>
+                                            <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                                                 Sem: {s.semester || 1}
                                             </div>
                                         </td>
@@ -437,8 +439,8 @@ export default function StudentVerificationList() {
                                                         style={{
                                                             padding: '6px 10px',
                                                             borderRadius: '6px',
-                                                            border: '1px solid #E11D48',
-                                                            fontSize: '12px',
+                                                            border: '1px solid var(--maroon-700)',
+                                                            fontSize: '13px',
                                                             outline: 'none',
                                                             width: '180px'
                                                         }}
@@ -448,11 +450,11 @@ export default function StudentVerificationList() {
                                                         onClick={() => handleReject(s._id)}
                                                         style={{
                                                             padding: '6px 12px',
-                                                            backgroundColor: '#E11D48',
+                                                            backgroundColor: 'var(--maroon-700)',
                                                             color: '#fff',
                                                             border: 'none',
                                                             borderRadius: '6px',
-                                                            fontSize: '12px',
+                                                            fontSize: '13px',
                                                             fontWeight: 600,
                                                             cursor: 'pointer'
                                                         }}
@@ -464,11 +466,11 @@ export default function StudentVerificationList() {
                                                         onClick={() => { setRejectingId(null); setRejectionReason(''); }}
                                                         style={{
                                                             padding: '6px 10px',
-                                                            backgroundColor: '#eee',
-                                                            color: '#333',
+                                                            backgroundColor: 'var(--line)',
+                                                            color: 'var(--text-body)',
                                                             border: 'none',
                                                             borderRadius: '6px',
-                                                            fontSize: '12px',
+                                                            fontSize: '13px',
                                                             cursor: 'pointer'
                                                         }}
                                                     >
@@ -485,11 +487,11 @@ export default function StudentVerificationList() {
                                                                 title="Approve & Verify"
                                                                 style={{
                                                                     padding: '7px 14px',
-                                                                    backgroundColor: '#047857',
+                                                                    backgroundColor: 'var(--ok-700)',
                                                                     color: '#ffffff',
                                                                     border: 'none',
-                                                                    borderRadius: '8px',
-                                                                    fontSize: '12.5px',
+                                                                    borderRadius: '6px',
+                                                                    fontSize: '14px',
                                                                     fontWeight: 600,
                                                                     cursor: 'pointer',
                                                                     display: 'inline-flex',
@@ -507,11 +509,11 @@ export default function StudentVerificationList() {
                                                                 title="Reject registration"
                                                                 style={{
                                                                     padding: '7px 12px',
-                                                                    backgroundColor: '#FEE2E2',
-                                                                    color: '#B91C1C',
-                                                                    border: '1px solid #FCA5A5',
-                                                                    borderRadius: '8px',
-                                                                    fontSize: '12.5px',
+                                                                    backgroundColor: 'var(--danger-100)',
+                                                                    color: 'var(--danger-700)',
+                                                                    border: '1px solid var(--danger-100)',
+                                                                    borderRadius: '6px',
+                                                                    fontSize: '14px',
                                                                     fontWeight: 600,
                                                                     cursor: 'pointer',
                                                                     display: 'inline-flex',
@@ -530,11 +532,11 @@ export default function StudentVerificationList() {
                                                         title="Preview Digital ID Card"
                                                         style={{
                                                             padding: '7px 14px',
-                                                            backgroundColor: '#E8E6FA',
-                                                            color: '#1E1760',
-                                                            border: '1px solid rgba(30, 23, 96, 0.15)',
-                                                            borderRadius: '8px',
-                                                            fontSize: '12.5px',
+                                                            backgroundColor: 'var(--line)',
+                                                            color: 'var(--indigo-900)',
+                                                            border: '1px solid rgba(12, 39, 71, 0.15)',
+                                                            borderRadius: '6px',
+                                                            fontSize: '14px',
                                                             fontWeight: 600,
                                                             cursor: 'pointer',
                                                             display: 'inline-flex',
@@ -575,7 +577,7 @@ export default function StudentVerificationList() {
                     <div style={{
                         backgroundColor: '#ffffff',
                         padding: '28px',
-                        borderRadius: '20px',
+                        borderRadius: '6px',
                         maxWidth: '820px',
                         width: '100%',
                         position: 'relative',
@@ -585,10 +587,10 @@ export default function StudentVerificationList() {
                     }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
                             <div>
-                                <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#1E1760' }}>
+                                <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: 'var(--indigo-900)' }}>
                                     Official Student Digital ID Card
                                 </h3>
-                                <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#6B6787' }}>
+                                <p style={{ margin: '2px 0 0 0', fontSize: '14px', color: 'var(--text-muted)' }}>
                                     Verifying credentials for {previewStudent.name} ({previewStudent.enrollmentNo})
                                 </p>
                             </div>
@@ -600,7 +602,7 @@ export default function StudentVerificationList() {
                                     height: '36px',
                                     borderRadius: '50%',
                                     border: '1px solid #ddd',
-                                    background: '#F8F7FC',
+                                    background: 'var(--cream-50)',
                                     fontSize: '16px',
                                     cursor: 'pointer',
                                     display: 'flex',

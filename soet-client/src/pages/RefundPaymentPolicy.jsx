@@ -15,9 +15,9 @@ export default function RefundPaymentPolicy() {
                 subtitle="Important information about fees, payments, and refunds."
                 breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Refund & Payment Policy' }]}
             />
-            <main className="legal-page">
-                <div className="container legal-content">
-                    <p className="legal-updated">Last updated: June 11, 2026</p>
+            <div className="so-section">
+                <div className="so-wrap"><div className="so-prose">
+                    <p className="so-meta">Last updated: June 11, 2026</p>
                     <h2>Official payment channels</h2>
                     <p>Use only payment instructions and links published by Samrat Vikramaditya University, SOET, or an authorised government admission portal. Before paying, confirm the academic session, fee type, beneficiary details, and amount shown on the official payment page.</p>
                     <h2>Fee rules</h2>
@@ -26,8 +26,8 @@ export default function RefundPaymentPolicy() {
                     <p>Refund eligibility, deductions, deadlines, and processing timelines depend on the applicable university and regulatory rules. Submit refund requests with the original transaction or receipt details to the office or portal specified in the relevant official notice.</p>
                     <h2>Payment support</h2>
                     <p>For payment-related assistance, contact SOET at <a href="tel:+919893295134">+91 9893295134</a> or <a href="mailto:soetvikramujn@gmail.com">soetvikramujn@gmail.com</a>. Never share passwords, one-time passwords, or card PINs with anyone claiming to represent SOET.</p>
-                </div>
-            </main>
+                </div></div>
+            </div>
         </>
     );
 }

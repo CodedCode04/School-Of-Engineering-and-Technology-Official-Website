@@ -111,10 +111,10 @@ export default function StudentPortfolio() {
 
     if (loading) {
         return (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#FFFAF3' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--cream-50)' }}>
                 <div style={{ textAlign: 'center' }}>
-                    <i className="fas fa-circle-notch fa-spin fa-2x" style={{ color: '#1E1760', marginBottom: '12px' }} />
-                    <p style={{ margin: 0, fontWeight: 600, color: '#1E1760' }}>Loading Academic Portfolio...</p>
+                    <i className="fas fa-circle-notch fa-spin fa-2x" style={{ color: 'var(--indigo-900)', marginBottom: '12px' }} />
+                    <p style={{ margin: 0, fontWeight: 600, color: 'var(--indigo-900)' }}>Loading Academic Portfolio...</p>
                 </div>
             </div>
         );
@@ -138,25 +138,25 @@ export default function StudentPortfolio() {
                             alignItems: 'center',
                             gap: '7px',
                             padding: '8px 14px',
-                            background: '#10B981',
+                            background: 'var(--indigo-800)',
                             color: '#ffffff',
-                            borderRadius: '8px',
+                            borderRadius: '6px',
                             fontWeight: 600,
-                            fontSize: '13px',
+                            fontSize: '14px',
                             textDecoration: 'none',
-                            boxShadow: '0 2px 4px rgba(16, 185, 129, 0.25)',
+                            boxShadow: 'none',
                             transition: 'all 0.15s ease'
                         }}
                     >
                         <i className="fas fa-comments" />
                         <span>Chat Rooms</span>
                         <span style={{
-                            background: '#047857',
+                            background: 'var(--ok-700)',
                             color: '#fff',
-                            fontSize: '10px',
+                            fontSize: '12px',
                             padding: '2px 5px',
-                            borderRadius: '10px',
-                            textTransform: 'uppercase'
+                            borderRadius: '6px',
+                            textTransform: 'capitalize'
                         }}>Live</span>
                     </Link>
                 </div>
@@ -164,17 +164,17 @@ export default function StudentPortfolio() {
         >
             <div style={{ maxWidth: '950px', margin: '0 auto' }}>
                 {/* Tabs */}
-                <div style={{ display: 'flex', gap: '10px', marginBottom: '24px', borderBottom: '2px solid #E8E6FA', paddingBottom: '12px' }}>
+                <div style={{ display: 'flex', gap: '10px', marginBottom: '24px', borderBottom: '2px solid var(--line)', paddingBottom: '12px' }}>
                     <button
                         onClick={() => setActiveTab('profile')}
                         style={{
                             padding: '10px 18px',
-                            borderRadius: '8px',
+                            borderRadius: '6px',
                             border: 'none',
-                            background: activeTab === 'profile' ? '#1E1760' : 'transparent',
-                            color: activeTab === 'profile' ? '#ffffff' : '#6B7280',
+                            background: activeTab === 'profile' ? 'var(--indigo-900)' : 'transparent',
+                            color: activeTab === 'profile' ? '#ffffff' : 'var(--text-muted)',
                             fontWeight: 700,
-                            fontSize: '14px',
+                            fontSize: '15px',
                             cursor: 'pointer',
                             display: 'inline-flex',
                             alignItems: 'center',
@@ -187,12 +187,12 @@ export default function StudentPortfolio() {
                         onClick={() => setActiveTab('academic')}
                         style={{
                             padding: '10px 18px',
-                            borderRadius: '8px',
+                            borderRadius: '6px',
                             border: 'none',
-                            background: activeTab === 'academic' ? '#1E1760' : 'transparent',
-                            color: activeTab === 'academic' ? '#ffffff' : '#6B7280',
+                            background: activeTab === 'academic' ? 'var(--indigo-900)' : 'transparent',
+                            color: activeTab === 'academic' ? '#ffffff' : 'var(--text-muted)',
                             fontWeight: 700,
-                            fontSize: '14px',
+                            fontSize: '15px',
                             cursor: 'pointer',
                             display: 'inline-flex',
                             alignItems: 'center',
@@ -205,12 +205,12 @@ export default function StudentPortfolio() {
                         onClick={() => setActiveTab('achievements')}
                         style={{
                             padding: '10px 18px',
-                            borderRadius: '8px',
+                            borderRadius: '6px',
                             border: 'none',
-                            background: activeTab === 'achievements' ? '#1E1760' : 'transparent',
-                            color: activeTab === 'achievements' ? '#ffffff' : '#6B7280',
+                            background: activeTab === 'achievements' ? 'var(--indigo-900)' : 'transparent',
+                            color: activeTab === 'achievements' ? '#ffffff' : 'var(--text-muted)',
                             fontWeight: 700,
-                            fontSize: '14px',
+                            fontSize: '15px',
                             cursor: 'pointer',
                             display: 'inline-flex',
                             alignItems: 'center',
@@ -226,32 +226,32 @@ export default function StudentPortfolio() {
                     <div
                         style={{
                             background: '#ffffff',
-                            borderRadius: '16px',
-                            border: '1px solid #E8E6FA',
+                            borderRadius: '6px',
+                            border: '1px solid var(--line)',
                             padding: '32px',
-                            boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
+                            boxShadow: 'none'
                         }}
                     >
-                        <div style={{ borderBottom: '1px solid #F3F4F6', paddingBottom: '14px', marginBottom: '24px' }}>
-                            <h3 style={{ margin: '0 0 4px 0', fontSize: '18px', fontWeight: 800, color: '#1E1760' }}>
+                        <div style={{ borderBottom: '1px solid var(--line)', paddingBottom: '14px', marginBottom: '24px' }}>
+                            <h2 style={{ margin: '0 0 4px 0', fontSize: '18px', fontWeight: 800, color: 'var(--indigo-900)' }}>
                                 Placement &amp; Professional Profile Details
-                            </h3>
-                            <p style={{ margin: 0, fontSize: '13px', color: '#6B7280' }}>
+                            </h2>
+                            <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-muted)' }}>
                                 This information is visible to the Training &amp; Placement Officer (TPO) and Alumni recruiters.
                             </p>
                         </div>
 
                         <form onSubmit={handleProfileUpdate} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
+                                <label htmlFor="studentportfolio-field-1" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
                                     Technical Skills (comma separated)
                                 </label>
-                                <input
+                                <input id="studentportfolio-field-1"
                                     type="text"
                                     name="skills"
                                     defaultValue={(profile.skills || []).join(', ')}
                                     placeholder="e.g. React, Node.js, Python, Data Structures, Figma"
-                                    style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #D1D5DB', fontSize: '14px', boxSizing: 'border-box' }}
+                                    style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '15px', boxSizing: 'border-box' }}
                                     onChange={e => {
                                         const el = e.target;
                                         if (el.form.elements['skillsJson']) {
@@ -264,13 +264,13 @@ export default function StudentPortfolio() {
 
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
+                                    <label htmlFor="studentportfolio-field-2" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
                                         Current Placement Intent
                                     </label>
-                                    <select
+                                    <select id="studentportfolio-field-2"
                                         name="placementStatus"
                                         defaultValue={profile.placementStatus || 'Unplaced'}
-                                        style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #D1D5DB', fontSize: '14px', boxSizing: 'border-box' }}
+                                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '15px', boxSizing: 'border-box' }}
                                     >
                                         <option value="Unplaced">Actively Looking / Unplaced</option>
                                         <option value="Placed">Placed via Campus Recruitment</option>
@@ -279,34 +279,34 @@ export default function StudentPortfolio() {
                                 </div>
 
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
+                                    <label htmlFor="studentportfolio-field-3" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
                                         LinkedIn Profile URL
                                     </label>
-                                    <input
+                                    <input id="studentportfolio-field-3"
                                         type="url"
                                         name="linkedin"
                                         defaultValue={profile.linkedin || ''}
                                         placeholder="https://linkedin.com/in/..."
-                                        style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #D1D5DB', fontSize: '14px', boxSizing: 'border-box' }}
+                                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '15px', boxSizing: 'border-box' }}
                                     />
                                 </div>
 
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
+                                    <label htmlFor="studentportfolio-field-4" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
                                         GitHub Portfolio URL
                                     </label>
-                                    <input
+                                    <input id="studentportfolio-field-4"
                                         type="url"
                                         name="github"
                                         defaultValue={profile.github || ''}
                                         placeholder="https://github.com/..."
-                                        style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #D1D5DB', fontSize: '14px', boxSizing: 'border-box' }}
+                                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '15px', boxSizing: 'border-box' }}
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
+                                <label style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
                                     Resume Document (PDF)
                                 </label>
                                 {profile.resumeFile && (
@@ -320,10 +320,10 @@ export default function StudentPortfolio() {
                                                 alignItems: 'center',
                                                 gap: '6px',
                                                 padding: '6px 12px',
-                                                background: '#EEF2FF',
-                                                color: '#4F46E5',
+                                                background: 'var(--indigo-100)',
+                                                color: 'var(--indigo-800)',
                                                 borderRadius: '6px',
-                                                fontSize: '12px',
+                                                fontSize: '13px',
                                                 fontWeight: 600,
                                                 textDecoration: 'none'
                                             }}
@@ -333,10 +333,10 @@ export default function StudentPortfolio() {
                                     </div>
                                 )}
                                 <input
-                                    type="file"
+                                    aria-label="Resume (PDF)" type="file"
                                     name="resumeFile"
                                     accept=".pdf"
-                                    style={{ width: '100%', padding: '8px 0', fontSize: '13px' }}
+                                    style={{ width: '100%', padding: '8px 0', fontSize: '14px' }}
                                 />
                             </div>
 
@@ -346,12 +346,12 @@ export default function StudentPortfolio() {
                                     disabled={submitting}
                                     style={{
                                         padding: '12px 28px',
-                                        background: '#1E1760',
+                                        background: 'var(--indigo-900)',
                                         color: '#ffffff',
                                         border: 'none',
-                                        borderRadius: '8px',
+                                        borderRadius: '6px',
                                         fontWeight: 700,
-                                        fontSize: '14px',
+                                        fontSize: '15px',
                                         cursor: submitting ? 'not-allowed' : 'pointer',
                                         display: 'inline-flex',
                                         alignItems: 'center',
@@ -371,35 +371,35 @@ export default function StudentPortfolio() {
                         <div
                             style={{
                                 background: '#ffffff',
-                                borderRadius: '16px',
-                                border: '1px solid #E8E6FA',
+                                borderRadius: '6px',
+                                border: '1px solid var(--line)',
                                 padding: '24px',
                                 marginBottom: '24px',
-                                boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
+                                boxShadow: 'none'
                             }}
                         >
-                            <h3 style={{ margin: '0 0 14px 0', fontSize: '16px', fontWeight: 800, color: '#1E1760' }}>
+                            <h2 style={{ margin: '0 0 14px 0', fontSize: '16px', fontWeight: 800, color: 'var(--indigo-900)' }}>
                                 Add New Semester Grade Report
-                            </h3>
+                            </h2>
                             <form onSubmit={handleAddAcademic} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '14px', alignItems: 'flex-end' }}>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Semester</label>
-                                    <input type="number" name="semester" min="1" max="8" required placeholder="1-8" style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }} />
+                                    <label htmlFor="studentportfolio-field-5" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>Semester</label>
+                                    <input id="studentportfolio-field-5" type="number" name="semester" min="1" max="8" required placeholder="1-8" style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', boxSizing: 'border-box' }} />
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>SGPA</label>
-                                    <input type="number" step="0.01" name="sgpa" max="10" required placeholder="e.g. 8.25" style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }} />
+                                    <label htmlFor="studentportfolio-field-6" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>SGPA</label>
+                                    <input id="studentportfolio-field-6" type="number" step="0.01" name="sgpa" max="10" required placeholder="e.g. 8.25" style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', boxSizing: 'border-box' }} />
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Cumulative CGPA</label>
-                                    <input type="number" step="0.01" name="cgpa" max="10" required placeholder="e.g. 8.10" style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }} />
+                                    <label htmlFor="studentportfolio-field-7" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>Cumulative CGPA</label>
+                                    <input id="studentportfolio-field-7" type="number" step="0.01" name="cgpa" max="10" required placeholder="e.g. 8.10" style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', boxSizing: 'border-box' }} />
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Active Backlogs</label>
-                                    <input type="number" name="backlogs" defaultValue="0" min="0" required style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }} />
+                                    <label htmlFor="studentportfolio-field-8" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>Active Backlogs</label>
+                                    <input id="studentportfolio-field-8" type="number" name="backlogs" defaultValue="0" min="0" required style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', boxSizing: 'border-box' }} />
                                 </div>
                                 <div>
-                                    <button type="submit" style={{ width: '100%', padding: '9px 16px', background: '#10B981', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>
+                                    <button type="submit" style={{ width: '100%', padding: '9px 16px', background: 'var(--indigo-800)', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '14px', cursor: 'pointer' }}>
                                         + Save Record
                                     </button>
                                 </div>
@@ -407,10 +407,10 @@ export default function StudentPortfolio() {
                         </div>
 
                         {/* Academics Table */}
-                        <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #E8E6FA', overflow: 'hidden', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-                            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
+                        <div style={{ background: '#ffffff', borderRadius: '6px', border: '1px solid var(--line)', overflow: 'hidden', boxShadow: 'none' }}>
+                            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px', textAlign: 'left' }}>
                                 <thead>
-                                    <tr style={{ background: '#F9FAFB', borderBottom: '1px solid #E5E7EB', color: '#4B5563', fontWeight: 700 }}>
+                                    <tr style={{ background: 'var(--cream-50)', borderBottom: '1px solid var(--line-strong)', color: 'var(--text-body)', fontWeight: 700 }}>
                                         <th style={{ padding: '12px 20px' }}>Semester</th>
                                         <th style={{ padding: '12px 20px' }}>SGPA</th>
                                         <th style={{ padding: '12px 20px' }}>CGPA</th>
@@ -420,25 +420,25 @@ export default function StudentPortfolio() {
                                 </thead>
                                 <tbody>
                                     {academics.map(rec => (
-                                        <tr key={rec._id} style={{ borderBottom: '1px solid #F3F4F6' }}>
-                                            <td style={{ padding: '14px 20px', fontWeight: 700, color: '#1E1760' }}>
+                                        <tr key={rec._id} style={{ borderBottom: '1px solid var(--line)' }}>
+                                            <td style={{ padding: '14px 20px', fontWeight: 700, color: 'var(--indigo-900)' }}>
                                                 Semester {rec.semester}
                                             </td>
-                                            <td style={{ padding: '14px 20px', fontWeight: 700, color: '#4F46E5' }}>
+                                            <td style={{ padding: '14px 20px', fontWeight: 700, color: 'var(--indigo-800)' }}>
                                                 {rec.sgpa}
                                             </td>
-                                            <td style={{ padding: '14px 20px', fontWeight: 800, color: '#10B981' }}>
+                                            <td style={{ padding: '14px 20px', fontWeight: 800, color: 'var(--ok-700)' }}>
                                                 {rec.cgpa}
                                             </td>
                                             <td style={{ padding: '14px 20px' }}>
-                                                <span style={{ padding: '3px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: 700, background: rec.backlogs > 0 ? '#FEF2F2' : '#ECFDF5', color: rec.backlogs > 0 ? '#DC2626' : '#047857' }}>
+                                                <span style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '13px', fontWeight: 700, background: rec.backlogs > 0 ? 'var(--danger-100)' : 'var(--ok-100)', color: rec.backlogs > 0 ? 'var(--danger-700)' : 'var(--ok-700)' }}>
                                                     {rec.backlogs === 0 ? 'Clear (0)' : `${rec.backlogs} Backlog`}
                                                 </span>
                                             </td>
                                             <td style={{ padding: '14px 20px', textAlign: 'right' }}>
                                                 <button
                                                     onClick={() => handleDeleteAcademic(rec._id)}
-                                                    style={{ padding: '5px 10px', background: '#FEF2F2', color: '#DC2626', border: '1px solid #FECACA', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: 600 }}
+                                                    style={{ padding: '5px 10px', background: 'var(--danger-100)', color: 'var(--danger-700)', border: '1px solid var(--danger-100)', borderRadius: '6px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}
                                                 >
                                                     <i className="fas fa-trash-alt" />
                                                 </button>
@@ -447,7 +447,7 @@ export default function StudentPortfolio() {
                                     ))}
                                     {academics.length === 0 && (
                                         <tr>
-                                            <td colSpan="5" style={{ padding: '36px', textAlign: 'center', color: '#9CA3AF' }}>
+                                            <td colSpan="5" style={{ padding: '36px', textAlign: 'center', color: 'var(--text-muted)' }}>
                                                 No semester performance records entered yet.
                                             </td>
                                         </tr>
@@ -464,25 +464,25 @@ export default function StudentPortfolio() {
                         <div
                             style={{
                                 background: '#ffffff',
-                                borderRadius: '16px',
-                                border: '1px solid #E8E6FA',
+                                borderRadius: '6px',
+                                border: '1px solid var(--line)',
                                 padding: '24px',
                                 marginBottom: '24px',
-                                boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
+                                boxShadow: 'none'
                             }}
                         >
-                            <h3 style={{ margin: '0 0 14px 0', fontSize: '16px', fontWeight: 800, color: '#1E1760' }}>
+                            <h2 style={{ margin: '0 0 14px 0', fontSize: '16px', fontWeight: 800, color: 'var(--indigo-900)' }}>
                                 Record Co-Curricular Achievement or Certification
-                            </h3>
+                            </h2>
                             <form onSubmit={handleAddAchievement} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
                                     <div>
-                                        <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Achievement Title</label>
-                                        <input type="text" name="title" required placeholder="e.g. Smart India Hackathon Finalist" style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }} />
+                                        <label htmlFor="studentportfolio-field-9" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>Achievement Title</label>
+                                        <input id="studentportfolio-field-9" type="text" name="title" required placeholder="e.g. Smart India Hackathon Finalist" style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', boxSizing: 'border-box' }} />
                                     </div>
                                     <div>
-                                        <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Category</label>
-                                        <select name="category" required style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }}>
+                                        <label htmlFor="studentportfolio-field-10" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>Category</label>
+                                        <select id="studentportfolio-field-10" name="category" required style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', boxSizing: 'border-box' }}>
                                             <option value="hackathon">Hackathon</option>
                                             <option value="technical">Technical Competition</option>
                                             <option value="certification">Professional Certification</option>
@@ -493,20 +493,20 @@ export default function StudentPortfolio() {
                                         </select>
                                     </div>
                                     <div>
-                                        <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Achievement Date</label>
-                                        <input type="date" name="date" required style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', boxSizing: 'border-box' }} />
+                                        <label htmlFor="studentportfolio-field-11" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>Achievement Date</label>
+                                        <input id="studentportfolio-field-11" type="date" name="date" required style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', boxSizing: 'border-box' }} />
                                     </div>
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Brief Description</label>
-                                    <textarea name="description" placeholder="Explain your contribution or award details..." style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '13px', minHeight: '60px', boxSizing: 'border-box' }} />
+                                    <label htmlFor="studentportfolio-field-12" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>Brief Description</label>
+                                    <textarea id="studentportfolio-field-12" name="description" placeholder="Explain your contribution or award details..." style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '14px', minHeight: '60px', boxSizing: 'border-box' }} />
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#4B5563', marginBottom: '4px' }}>Certificate Upload (Image or PDF)</label>
-                                    <input type="file" name="certificateFile" style={{ width: '100%', padding: '6px 0', fontSize: '13px' }} />
+                                    <label htmlFor="studentportfolio-field-13" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-body)', marginBottom: '4px' }}>Certificate Upload (Image or PDF)</label>
+                                    <input id="studentportfolio-field-13" type="file" name="certificateFile" style={{ width: '100%', padding: '6px 0', fontSize: '14px' }} />
                                 </div>
                                 <div>
-                                    <button type="submit" style={{ padding: '9px 20px', background: '#1E1760', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>
+                                    <button type="submit" style={{ padding: '9px 20px', background: 'var(--indigo-900)', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '14px', cursor: 'pointer' }}>
                                         + Record Achievement
                                     </button>
                                 </div>
@@ -520,10 +520,10 @@ export default function StudentPortfolio() {
                                     key={ach._id}
                                     style={{
                                         background: '#ffffff',
-                                        borderRadius: '14px',
-                                        border: '1px solid #E8E6FA',
+                                        borderRadius: '6px',
+                                        border: '1px solid var(--line)',
                                         padding: '20px',
-                                        boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
+                                        boxShadow: 'none',
                                         display: 'flex',
                                         flexDirection: 'column',
                                         justifyContent: 'space-between'
@@ -531,28 +531,28 @@ export default function StudentPortfolio() {
                                 >
                                     <div>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px' }}>
-                                            <span style={{ background: '#EEF2FF', color: '#4F46E5', padding: '3px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase' }}>
+                                            <span style={{ background: 'var(--indigo-100)', color: 'var(--indigo-800)', padding: '3px 8px', borderRadius: '6px', fontSize: '13px', fontWeight: 700, textTransform: 'capitalize' }}>
                                                 {ach.category}
                                             </span>
-                                            <span style={{ fontSize: '11px', color: '#9CA3AF' }}>
+                                            <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                                                 {new Date(ach.date).toLocaleDateString()}
                                             </span>
                                         </div>
-                                        <h4 style={{ margin: '0 0 6px 0', fontSize: '15px', fontWeight: 700, color: '#1E1760' }}>
+                                        <h4 style={{ margin: '0 0 6px 0', fontSize: '15px', fontWeight: 700, color: 'var(--indigo-900)' }}>
                                             {ach.title}
                                         </h4>
-                                        <p style={{ margin: '0 0 14px 0', fontSize: '13px', color: '#4B5563', lineHeight: 1.5 }}>
+                                        <p style={{ margin: '0 0 14px 0', fontSize: '14px', color: 'var(--text-body)', lineHeight: 1.5 }}>
                                             {ach.description}
                                         </p>
                                     </div>
 
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '12px', borderTop: '1px solid #F3F4F6' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '12px', borderTop: '1px solid var(--line)' }}>
                                         {ach.certificateFile ? (
                                             <a
                                                 href={resolveAssetUrl(ach.certificateFile)}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                style={{ fontSize: '12px', color: '#4F46E5', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+                                                style={{ fontSize: '13px', color: 'var(--indigo-800)', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
                                             >
                                                 <i className="fas fa-certificate" /> View Certificate
                                             </a>
@@ -560,7 +560,7 @@ export default function StudentPortfolio() {
 
                                         <button
                                             onClick={() => handleDeleteAchievement(ach._id)}
-                                            style={{ padding: '4px 8px', background: '#FEF2F2', color: '#DC2626', border: '1px solid #FECACA', borderRadius: '4px', cursor: 'pointer', fontSize: '11px', fontWeight: 600 }}
+                                            style={{ padding: '4px 8px', background: 'var(--danger-100)', color: 'var(--danger-700)', border: '1px solid var(--danger-100)', borderRadius: '4px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}
                                         >
                                             Delete
                                         </button>
@@ -568,7 +568,7 @@ export default function StudentPortfolio() {
                                 </div>
                             ))}
                             {achievements.length === 0 && (
-                                <div style={{ gridColumn: '1 / -1', background: '#ffffff', borderRadius: '14px', border: '1px solid #E8E6FA', padding: '36px', textAlign: 'center', color: '#9CA3AF' }}>
+                                <div style={{ gridColumn: '1 / -1', background: '#ffffff', borderRadius: '6px', border: '1px solid var(--line)', padding: '36px', textAlign: 'center', color: 'var(--text-muted)' }}>
                                     No achievements uploaded yet.
                                 </div>
                             )}

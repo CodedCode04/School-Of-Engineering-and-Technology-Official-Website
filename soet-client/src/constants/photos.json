@@ -1,0 +1,202 @@
+{
+  "agricultural-lab": {
+    "w": 720,
+    "h": 800
+  },
+  "auditorium": {
+    "w": 1600,
+    "h": 900
+  },
+  "auditorium-audience": {
+    "w": 1600,
+    "h": 721
+  },
+  "bhasha-utsav": {
+    "w": 1600,
+    "h": 1200
+  },
+  "campus-corner": {
+    "w": 1600,
+    "h": 1197
+  },
+  "campus-front": {
+    "w": 1600,
+    "h": 1201
+  },
+  "campus-side": {
+    "w": 1600,
+    "h": 1197
+  },
+  "campus-wide": {
+    "w": 1600,
+    "h": 650
+  },
+  "chess-play": {
+    "w": 1156,
+    "h": 867
+  },
+  "chess-winners": {
+    "w": 1280,
+    "h": 960
+  },
+  "civil-lab": {
+    "w": 1152,
+    "h": 560
+  },
+  "civil-machine": {
+    "w": 1152,
+    "h": 560
+  },
+  "civil-samples": {
+    "w": 1600,
+    "h": 1200
+  },
+  "code-meet": {
+    "w": 1600,
+    "h": 1200
+  },
+  "code-online": {
+    "w": 1600,
+    "h": 898
+  },
+  "code-team": {
+    "w": 1600,
+    "h": 1205
+  },
+  "code-team-front": {
+    "w": 1600,
+    "h": 1205
+  },
+  "computer-lab": {
+    "w": 1280,
+    "h": 960
+  },
+  "computer-lab-desks": {
+    "w": 1280,
+    "h": 960
+  },
+  "computer-lab-empty": {
+    "w": 1280,
+    "h": 960
+  },
+  "conclave": {
+    "w": 1600,
+    "h": 1205
+  },
+  "conclave-stage": {
+    "w": 1600,
+    "h": 813
+  },
+  "eap-group": {
+    "w": 1600,
+    "h": 719
+  },
+  "electronics-kit": {
+    "w": 1280,
+    "h": 960
+  },
+  "electronics-shelf": {
+    "w": 960,
+    "h": 1280
+  },
+  "electronics-trainer": {
+    "w": 1280,
+    "h": 960
+  },
+  "environment-club": {
+    "w": 1600,
+    "h": 729
+  },
+  "expert-lecture": {
+    "w": 1600,
+    "h": 1200
+  },
+  "groundwater": {
+    "w": 1080,
+    "h": 1080
+  },
+  "hostel": {
+    "w": 1280,
+    "h": 655
+  },
+  "labs-building": {
+    "w": 1600,
+    "h": 900
+  },
+  "library": {
+    "w": 1280,
+    "h": 720
+  },
+  "library-shelves": {
+    "w": 1280,
+    "h": 720
+  },
+  "machines-lab": {
+    "w": 1280,
+    "h": 720
+  },
+  "mechanical-lab": {
+    "w": 1280,
+    "h": 720
+  },
+  "news-engineers-day": {
+    "w": 1280,
+    "h": 519
+  },
+  "nss-stage": {
+    "w": 1600,
+    "h": 1200
+  },
+  "plantation": {
+    "w": 1280,
+    "h": 720
+  },
+  "poster-autocad": {
+    "w": 1280,
+    "h": 885
+  },
+  "poster-automation": {
+    "w": 1080,
+    "h": 1350
+  },
+  "poster-conclave": {
+    "w": 843,
+    "h": 1054
+  },
+  "poster-cricket": {
+    "w": 720,
+    "h": 1280
+  },
+  "poster-viksit": {
+    "w": 1079,
+    "h": 1015
+  },
+  "sports-ground": {
+    "w": 1280,
+    "h": 655
+  },
+  "survey-field": {
+    "w": 1040,
+    "h": 780
+  },
+  "survey-road": {
+    "w": 1152,
+    "h": 864
+  },
+  "swachta-dig": {
+    "w": 1280,
+    "h": 853
+  },
+  "swachta-group": {
+    "w": 1280,
+    "h": 853
+  },
+  "vishwakarma": {
+    "w": 1600,
+    "h": 1200
+  },
+  "workshop-c": {
+    "w": 1600,
+    "h": 900
+  }
+}

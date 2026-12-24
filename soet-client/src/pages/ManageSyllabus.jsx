@@ -148,7 +148,7 @@ export default function ManageSyllabus() {
 
     return (
         <DashboardLayout
-            title="Curriculum & Syllabus"
+            title="Syllabus"
             subtitle="Manage branch schemes, subjects, and course outlines"
             navItems={navItems}
             activeKey="syllabus"
@@ -159,8 +159,8 @@ export default function ManageSyllabus() {
                         onClick={() => navigate('/chat')}
                         className="soet-btn soet-btn-secondary soet-btn-sm"
                     >
-                        <i className="fas fa-comments" style={{ color: '#8B1A3D' }}></i>
-                        <span>Chat Rooms</span>
+                        <i className="fas fa-comments" style={{ color: 'var(--maroon-700)' }}></i>
+                        <span>Chat</span>
                     </button>
                     <button
                         type="button"
@@ -184,21 +184,22 @@ export default function ManageSyllabus() {
                         gap: '16px'
                     }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                            <span style={{ fontSize: '13px', fontWeight: 700, color: '#1E1760' }}>
+                            <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)' }}>
                                 Engineering Branch:
                             </span>
                             <select
+                                aria-label="Branch"
                                 value={selectedBranch}
                                 onChange={(e) => setSelectedBranch(e.target.value)}
                                 disabled={Boolean(user?.role === 'hod' && user?.branch)}
                                 style={{
                                     padding: '8px 14px',
-                                    borderRadius: '8px',
-                                    border: '1.5px solid rgba(30, 23, 96, 0.2)',
+                                    borderRadius: '6px',
+                                    border: '1.5px solid rgba(12, 39, 71, 0.2)',
                                     backgroundColor: '#ffffff',
-                                    color: '#1E1760',
+                                    color: 'var(--indigo-900)',
                                     fontWeight: 600,
-                                    fontSize: '13.5px',
+                                    fontSize: '15px',
                                     outline: 'none',
                                     cursor: 'pointer'
                                 }}
@@ -209,12 +210,12 @@ export default function ManageSyllabus() {
                             </select>
                             {selectedBranchObj && (
                                 <span style={{
-                                    fontSize: '11px',
+                                    fontSize: '13px',
                                     fontWeight: 700,
                                     padding: '4px 10px',
                                     borderRadius: '999px',
-                                    backgroundColor: '#E8E6FA',
-                                    color: '#1E1760'
+                                    backgroundColor: 'var(--line)',
+                                    color: 'var(--indigo-900)'
                                 }}>
                                     Code: {selectedBranchObj.code}
                                 </span>
@@ -249,12 +250,12 @@ export default function ManageSyllabus() {
                                 onClick={() => setSelectedSemester(sem)}
                                 style={{
                                     padding: '10px 18px',
-                                    borderRadius: '10px',
-                                    border: isSelected ? '1px solid #8B1A3D' : '1px solid rgba(30, 23, 96, 0.1)',
-                                    backgroundColor: isSelected ? '#8B1A3D' : '#ffffff',
-                                    color: isSelected ? '#ffffff' : '#1E1760',
+                                    borderRadius: '6px',
+                                    border: isSelected ? '1px solid var(--maroon-700)' : '1px solid rgba(12, 39, 71, 0.1)',
+                                    backgroundColor: isSelected ? 'var(--maroon-700)' : '#ffffff',
+                                    color: isSelected ? '#ffffff' : 'var(--indigo-900)',
                                     fontWeight: isSelected ? 700 : 600,
-                                    fontSize: '13px',
+                                    fontSize: '14px',
                                     cursor: 'pointer',
                                     whiteSpace: 'nowrap',
                                     transition: 'all 0.15s ease',
@@ -271,37 +272,37 @@ export default function ManageSyllabus() {
                 <Card>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
                         <div>
-                            <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#1E1760' }}>
+                            <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: 'var(--indigo-900)' }}>
                                 Semester {selectedSemester} Subjects & Scheme
-                            </h3>
-                            <p style={{ margin: '2px 0 0 0', fontSize: '12.5px', color: '#6B6787' }}>
+                            </h2>
+                            <p style={{ margin: '2px 0 0 0', fontSize: '14px', color: 'var(--text-muted)' }}>
                                 {selectedBranchObj?.name || 'Department'} Curriculum
                             </p>
                         </div>
-                        <span style={{ fontSize: '13px', color: '#6B6787' }}>
+                        <span style={{ fontSize: '14px', color: 'var(--text-muted)' }}>
                             <strong>{syllabi.length}</strong> {syllabi.length === 1 ? 'subject registered' : 'subjects registered'}
                         </span>
                     </div>
 
                     {isLoading ? (
-                        <div style={{ padding: '40px', textAlign: 'center', color: '#6B6787' }}>
-                            <i className="fas fa-circle-notch fa-spin" style={{ color: '#8B1A3D', fontSize: '24px', marginBottom: '8px' }}></i>
+                        <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>
+                            <i className="fas fa-circle-notch fa-spin" style={{ color: 'var(--maroon-700)', fontSize: '24px', marginBottom: '8px' }}></i>
                             <div>Loading syllabus curriculum...</div>
                         </div>
                     ) : syllabi.length === 0 ? (
                         <div style={{
                             padding: '48px 20px',
                             textAlign: 'center',
-                            backgroundColor: '#FAFAFD',
-                            borderRadius: '12px',
-                            border: '1px dashed rgba(30, 23, 96, 0.15)',
-                            color: '#6B6787'
+                            backgroundColor: 'var(--cream-50)',
+                            borderRadius: '6px',
+                            border: '1px dashed rgba(12, 39, 71, 0.15)',
+                            color: 'var(--text-muted)'
                         }}>
-                            <i className="fas fa-book" style={{ fontSize: '32px', color: '#9CA3AF', marginBottom: '12px' }}></i>
-                            <h4 style={{ margin: '0 0 6px 0', color: '#1E1760', fontSize: '1rem', fontWeight: 700 }}>
+                            <i className="fas fa-book" style={{ fontSize: '32px', color: 'var(--text-muted)', marginBottom: '12px' }}></i>
+                            <h4 style={{ margin: '0 0 6px 0', color: 'var(--indigo-900)', fontSize: '1rem', fontWeight: 700 }}>
                                 No syllabus records for Semester {selectedSemester}
                             </h4>
-                            <p style={{ margin: '0 0 16px 0', fontSize: '13px' }}>
+                            <p style={{ margin: '0 0 16px 0', fontSize: '14px' }}>
                                 Upload the course structure and syllabus PDF document for this semester.
                             </p>
                             <button
@@ -310,17 +311,17 @@ export default function ManageSyllabus() {
                                 className="soet-btn soet-btn-primary soet-btn-sm"
                             >
                                 <i className="fas fa-plus"></i>
-                                <span>Upload First Subject</span>
+                                <span>Add the first subject</span>
                             </button>
                         </div>
                     ) : (
-                        <div style={{ overflowX: 'auto', borderRadius: '10px', border: '1px solid rgba(30,23,96,0.08)' }}>
-                            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px', textAlign: 'left' }}>
+                        <div style={{ overflowX: 'auto', borderRadius: '6px', border: '1px solid rgba(30,23,96,0.08)' }}>
+                            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '15px', textAlign: 'left' }}>
                                 <thead>
-                                    <tr style={{ backgroundColor: '#F8F7FC', borderBottom: '2px solid rgba(30,23,96,0.08)', color: '#1E1760', fontWeight: 700 }}>
+                                    <tr style={{ backgroundColor: 'var(--cream-50)', borderBottom: '2px solid rgba(30,23,96,0.08)', color: 'var(--indigo-900)', fontWeight: 700 }}>
                                         <th style={{ padding: '12px 16px' }}>Code</th>
-                                        <th style={{ padding: '12px 16px' }}>Subject Name</th>
-                                        <th style={{ padding: '12px 16px' }}>Description / Outline</th>
+                                        <th style={{ padding: '12px 16px' }}>Subject name</th>
+                                        <th style={{ padding: '12px 16px' }}>Outline</th>
                                         <th style={{ padding: '12px 16px' }}>Syllabus PDF</th>
                                         <th style={{ padding: '12px 16px', textAlign: 'right' }}>Actions</th>
                                     </tr>
@@ -330,21 +331,21 @@ export default function ManageSyllabus() {
                                         <tr key={item._id} style={{ borderBottom: '1px solid rgba(30,23,96,0.06)' }}>
                                             <td style={{ padding: '14px 16px' }}>
                                                 <span style={{
-                                                    fontFamily: 'monospace',
+                                                    fontFamily: 'var(--font-body)',
                                                     fontWeight: 700,
-                                                    backgroundColor: '#E8E6FA',
-                                                    color: '#1E1760',
+                                                    backgroundColor: 'var(--line)',
+                                                    color: 'var(--indigo-900)',
                                                     padding: '3px 8px',
                                                     borderRadius: '6px',
-                                                    fontSize: '12.5px'
+                                                    fontSize: '14px'
                                                 }}>
                                                     {item.subjectCode}
                                                 </span>
                                             </td>
-                                            <td style={{ padding: '14px 16px', fontWeight: 700, color: '#1E1760' }}>
+                                            <td style={{ padding: '14px 16px', fontWeight: 700, color: 'var(--indigo-900)' }}>
                                                 {item.subjectName}
                                             </td>
-                                            <td style={{ padding: '14px 16px', color: '#6B6787', maxWidth: '300px' }}>
+                                            <td style={{ padding: '14px 16px', color: 'var(--text-muted)', maxWidth: '300px' }}>
                                                 <div style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                                     {item.content || 'Standard university scheme & topics'}
                                                 </div>
@@ -359,17 +360,17 @@ export default function ManageSyllabus() {
                                                             display: 'inline-flex',
                                                             alignItems: 'center',
                                                             gap: '6px',
-                                                            color: '#8B1A3D',
+                                                            color: 'var(--maroon-700)',
                                                             fontWeight: 600,
-                                                            fontSize: '13px',
+                                                            fontSize: '14px',
                                                             textDecoration: 'none'
                                                         }}
                                                     >
                                                         <i className="fas fa-file-pdf"></i>
-                                                        <span>Download Scheme</span>
+                                                        <span>Download</span>
                                                     </a>
                                                 ) : (
-                                                    <span style={{ color: '#aaa', fontSize: '12px' }}>No file attached</span>
+                                                    <span style={{ color: 'var(--text-muted)', fontSize: '13px' }}>No file attached</span>
                                                 )}
                                             </td>
                                             <td style={{ padding: '14px 16px', textAlign: 'right' }}>
@@ -377,15 +378,15 @@ export default function ManageSyllabus() {
                                                     <button
                                                         type="button"
                                                         onClick={() => openEditModal(item)}
-                                                        title="Edit Subject"
+                                                        title="Edit subject"
                                                         style={{
                                                             padding: '6px 10px',
                                                             borderRadius: '6px',
                                                             border: '1px solid rgba(30,23,96,0.15)',
                                                             backgroundColor: '#fff',
-                                                            color: '#1E1760',
+                                                            color: 'var(--indigo-900)',
                                                             cursor: 'pointer',
-                                                            fontSize: '12px'
+                                                            fontSize: '13px'
                                                         }}
                                                     >
                                                         <i className="fas fa-edit"></i>
@@ -393,15 +394,15 @@ export default function ManageSyllabus() {
                                                     <button
                                                         type="button"
                                                         onClick={() => handleDelete(item._id)}
-                                                        title="Delete Subject"
+                                                        title="Delete subject"
                                                         style={{
                                                             padding: '6px 10px',
                                                             borderRadius: '6px',
-                                                            border: '1px solid #FCA5A5',
-                                                            backgroundColor: '#FEE2E2',
-                                                            color: '#B91C1C',
+                                                            border: '1px solid var(--danger-100)',
+                                                            backgroundColor: 'var(--danger-100)',
+                                                            color: 'var(--danger-700)',
                                                             cursor: 'pointer',
-                                                            fontSize: '12px'
+                                                            fontSize: '13px'
                                                         }}
                                                     >
                                                         <i className="fas fa-trash-alt"></i>
@@ -436,16 +437,16 @@ export default function ManageSyllabus() {
                     <div style={{
                         backgroundColor: '#ffffff',
                         padding: '28px',
-                        borderRadius: '20px',
+                        borderRadius: '6px',
                         maxWidth: '560px',
                         width: '100%',
                         boxShadow: '0 20px 40px rgba(0,0,0,0.25)',
                         position: 'relative'
                     }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-                            <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#1E1760' }}>
+                            <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: 'var(--indigo-900)' }}>
                                 {formData.id ? 'Edit Subject Details' : 'Add New Subject Scheme'}
-                            </h3>
+                            </h2>
                             <button
                                 type="button"
                                 onClick={() => setShowModal(false)}
@@ -453,8 +454,8 @@ export default function ManageSyllabus() {
                                     width: '32px',
                                     height: '32px',
                                     borderRadius: '50%',
-                                    border: '1px solid #eee',
-                                    background: '#F8F7FC',
+                                    border: '1px solid var(--line)',
+                                    background: 'var(--cream-50)',
                                     cursor: 'pointer',
                                     display: 'flex',
                                     alignItems: 'center',
@@ -468,10 +469,10 @@ export default function ManageSyllabus() {
                         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px' }}>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#1E1760', marginBottom: '4px' }}>
+                                    <label htmlFor="managesyllabus-field-1" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '4px' }}>
                                         Subject Code *
                                     </label>
-                                    <input
+                                    <input id="managesyllabus-field-1"
                                         type="text"
                                         placeholder="e.g. CS-501"
                                         value={formData.subjectCode}
@@ -480,19 +481,19 @@ export default function ManageSyllabus() {
                                         style={{
                                             width: '100%',
                                             padding: '9px 12px',
-                                            borderRadius: '8px',
+                                            borderRadius: '6px',
                                             border: '1px solid rgba(30,23,96,0.2)',
-                                            fontSize: '13.5px',
+                                            fontSize: '15px',
                                             outline: 'none',
                                             boxSizing: 'border-box'
                                         }}
                                     />
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#1E1760', marginBottom: '4px' }}>
+                                    <label htmlFor="managesyllabus-field-2" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '4px' }}>
                                         Subject Name *
                                     </label>
-                                    <input
+                                    <input id="managesyllabus-field-2"
                                         type="text"
                                         placeholder="e.g. Database Management Systems"
                                         value={formData.subjectName}
@@ -501,9 +502,9 @@ export default function ManageSyllabus() {
                                         style={{
                                             width: '100%',
                                             padding: '9px 12px',
-                                            borderRadius: '8px',
+                                            borderRadius: '6px',
                                             border: '1px solid rgba(30,23,96,0.2)',
-                                            fontSize: '13.5px',
+                                            fontSize: '15px',
                                             outline: 'none',
                                             boxSizing: 'border-box'
                                         }}
@@ -512,10 +513,10 @@ export default function ManageSyllabus() {
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#1E1760', marginBottom: '4px' }}>
-                                    Curriculum Overview / Units
+                                <label htmlFor="managesyllabus-field-3" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '4px' }}>
+                                    Units
                                 </label>
-                                <textarea
+                                <textarea id="managesyllabus-field-3"
                                     rows="3"
                                     placeholder="Enter course modules, textbook references, or prerequisites..."
                                     value={formData.content}
@@ -523,9 +524,9 @@ export default function ManageSyllabus() {
                                     style={{
                                         width: '100%',
                                         padding: '9px 12px',
-                                        borderRadius: '8px',
+                                        borderRadius: '6px',
                                         border: '1px solid rgba(30,23,96,0.2)',
-                                        fontSize: '13px',
+                                        fontSize: '14px',
                                         outline: 'none',
                                         resize: 'vertical',
                                         boxSizing: 'border-box'
@@ -534,19 +535,19 @@ export default function ManageSyllabus() {
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#1E1760', marginBottom: '4px' }}>
+                                <label htmlFor="managesyllabus-field-4" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '4px' }}>
                                     Syllabus PDF File {formData.id ? '(Leave empty to keep existing)' : '*'}
                                 </label>
-                                <input
+                                <input id="managesyllabus-field-4"
                                     type="file"
                                     accept=".pdf"
                                     onChange={e => setFormData({ ...formData, file: e.target.files[0] })}
                                     style={{
                                         width: '100%',
                                         padding: '8px',
-                                        borderRadius: '8px',
+                                        borderRadius: '6px',
                                         border: '1px dashed rgba(30,23,96,0.3)',
-                                        fontSize: '13px',
+                                        fontSize: '14px',
                                         boxSizing: 'border-box'
                                     }}
                                 />

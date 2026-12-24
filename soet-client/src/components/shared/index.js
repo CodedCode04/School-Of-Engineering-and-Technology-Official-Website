@@ -18,3 +18,4 @@ export { default as Avatar } from './Avatar';
 export { default as AuthLayout } from './AuthLayout';
 export { default as GoogleSignInButton } from './GoogleSignInButton';
 export { default as DashboardLayout } from './DashboardLayout';
+export { Welcome, Facts, TaskList } from './PortalHome';

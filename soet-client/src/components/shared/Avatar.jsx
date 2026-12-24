@@ -26,7 +26,7 @@ export default function Avatar({
     const sizeClass = `soet-avatar-${size}`;
 
     return (
-        <div className={`soet-avatar ${sizeClass} ${className}`.trim()} aria-label={alt || name}>
+        <div className={`soet-avatar ${sizeClass} ${className}`.trim()} role="img" aria-label={alt || name}>
             {src && !hasError ? (
                 <img
                     src={src}

@@ -80,9 +80,9 @@ const AlumniProfileCompletion = ({ onComplete }) => {
 
     return (
         <div style={{ maxWidth: '700px', margin: '40px auto', padding: '20px' }}>
-            <div style={{ background: '#fff', borderRadius: '8px', padding: '30px', boxShadow: '0 2px 10px rgba(0,0,0,0.1)' }}>
-                <h2 style={{ color: '#003366', marginBottom: '8px', textAlign: 'center' }}>Complete Your Alumni Profile</h2>
-                <p style={{ color: '#666', textAlign: 'center', marginBottom: '24px', fontSize: '0.9rem' }}>
+            <div style={{ background: '#fff', borderRadius: '6px', padding: '30px', boxShadow: 'none' }}>
+                <h2 style={{ color: 'var(--indigo-800)', marginBottom: '8px', textAlign: 'center' }}>Complete Your Alumni Profile</h2>
+                <p style={{ color: 'var(--text-muted)', textAlign: 'center', marginBottom: '24px', fontSize: '0.9rem' }}>
                     Please provide your details so we can verify your alumni status.
                 </p>
 
@@ -99,10 +99,10 @@ const AlumniProfileCompletion = ({ onComplete }) => {
                             { label: 'LinkedIn URL', name: 'linkedin', type: 'url' },
                         ].map(field => (
                             <div key={field.name}>
-                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: '#444', marginBottom: '4px' }}>
+                                <label htmlFor="alumniprofilecompletion-field-1" style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-body)', marginBottom: '4px' }}>
                                     {field.label}
                                 </label>
-                                <input
+                                <input id="alumniprofilecompletion-field-1"
                                     type={field.type}
                                     name={field.name}
                                     required={field.required}
@@ -112,21 +112,21 @@ const AlumniProfileCompletion = ({ onComplete }) => {
                                     max={field.max}
                                     value={formData[field.name]}
                                     onChange={handleChange}
-                                    style={{ width: '100%', padding: '8px 10px', border: '1px solid #ccc', borderRadius: '4px', boxSizing: 'border-box' }}
+                                    style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--line-strong)', borderRadius: '4px', boxSizing: 'border-box' }}
                                 />
                             </div>
                         ))}
 
                         <div style={{ gridColumn: '1 / -1' }}>
-                            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: '#444', marginBottom: '4px' }}>
+                            <label htmlFor="alumniprofilecompletion-field-2" style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-body)', marginBottom: '4px' }}>
                                 Branch / Program *
                             </label>
-                            <select
+                            <select id="alumniprofilecompletion-field-2"
                                 name="branch"
                                 required
                                 value={formData.branch}
                                 onChange={handleChange}
-                                style={{ width: '100%', padding: '8px 10px', border: '1px solid #ccc', borderRadius: '4px' }}
+                                style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--line-strong)', borderRadius: '4px' }}
                             >
                                 <option value="">Select Branch</option>
                                 {['B.Tech', 'M.Tech', 'M.Tech (Working Professionals)', 'Diploma'].map(prog => {
@@ -144,14 +144,14 @@ const AlumniProfileCompletion = ({ onComplete }) => {
                         </div>
 
                         <div style={{ gridColumn: '1 / -1' }}>
-                            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: '#444', marginBottom: '4px' }}>
+                            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-body)', marginBottom: '4px' }}>
                                 Profile Photo (JPG/PNG/GIF, max 5MB)
                             </label>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                                 {photoPreview && (
                                     <img src={resolveAssetUrl(photoPreview)}
                                         alt="Preview"
-                                        style={{ width: '70px', height: '70px', objectFit: 'cover', borderRadius: '50%', border: '2px solid #003366' }}
+                                        style={{ width: '70px', height: '70px', objectFit: 'cover', borderRadius: '50%', border: '2px solid var(--indigo-800)' }}
                                     />
                                 )}
                                 <input type="file" accept="image/jpeg,image/png,image/gif" onChange={handleFileChange} />
@@ -164,7 +164,7 @@ const AlumniProfileCompletion = ({ onComplete }) => {
                         disabled={submitting}
                         style={{
                             marginTop: '24px', width: '100%', padding: '12px',
-                            background: submitting ? '#888' : '#003366', color: '#fff',
+                            background: submitting ? 'var(--text-muted)' : 'var(--indigo-800)', color: '#fff',
                             border: 'none', borderRadius: '4px', fontSize: '1rem', cursor: submitting ? 'not-allowed' : 'pointer'
                         }}
                     >

@@ -1,69 +1,32 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Photo from './site/Photo';
 
-/**
- * Reusable PageBanner component:
- * - 240-280px tall hero banner for inner pages
- * - Indigo-950 to indigo-900 gradient with subtle blueprint grid motif
- * - Semantic <nav aria-label="Breadcrumb"> inside a pill container
- * - Title clamp(2rem, 4vw, 3rem) in 800 weight
- * - Subtitle in cream-200
- */
-export default function PageBanner({
-    title,
-    subtitle,
-    breadcrumbs = [],
-    eyebrow,
-    className = ''
-}) {
+/** Inner-page heading: breadcrumb, title and one line of context, with an optional photo. */
+export default function PageBanner({ title, subtitle, breadcrumbs = [], photo, photoAlt = '', children }) {
     return (
-        <section className={`page-banner-root ${className}`.trim()} aria-labelledby="banner-heading">
-            <div className="page-banner-pattern" aria-hidden="true" />
-            <div className="container page-banner-container">
-                {breadcrumbs && breadcrumbs.length > 0 && (
-                    <nav className="page-banner-breadcrumb" aria-label="Breadcrumb">
-                        <ol className="breadcrumb-list">
-                            {breadcrumbs.map((crumb, idx) => {
-                                const isLast = idx === breadcrumbs.length - 1;
-                                return (
-                                    <li key={idx} className={`breadcrumb-item ${isLast ? 'active' : ''}`}>
-                                        {crumb.to && !isLast ? (
-                                            <Link to={crumb.to} className="breadcrumb-link">
-                                                {crumb.label}
-                                            </Link>
-                                        ) : (
-                                            <span className="breadcrumb-current" aria-current={isLast ? 'page' : undefined}>
-                                                {crumb.label}
-                                            </span>
-                                        )}
-                                        {!isLast && (
-                                            <span className="breadcrumb-separator" aria-hidden="true">
-                                                /
-                                            </span>
-                                        )}
+        <section className={`so-banner ${photo ? 'so-banner--photo' : ''}`} aria-labelledby="banner-heading">
+            <div className="so-wrap so-banner__grid">
+                <div className="so-banner__text">
+                    {breadcrumbs.length > 0 && (
+                        <nav aria-label="Breadcrumb">
+                            <ol className="so-crumbs">
+                                {breadcrumbs.map((crumb, i) => (
+                                    <li key={crumb.label}>
+                                        {crumb.to && i < breadcrumbs.length - 1
+                                            ? <Link to={crumb.to}>{crumb.label}</Link>
+                                            : <span aria-current="page">{crumb.label}</span>}
                                     </li>
-                                );
-                            })}
-                        </ol>
-                    </nav>
-                )}
-
-                {eyebrow && (
-                    <div className="page-banner-eyebrow" aria-hidden="true">
-                        {eyebrow}
-                    </div>
-                )}
-
-                <h1 id="banner-heading" className="page-banner-title">
-                    {title}
-                </h1>
-
-                {subtitle && (
-                    <p className="page-banner-subtitle">
-                        {subtitle}
-                    </p>
-                )}
+                                ))}
+                            </ol>
+                        </nav>
+                    )}
+                    <h1 id="banner-heading">{title}</h1>
+                    {subtitle && <p>{subtitle}</p>}
+                    {children && <div className="so-actions">{children}</div>}
+                </div>
             </div>
+            {photo && <Photo name={photo} alt={photoAlt} eager sizes="(min-width: 900px) 50vw, 100vw" className="so-banner__photo" />}
         </section>
     );
 }

@@ -29,7 +29,7 @@ export default function StatCard({
                 <div className="soet-stat-number">{value}</div>
                 <div className="soet-stat-label">{label}</div>
                 {trend && (
-                    <div style={{ marginTop: '4px', fontSize: '12px', fontWeight: 600, color: 'var(--indigo-600, #4A3FC0)' }}>
+                    <div style={{ marginTop: '4px', fontSize: '13px', fontWeight: 600, color: 'var(--indigo-600)' }}>
                         {trend}
                     </div>
                 )}

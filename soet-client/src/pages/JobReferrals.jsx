@@ -56,10 +56,10 @@ export default function JobReferrals({ isEmbedded = false }) {
             {/* Header Action Bar */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
                 <div>
-                    <h2 style={{ color: '#1E1760', margin: '0 0 4px 0', fontSize: '20px', fontWeight: 800 }}>
-                        Active Job &amp; Internship Openings
+                    <h2 style={{ color: 'var(--indigo-900)', margin: '0 0 4px 0', fontSize: '20px', fontWeight: 800 }}>
+                        Open jobs and internships
                     </h2>
-                    <span style={{ fontSize: '13px', color: '#6B7280' }}>
+                    <span style={{ fontSize: '14px', color: 'var(--text-muted)' }}>
                         Curated referral opportunities posted directly by SoET Alumni and Placement Cell
                     </span>
                 </div>
@@ -68,17 +68,17 @@ export default function JobReferrals({ isEmbedded = false }) {
                         onClick={() => setShowForm(!showForm)}
                         style={{
                             padding: '9px 18px',
-                            background: showForm ? '#EF4444' : '#1E1760',
+                            background: showForm ? 'var(--danger-700)' : 'var(--indigo-900)',
                             color: '#ffffff',
                             border: 'none',
-                            borderRadius: '8px',
+                            borderRadius: '6px',
                             fontWeight: 700,
-                            fontSize: '13px',
+                            fontSize: '14px',
                             cursor: 'pointer',
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '7px',
-                            boxShadow: '0 2px 6px rgba(30, 23, 96, 0.2)'
+                            boxShadow: '0 2px 6px rgba(12, 39, 71, 0.2)'
                         }}
                     >
                         <i className={`fas ${showForm ? 'fa-times' : 'fa-plus'}`} />
@@ -92,18 +92,18 @@ export default function JobReferrals({ isEmbedded = false }) {
                 <div
                     style={{
                         background: '#ffffff',
-                        borderRadius: '16px',
-                        border: '1px solid #C7D2FE',
+                        borderRadius: '6px',
+                        border: '1px solid var(--indigo-100)',
                         padding: '28px',
                         marginBottom: '28px',
-                        boxShadow: '0 6px 16px rgba(79, 70, 229, 0.08)'
+                        boxShadow: 'none'
                     }}
                 >
-                    <div style={{ borderBottom: '1px solid #F3F4F6', paddingBottom: '14px', marginBottom: '20px' }}>
-                        <h3 style={{ margin: '0 0 4px 0', color: '#1E1760', fontSize: '18px', fontWeight: 800 }}>
-                            Publish a New Career Referral
+                    <div style={{ borderBottom: '1px solid var(--line)', paddingBottom: '14px', marginBottom: '20px' }}>
+                        <h3 style={{ margin: '0 0 4px 0', color: 'var(--indigo-900)', fontSize: '18px', fontWeight: 800 }}>
+                            Share an opening
                         </h3>
-                        <p style={{ margin: 0, fontSize: '13px', color: '#6B7280' }}>
+                        <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-muted)' }}>
                             Help juniors and peers find jobs, internships, or off-campus referral openings.
                         </p>
                     </div>
@@ -111,82 +111,82 @@ export default function JobReferrals({ isEmbedded = false }) {
                     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                    Job / Internship Title <span style={{ color: '#DC2626' }}>*</span>
+                                <label htmlFor="jobreferrals-field-1" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                    Job title <span style={{ color: 'var(--danger-700)' }}>*</span>
                                 </label>
-                                <input
+                                <input id="jobreferrals-field-1"
                                     required
                                     type="text"
                                     placeholder="e.g. Software Development Engineer - I"
                                     value={formData.title}
                                     onChange={e => setFormData({ ...formData, title: e.target.value })}
-                                    style={{ width: '100%', padding: '10px 12px', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '13px', boxSizing: 'border-box' }}
+                                    style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line-strong)', borderRadius: '6px', fontSize: '14px', boxSizing: 'border-box' }}
                                 />
                             </div>
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                    Hiring Company <span style={{ color: '#DC2626' }}>*</span>
+                                <label htmlFor="jobreferrals-field-2" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                    Company <span style={{ color: 'var(--danger-700)' }}>*</span>
                                 </label>
-                                <input
+                                <input id="jobreferrals-field-2"
                                     required
                                     type="text"
                                     placeholder="e.g. Microsoft, Oracle, Razorpay"
                                     value={formData.company}
                                     onChange={e => setFormData({ ...formData, company: e.target.value })}
-                                    style={{ width: '100%', padding: '10px 12px', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '13px', boxSizing: 'border-box' }}
+                                    style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line-strong)', borderRadius: '6px', fontSize: '14px', boxSizing: 'border-box' }}
                                 />
                             </div>
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                    Application / Referral URL <span style={{ color: '#DC2626' }}>*</span>
+                                <label htmlFor="jobreferrals-field-3" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                    Application link <span style={{ color: 'var(--danger-700)' }}>*</span>
                                 </label>
-                                <input
+                                <input id="jobreferrals-field-3"
                                     required
                                     type="url"
                                     placeholder="https://..."
                                     value={formData.link}
                                     onChange={e => setFormData({ ...formData, link: e.target.value })}
-                                    style={{ width: '100%', padding: '10px 12px', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '13px', boxSizing: 'border-box' }}
+                                    style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line-strong)', borderRadius: '6px', fontSize: '14px', boxSizing: 'border-box' }}
                                 />
                             </div>
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                    Application Deadline <span style={{ color: '#DC2626' }}>*</span>
+                                <label htmlFor="jobreferrals-field-4" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                    Apply by <span style={{ color: 'var(--danger-700)' }}>*</span>
                                 </label>
-                                <input
+                                <input id="jobreferrals-field-4"
                                     required
                                     type="date"
                                     value={formData.expiresAt}
                                     onChange={e => setFormData({ ...formData, expiresAt: e.target.value })}
-                                    style={{ width: '100%', padding: '10px 12px', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '13px', boxSizing: 'border-box' }}
+                                    style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line-strong)', borderRadius: '6px', fontSize: '14px', boxSizing: 'border-box' }}
                                 />
                             </div>
                             <div>
-                                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                    Eligible Branch Department
+                                <label htmlFor="jobreferrals-field-5" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                    Eligible branch
                                 </label>
-                                <select
+                                <select id="jobreferrals-field-5"
                                     value={formData.branch}
                                     onChange={e => setFormData({ ...formData, branch: e.target.value })}
-                                    style={{ width: '100%', padding: '10px 12px', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '13px', boxSizing: 'border-box' }}
+                                    style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line-strong)', borderRadius: '6px', fontSize: '14px', boxSizing: 'border-box' }}
                                 >
-                                    <option value="">Open to All Engineering Branches</option>
+                                    <option value="">Open to all branches</option>
                                     {branches.map(b => <option key={b._id} value={b._id}>{b.name}</option>)}
                                 </select>
                             </div>
                         </div>
 
                         <div>
-                            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#1E1760', marginBottom: '6px' }}>
-                                Job Description &amp; Candidate Requirements <span style={{ color: '#DC2626' }}>*</span>
+                            <label htmlFor="jobreferrals-field-6" style={{ display: 'block', fontSize: '14px', fontWeight: 700, color: 'var(--indigo-900)', marginBottom: '6px' }}>
+                                Description and requirements <span style={{ color: 'var(--danger-700)' }}>*</span>
                             </label>
-                            <textarea
+                            <textarea id="jobreferrals-field-6"
                                 required
                                 rows={4}
                                 placeholder="Details about responsibilities, eligibility criteria, required skills..."
                                 value={formData.description}
                                 onChange={e => setFormData({ ...formData, description: e.target.value })}
-                                style={{ width: '100%', padding: '10px 12px', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '13px', boxSizing: 'border-box', resize: 'vertical' }}
+                                style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line-strong)', borderRadius: '6px', fontSize: '14px', boxSizing: 'border-box', resize: 'vertical' }}
                             />
                         </div>
 
@@ -194,14 +194,14 @@ export default function JobReferrals({ isEmbedded = false }) {
                             <button
                                 type="button"
                                 onClick={() => setShowForm(false)}
-                                style={{ padding: '9px 18px', background: '#F3F4F6', color: '#4B5563', border: 'none', borderRadius: '6px', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
+                                style={{ padding: '9px 18px', background: 'var(--line)', color: 'var(--text-body)', border: 'none', borderRadius: '6px', fontWeight: 600, fontSize: '14px', cursor: 'pointer' }}
                             >
                                 Cancel
                             </button>
                             <button
                                 type="submit"
                                 disabled={submitting}
-                                style={{ padding: '9px 24px', background: '#10B981', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '13px', cursor: submitting ? 'not-allowed' : 'pointer' }}
+                                style={{ padding: '9px 24px', background: 'var(--indigo-800)', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 700, fontSize: '14px', cursor: submitting ? 'not-allowed' : 'pointer' }}
                             >
                                 {submitting ? 'Publishing...' : 'Publish Referral'}
                             </button>
@@ -212,8 +212,8 @@ export default function JobReferrals({ isEmbedded = false }) {
 
             {loading && (
                 <div style={{ padding: '40px', textAlign: 'center' }}>
-                    <i className="fas fa-circle-notch fa-spin fa-2x" style={{ color: '#1E1760', marginBottom: '12px' }} />
-                    <p style={{ margin: 0, fontWeight: 600, color: '#1E1760' }}>Loading Job Openings...</p>
+                    <i className="fas fa-circle-notch fa-spin fa-2x" style={{ color: 'var(--indigo-900)', marginBottom: '12px' }} />
+                    <p style={{ margin: 0, fontWeight: 600, color: 'var(--indigo-900)' }}>Loading openings</p>
                 </div>
             )}
 
@@ -224,45 +224,45 @@ export default function JobReferrals({ isEmbedded = false }) {
                         key={job._id}
                         style={{
                             background: '#ffffff',
-                            borderRadius: '14px',
-                            border: '1px solid #E8E6FA',
+                            borderRadius: '6px',
+                            border: '1px solid var(--line)',
                             padding: '24px',
                             boxShadow: '0 2px 6px rgba(0,0,0,0.02)',
-                            borderLeft: '5px solid #1E1760',
+                            borderLeft: '5px solid var(--indigo-900)',
                             transition: 'all 0.15s ease'
                         }}
                     >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '10px' }}>
                             <div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                                    <span style={{ background: '#EEF2FF', color: '#4F46E5', padding: '3px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase' }}>
+                                    <span style={{ background: 'var(--indigo-100)', color: 'var(--indigo-800)', padding: '3px 10px', borderRadius: '6px', fontSize: '13px', fontWeight: 700, textTransform: 'capitalize' }}>
                                         {job.company}
                                     </span>
                                     {job.branch?.name && (
-                                        <span style={{ background: '#ECFDF5', color: '#047857', padding: '3px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 600 }}>
+                                        <span style={{ background: 'var(--ok-100)', color: 'var(--ok-700)', padding: '3px 10px', borderRadius: '6px', fontSize: '13px', fontWeight: 600 }}>
                                             {job.branch.name}
                                         </span>
                                     )}
                                 </div>
-                                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#1E1760' }}>
+                                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: 'var(--indigo-900)' }}>
                                     {job.title}
                                 </h3>
                             </div>
 
                             <div style={{ textAlign: 'right' }}>
-                                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#DC2626', background: '#FEF2F2', padding: '4px 10px', borderRadius: '6px', fontWeight: 600 }}>
+                                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '13px', color: 'var(--danger-700)', background: 'var(--danger-100)', padding: '4px 10px', borderRadius: '6px', fontWeight: 600 }}>
                                     <i className="fas fa-clock" /> Closes: {new Date(job.expiresAt).toLocaleDateString()}
                                 </span>
                             </div>
                         </div>
 
-                        <p style={{ margin: '0 0 16px 0', fontSize: '13px', color: '#4B5563', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
+                        <p style={{ margin: '0 0 16px 0', fontSize: '14px', color: 'var(--text-body)', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
                             {job.description}
                         </p>
 
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '14px', borderTop: '1px solid #F3F4F6' }}>
-                            <span style={{ fontSize: '12px', color: '#9CA3AF' }}>
-                                Posted by: <strong style={{ color: '#1E1760' }}>{job.alumni?.name || 'Portal Member'}</strong>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '14px', borderTop: '1px solid var(--line)' }}>
+                            <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
+                                Posted by: <strong style={{ color: 'var(--indigo-900)' }}>{job.alumni?.name || 'Portal Member'}</strong>
                             </span>
 
                             <a
@@ -274,26 +274,26 @@ export default function JobReferrals({ isEmbedded = false }) {
                                     alignItems: 'center',
                                     gap: '6px',
                                     padding: '8px 18px',
-                                    background: '#1E1760',
+                                    background: 'var(--indigo-900)',
                                     color: '#ffffff',
-                                    borderRadius: '8px',
-                                    fontSize: '13px',
+                                    borderRadius: '6px',
+                                    fontSize: '14px',
                                     fontWeight: 700,
                                     textDecoration: 'none',
-                                    boxShadow: '0 2px 4px rgba(30, 23, 96, 0.2)'
+                                    boxShadow: 'none'
                                 }}
                             >
-                                Apply Now <i className="fas fa-external-link-alt" style={{ fontSize: '11px' }} />
+                                Apply now <i className="fas fa-external-link-alt" style={{ fontSize: '13px' }} />
                             </a>
                         </div>
                     </div>
                 ))}
 
                 {!loading && jobs.length === 0 && (
-                    <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #E8E6FA', padding: '48px', textAlign: 'center', color: '#9CA3AF' }}>
-                        <i className="fas fa-briefcase fa-3x" style={{ color: '#D1D5DB', marginBottom: '12px', display: 'block' }} />
-                        <h3 style={{ margin: '0 0 6px 0', color: '#1E1760', fontSize: '16px', fontWeight: 700 }}>No Active Referrals</h3>
-                        <p style={{ margin: 0, fontSize: '13px' }}>Check back soon or post a new referral opportunity if you are an alumnus.</p>
+                    <div style={{ background: '#ffffff', borderRadius: '6px', border: '1px solid var(--line)', padding: '48px', textAlign: 'center', color: 'var(--text-muted)' }}>
+                        <i className="fas fa-briefcase fa-3x" style={{ color: 'var(--line-strong)', marginBottom: '12px', display: 'block' }} />
+                        <h3 style={{ margin: '0 0 6px 0', color: 'var(--indigo-900)', fontSize: '16px', fontWeight: 700 }}>No openings right now</h3>
+                        <p style={{ margin: 0, fontSize: '14px' }}>Check back soon or post a new referral opportunity if you are an alumnus.</p>
                     </div>
                 )}
             </div>
@@ -306,7 +306,7 @@ export default function JobReferrals({ isEmbedded = false }) {
 
     return (
         <DashboardLayout
-            title="Job & Internship Referrals"
+            title="Jobs and internships"
             subtitle="Campus and industry openings posted by alumni and training & placement cell"
             navItems={navItems}
             activeKey="job-referrals"
@@ -320,25 +320,25 @@ export default function JobReferrals({ isEmbedded = false }) {
                             alignItems: 'center',
                             gap: '7px',
                             padding: '8px 14px',
-                            background: '#10B981',
+                            background: 'var(--indigo-800)',
                             color: '#ffffff',
-                            borderRadius: '8px',
+                            borderRadius: '6px',
                             fontWeight: 600,
-                            fontSize: '13px',
+                            fontSize: '14px',
                             textDecoration: 'none',
-                            boxShadow: '0 2px 4px rgba(16, 185, 129, 0.25)',
+                            boxShadow: 'none',
                             transition: 'all 0.15s ease'
                         }}
                     >
                         <i className="fas fa-comments" />
-                        <span>Chat Rooms</span>
+                        <span>Chat</span>
                         <span style={{
-                            background: '#047857',
+                            background: 'var(--ok-700)',
                             color: '#fff',
-                            fontSize: '10px',
+                            fontSize: '12px',
                             padding: '2px 5px',
-                            borderRadius: '10px',
-                            textTransform: 'uppercase'
+                            borderRadius: '6px',
+                            textTransform: 'capitalize'
                         }}>Live</span>
                     </Link>
                 </div>
