@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 import PageBanner from '../components/PageBanner';
 import Section from '../components/site/Section';
 import Photo from '../components/site/Photo';
@@ -11,8 +12,7 @@ export default function Departments() {
     return (
         <>
             <SEO
-                title="Engineering Departments | SOET Ujjain"
-                description="Six engineering departments at SOET, Samrat Vikramaditya University, Ujjain: programmes, staff, laboratories, placements and syllabus for each."
+                {...PAGE_META['/departments']}
                 canonicalUrl="/departments"
             />
             <PageBanner

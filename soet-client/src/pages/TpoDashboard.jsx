@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import axios from 'axios';
 import toast from 'react-hot-toast';
 import * as XLSX from 'xlsx';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import { getRoleNavItems } from '../utils/dashboardNav';
 import { resolveAssetUrl } from '../utils/assetUrl';
-
-const API_URL = import.meta.env.VITE_API_BASE_URL || '';
+import { safeHref } from '../utils/safeHref';
+import { fetchAllPages } from '../utils/fetchAllPages';
 
 const COLUMN_LABELS = {
     enrollmentNo: 'Enrolment no.', name: 'Name', branch: 'Branch', currentYear: 'Year', cgpa: 'CGPA',
@@ -16,7 +15,7 @@ const COLUMN_LABELS = {
 };
 
 export default function TpoDashboard() {
-    const { logout } = useAuth();
+    const { api } = useAuth();
     const navigate = useNavigate();
     const [branches, setBranches] = useState([]);
     
@@ -56,7 +55,7 @@ export default function TpoDashboard() {
     const navItems = getRoleNavItems('tpo', 'directory');
 
     useEffect(() => {
-        axios.get(`${API_URL}/api/branches`, { withCredentials: true })
+        api.get('/branches')
             .then(res => setBranches(res.data))
             .catch(() => toast.error('Failed to load branches'));
     }, []);
@@ -65,17 +64,17 @@ export default function TpoDashboard() {
         fetchStudents();
     }, [pagination.page, sort.field, sort.order]);
 
-    const fetchStudents = async () => {
+    const fetchStudents = async (page = pagination.page) => {
         setLoadingStudents(true);
         try {
             const params = {
-                page: pagination.page,
+                page,
                 limit: pagination.limit,
                 sort: sort.field,
                 order: sort.order,
                 ...filters
             };
-            const res = await axios.get(`${API_URL}/api/tpo/students`, { params, withCredentials: true });
+            const res = await api.get('/tpo/students', { params });
             setStudents(res.data.data);
             setPagination(res.data.pagination);
         } catch (error) {
@@ -87,8 +86,9 @@ export default function TpoDashboard() {
 
     const handleFilterSubmit = (e) => {
         e.preventDefault();
-        setPagination(prev => ({ ...prev, page: 1 }));
-        fetchStudents();
+        // Changing the page reloads the list by itself; on page 1 it has to be asked.
+        if (pagination.page === 1) fetchStudents();
+        else setPagination(prev => ({ ...prev, page: 1 }));
     };
 
     const handleSort = (field) => {
@@ -99,11 +99,8 @@ export default function TpoDashboard() {
     };
 
     const exportData = (type) => {
-        axios.get(`${API_URL}/api/tpo/students`, {
-            params: { ...filters, limit: 10000 },
-            withCredentials: true
-        }).then(res => {
-            const data = res.data.data.map(s => ({
+        fetchAllPages(params => api.get('/tpo/students', { params: { ...filters, ...params } })).then(records => {
+            const data = records.map(s => ({
                 'Enrollment No': s.enrollmentNo,
                 'Name': s.name,
                 'Email': s.email,
@@ -133,7 +130,7 @@ export default function TpoDashboard() {
     const openStudentDetails = async (id) => {
         setSelectedStudent(id);
         try {
-            const res = await axios.get(`${API_URL}/api/tpo/students/${id}`, { withCredentials: true });
+            const res = await api.get(`/tpo/students/${id}`);
             setStudentDetails(res.data);
         } catch (error) {
             toast.error('Failed to load student details');
@@ -658,12 +655,12 @@ export default function TpoDashboard() {
                                                 </a>
                                             )}
                                             {studentDetails.profile?.linkedin && (
-                                                <a href={studentDetails.profile.linkedin} target="_blank" rel="noreferrer" style={{ background: '#0A66C2', color: '#fff', padding: '5px 12px', borderRadius: '6px', textDecoration: 'none', fontSize: '13px', fontWeight: 600 }}>
+                                                <a href={safeHref(studentDetails.profile.linkedin)} target="_blank" rel="noreferrer" style={{ background: '#0A66C2', color: '#fff', padding: '5px 12px', borderRadius: '6px', textDecoration: 'none', fontSize: '13px', fontWeight: 600 }}>
                                                     <i className="fab fa-linkedin" /> LinkedIn
                                                 </a>
                                             )}
                                             {studentDetails.profile?.github && (
-                                                <a href={studentDetails.profile.github} target="_blank" rel="noreferrer" style={{ background: '#24292F', color: '#fff', padding: '5px 12px', borderRadius: '6px', textDecoration: 'none', fontSize: '13px', fontWeight: 600 }}>
+                                                <a href={safeHref(studentDetails.profile.github)} target="_blank" rel="noreferrer" style={{ background: '#24292F', color: '#fff', padding: '5px 12px', borderRadius: '6px', textDecoration: 'none', fontSize: '13px', fontWeight: 600 }}>
                                                     <i className="fab fa-github" /> GitHub
                                                 </a>
                                             )}

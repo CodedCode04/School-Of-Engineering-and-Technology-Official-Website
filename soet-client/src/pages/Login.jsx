@@ -33,14 +33,14 @@ export default function Login() {
         try {
             const result = await googleLogin(credential);
             if (result.requiresRegistration) {
-                navigate('/register/student', {
+                navigate(`/register/${activeLoginTab}`, {
                     state: { googleRegistration: { ...result.profile, registrationToken: result.registrationToken } }
                 });
                 return;
             }
 
             toast.success('Logged in');
-            navigate('/student-dashboard');
+            navigate(result.user.role === 'alumni' ? '/alumni' : '/student-dashboard');
         } catch (error) {
             const message = error.response?.data?.error || 'Google sign-in failed. Please try again.';
             setErrorMessage(message);
@@ -121,6 +121,18 @@ export default function Login() {
                 <button
                     type="button"
                     role="tab"
+                    aria-selected={activeLoginTab === 'alumni'}
+                    className={activeLoginTab === 'alumni' ? 'is-active' : ''}
+                    onClick={() => {
+                        setActiveLoginTab('alumni');
+                        setErrorMessage('');
+                    }}
+                >
+                    Alumni
+                </button>
+                <button
+                    type="button"
+                    role="tab"
                     aria-selected={activeLoginTab === 'staff'}
                     className={activeLoginTab === 'staff' ? 'is-active' : ''}
                     onClick={() => {
@@ -128,7 +140,7 @@ export default function Login() {
                         setErrorMessage('');
                     }}
                 >
-                    Faculty, HOD or alumni
+                    Faculty or HOD
                 </button>
             </div>
 
@@ -152,8 +164,8 @@ export default function Login() {
             )}
 
             <form onSubmit={handleSubmit} noValidate>
-                {activeLoginTab === 'student' && (
-                    <div className="soet-student-google-login" role="region" aria-label="Student Google sign-in">
+                {activeLoginTab !== 'staff' && (
+                    <div className="soet-student-google-login" role="region" aria-label="Google sign-in">
                         <GoogleSignInButton
                             onCredential={handleGoogleCredential}
                             onError={() => setErrorMessage('Google sign-in didn’t load. Log in with your email instead.')}
@@ -260,18 +272,16 @@ export default function Login() {
                 </Button>
 
                 <footer className="soet-login-register-footer">
-                    {activeLoginTab === 'student' ? (
+                    {activeLoginTab !== 'staff' ? (
                         <span>
-                            No account yet? <Link to="/register/student">Create a student account</Link>
+                            No account yet? <Link to={`/register/${activeLoginTab}`}>Create {activeLoginTab === 'alumni' ? 'an alumni' : 'a student'} account</Link>
                         </span>
                     ) : (
                         <span>
                             No account yet? Register as{' '}
                             <Link to="/register/teacher">faculty</Link>
-                            {', '}
-                            <Link to="/register/hod">HOD</Link>
                             {' or '}
-                            <Link to="/register/alumni">alumni</Link>
+                            <Link to="/register/hod">HOD</Link>
                         </span>
                     )}
                 </footer>

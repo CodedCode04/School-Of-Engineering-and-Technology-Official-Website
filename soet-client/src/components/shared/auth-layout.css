@@ -24,7 +24,7 @@
 
 .soet-login-role-tabs {
     display: grid;
-    grid-template-columns: 1fr 1.5fr;
+    grid-template-columns: 1fr 1fr 1.4fr;
     gap: 4px;
     padding: 4px;
     margin-bottom: 20px;
@@ -151,7 +151,7 @@
     }
 
     .soet-login-role-tabs {
-        grid-template-columns: 1fr 1.4fr;
+        grid-template-columns: 1fr 1fr 1.4fr;
     }
 
     .soet-login-role-tabs button {

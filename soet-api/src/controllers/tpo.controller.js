@@ -67,7 +67,7 @@ export const getStudents = async (req, res, next) => {
         const { page: safePage, limit: safeLimit, skip } = getPagination(req.query, 10);
         const allowedSortFields = new Set(['name', 'createdAt', 'currentCgpa', 'enrollmentNo']);
         const safeSort = allowedSortFields.has(sort) ? sort : 'name';
-        const sortObj = { [safeSort]: order === 'desc' ? -1 : 1 };
+        const sortObj = { [safeSort]: order === 'desc' ? -1 : 1, _id: 1 };
 
         const students = await StudentProfile.find(query)
             .populate('branch', 'name code')

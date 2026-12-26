@@ -10,6 +10,7 @@
 import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
 import path from 'path';
+import { httpError } from '../utils/http-error.js';
 
 const BUCKET = process.env.SUPABASE_BUCKET || 'soet-assets';
 let supabaseClient;
@@ -58,13 +59,13 @@ const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20 MB
  */
 export const uploadFile = async ({ buffer, mimetype, originalname, folder = 'general' }) => {
     if (!ALLOWED_MIME_TYPES.has(mimetype)) {
-        throw new Error(`File type "${mimetype}" is not allowed`);
+        throw httpError(400, `File type "${mimetype}" is not allowed`);
     }
     if (buffer.byteLength > MAX_FILE_SIZE) {
-        throw new Error('File exceeds the 20 MB size limit');
+        throw httpError(413, 'File exceeds the 20 MB size limit');
     }
 
-    const ext = path.extname(originalname).toLowerCase().replace(/[^a-z0-9.]/g, '') || 'bin';
+    const ext = path.extname(originalname).toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
     const year = new Date().getFullYear();
     const storageKey = `${folder}/${year}/${crypto.randomUUID()}.${ext}`;
 

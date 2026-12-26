@@ -17,7 +17,7 @@ export default function Register() {
     const { role } = useParams(); // student, teacher, hod, alumni
     const navigate = useNavigate();
     const location = useLocation();
-    const { register, googleLogin, registerGoogleStudent } = useAuth();
+    const { register, googleLogin, registerGoogleUser } = useAuth();
     
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
@@ -30,6 +30,7 @@ export default function Register() {
     const [errorMessage, setErrorMessage] = useState('');
     const [googleRegistration, setGoogleRegistration] = useState(null);
 
+    const canUseGoogle = role === 'student' || role === 'alumni';
     const roleDisplayName = role ? role.charAt(0).toUpperCase() + role.slice(1) : 'Student';
     const pageTitle = `${roleDisplayName} Registration`;
     const pageSubtitle = "Create your institutional account to access the SoET portal.";
@@ -49,14 +50,14 @@ export default function Register() {
     }, [pageTitle]);
 
     useEffect(() => {
-        const registration = role === 'student' ? location.state?.googleRegistration : null;
+        const registration = canUseGoogle ? location.state?.googleRegistration : null;
         if (!registration?.registrationToken) return;
 
         setGoogleRegistration(registration);
         setName(registration.name);
         setEmail(registration.email);
         setPassword('');
-    }, [location.state, role]);
+    }, [location.state, canUseGoogle]);
 
     useEffect(() => {
         const fetchBranches = async () => {
@@ -104,7 +105,7 @@ export default function Register() {
         setIsSubmitting(true);
         try {
             if (googleRegistration) {
-                await registerGoogleStudent(googleRegistration.registrationToken, branch);
+                await registerGoogleUser(googleRegistration.registrationToken, role, branch);
             } else {
                 await register({ name, email, password, role, branch });
             }
@@ -146,12 +147,12 @@ export default function Register() {
                 setName(registration.name);
                 setEmail(registration.email);
                 setPassword('');
-                navigate('/register/student', { replace: true, state: { googleRegistration: registration } });
+                navigate(`/register/${role}`, { replace: true, state: { googleRegistration: registration } });
                 return;
             }
 
-            toast.success('Student sign-in successful! Redirecting...');
-            navigate('/student-dashboard');
+            toast.success('You already have an account. Logged in.');
+            navigate(result.user.role === 'alumni' ? '/alumni' : '/student-dashboard');
         } catch (error) {
             const message = error.response?.data?.error || 'Google sign-up failed. Please try again.';
             setErrorMessage(message);
@@ -167,7 +168,7 @@ export default function Register() {
             subtitle={pageSubtitle}
             error={errorMessage}
         >
-            {role === 'student' && !googleRegistration && (
+            {canUseGoogle && !googleRegistration && (
                 <div className="soet-student-google-register">
                     <GoogleSignInButton
                         text="signup_with"

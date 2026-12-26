@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { departmentMeta } from '../constants/pageMeta';
 import PageBanner from '../components/PageBanner';
 import SubNav from '../components/SubNav';
 import Button from '../components/Button';
@@ -41,8 +42,7 @@ export default function Department() {
     return (
         <>
             <SEO
-                title={`${dept.name} | SOET Ujjain`}
-                description={`${dept.name} at SOET, Ujjain: ${dept.summary} Programmes, laboratory, faculty and syllabus.`}
+                {...departmentMeta(dept)}
                 canonicalUrl={`/departments/${dept.slug}`}
             />
             <PageBanner

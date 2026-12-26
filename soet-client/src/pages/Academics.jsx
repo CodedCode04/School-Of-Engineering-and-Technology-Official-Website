@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 import PageBanner from '../components/PageBanner';
 import SubNav from '../components/SubNav';
 import Button from '../components/Button';
@@ -32,8 +33,7 @@ export default function Academics() {
     return (
         <>
             <SEO
-                title="B.Tech & M.Tech Programs | Engineering Courses at SOET Samrat Vikramaditya University, Ujjain"
-                description="Explore B.Tech and M.Tech engineering courses at SOET Samrat Vikramaditya University in Ujjain, Madhya Pradesh."
+                {...PAGE_META['/academics']}
                 keywords="B.Tech colleges in Ujjain, M.Tech colleges in Madhya Pradesh, SOET Samrat Vikramaditya University, engineering courses Ujjain"
                 canonicalUrl={canonicalPath}
                 schemaData={[

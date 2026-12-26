@@ -35,7 +35,7 @@ export default function SendNotificationPage() {
         try {
             const target = { scope };
             if (scope === 'role') target.role = targetRole;
-            if (scope === 'branch') target.branch = user?.role === 'hod' ? user.branch : selectedBranch;
+            if (scope === 'branch') target.branch = user?.role === 'hod' ? (user.branch?._id || user.branch) : selectedBranch;
             if (scope === 'user') target.user = targetUserId;
 
             await api.post('/notifications', {
@@ -48,7 +48,7 @@ export default function SendNotificationPage() {
             toast.success("Notification dispatched successfully!");
             navigate('/notifications');
         } catch (error) {
-            toast.error(error.response?.data?.error || "Failed to send notification");
+            toast.error(error.response?.data?.details?.[0]?.message || error.response?.data?.error || "Failed to send notification");
         } finally {
             setSubmitting(false);
         }

@@ -50,13 +50,13 @@ export default function HodDashboard() {
 
                 const pendingData = pendingRes.status === 'fulfilled' ? (pendingRes.value.data || []) : [];
                 const verifiedData = verifiedRes.status === 'fulfilled' ? (verifiedRes.value.data || []) : [];
-                const announcementsData = announcementsRes.status === 'fulfilled' ? (announcementsRes.value.data?.data || announcementsRes.value.data || []) : [];
+                const announcementsCount = announcementsRes.status === 'fulfilled' ? (announcementsRes.value.data?.pagination?.total || 0) : 0;
                 const roomsData = roomsRes.status === 'fulfilled' ? (roomsRes.value.data || []) : [];
 
                 setStats({
                     pendingCount: pendingData.length,
                     verifiedCount: verifiedData.length,
-                    announcementsCount: announcementsData.length,
+                    announcementsCount,
                     channelsCount: roomsData.length,
                     loading: false
                 });

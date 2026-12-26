@@ -17,8 +17,9 @@ export const getAuditLogs = async (req, res, next) => {
         
         if (startDate || endDate) {
             query.createdAt = {};
-            if (startDate) query.createdAt.$gte = new Date(startDate);
-            if (endDate) query.createdAt.$lte = new Date(endDate);
+            if (startDate) query.createdAt.$gte = new Date(`${startDate}T00:00:00+05:30`);
+            // Dates are whole days in India, so the end date itself is included.
+            if (endDate) query.createdAt.$lte = new Date(`${endDate}T23:59:59.999+05:30`);
         }
 
         const logs = await AuditLog.find(query)

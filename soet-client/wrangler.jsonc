@@ -3,6 +3,7 @@
   "name": "school-of-engineering-and-technology-official-website",
   "compatibility_date": "2026-11-05",
   "main": "./src/worker.js",
+  "previews": {},
   "routes": [
     {
       "pattern": "soet.ac.in",

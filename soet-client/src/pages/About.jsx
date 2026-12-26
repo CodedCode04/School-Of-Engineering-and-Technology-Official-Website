@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 import PageBanner from '../components/PageBanner';
 import SubNav from '../components/SubNav';
 import Button from '../components/Button';
@@ -132,8 +133,7 @@ export default function About() {
     return (
         <>
             <SEO
-                title="About SOET | Premier Government Engineering Institute at Samrat Vikramaditya University, Ujjain"
-                description="Learn about SOET, its faculty, leadership, research, and engineering education at Samrat Vikramaditya University in Ujjain."
+                {...PAGE_META['/about']}
                 keywords="about SOET, government engineering institute Ujjain, Samrat Vikramaditya University faculty"
                 canonicalUrl="/about"
                 schemaData={{

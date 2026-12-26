@@ -4,9 +4,11 @@ import { Turnstile } from '@marsidev/react-turnstile';
 import PageBanner from '../components/PageBanner';
 import Section from '../components/site/Section';
 import Button from '../components/Button';
+import { fetchAllPages } from '../utils/fetchAllPages';
 import { getAnnouncements } from '../services/announcement.service.js';
 import { publicApi } from '../services/api.js';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 
 const resolveAssetUrl = (value) => {
     if (!value || value === '#' || /^(https?:|data:|blob:)/i.test(value)) {
@@ -22,7 +24,7 @@ const BREADCRUMBS = [
     { label: 'Announcements' }
 ];
 
-const CATEGORIES = ['all', 'academic', 'events', 'admissions', 'results', 'placement'];
+const CATEGORIES = ['all', 'general', 'academic', 'exam', 'event', 'placement', 'news'];
 
 export default function Announcements() {
     const location = useLocation();
@@ -42,8 +44,7 @@ export default function Announcements() {
         setIsFetching(true);
         setFetchError(null);
         try {
-            const res = await getAnnouncements();
-            setAnnouncements(res.data?.data || []);
+            setAnnouncements(await fetchAllPages(getAnnouncements));
         } catch (error) {
             console.error('Failed to load announcements', error);
             setFetchError('Something went wrong. Please try again.');
@@ -120,7 +121,7 @@ export default function Announcements() {
 
         try {
             await submitWithRetry({ email, turnstileToken });
-            setStatus({ type: 'success', message: 'Subscribed. New notices will arrive by email.' });
+            setStatus({ type: 'success', message: 'Thank you. Your email is on our notices list.' });
             setEmail('');
         } catch (error) {
             setStatus({ type: 'error', message: error.response?.data?.error || 'You were not subscribed. Check your connection and try again.' });
@@ -155,8 +156,7 @@ export default function Announcements() {
     return (
         <>
             <SEO
-                title="Announcements & Notices | SOET Ujjain"
-                description="Read the latest academic announcements, admissions notices, events, results, and placement updates from SOET, Samrat Vikramaditya University, Ujjain."
+                {...PAGE_META['/announcements']}
                 keywords="SOET announcements, SOET notices, Samrat Vikramaditya University engineering notices, SOET Ujjain news"
                 canonicalUrl="/announcements"
             />

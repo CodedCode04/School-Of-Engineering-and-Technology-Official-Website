@@ -141,7 +141,7 @@ npm run dev              # starts on http://localhost:5173
 |----------|----------|-------------|
 | `VITE_API_BASE_URL` | **Yes in production** | Backend base URL (default `http://localhost:5000`) |
 | `VITE_TURNSTILE_SITE_KEY` | No | Cloudflare Turnstile site key |
-| `VITE_GOOGLE_CLIENT_ID` | Required for student Google sign-in | Same Google OAuth web client ID as `GOOGLE_CLIENT_ID` |
+| `VITE_GOOGLE_CLIENT_ID` | Required for student and alumni Google sign-in | Same Google OAuth web client ID as `GOOGLE_CLIENT_ID` |
 
 All `VITE_*` values are public and embedded in the frontend build. Never put
 passwords, API secrets, service-role keys, or OAuth client secrets in the client
@@ -151,10 +151,10 @@ Create a Google OAuth 2.0 Web application client and add each frontend origin
 (for example, `http://localhost:5173`, `https://soet.ac.in`, and
 `https://www.soet.ac.in`) to its authorized JavaScript origins. Set the same
 client ID in the frontend and API environments.
-Google sign-in is available only to students. Existing student accounts can
-sign in directly; new students are sent to student registration with a
+Google sign-in is available only to students and alumni. Existing accounts can
+sign in directly; new users are sent to student or alumni registration with a
 short-lived server-signed registration ticket and choose a branch before the
-account is created. Faculty, HOD, and alumni continue to use portal credentials.
+account is created. Faculty and HOD continue to use portal credentials.
 
 ---
 
@@ -189,8 +189,9 @@ Authorization: Bearer <jwt_token>
 |--------|------|------|-------------|
 | POST | `/auth/register` | Public | Register (student/hod/teacher/alumni) |
 | POST | `/auth/login` | Public | Login → returns JWT |
-| POST | `/auth/google` | Public | Verify Google ID token; sign in student or issue registration ticket |
-| POST | `/auth/google/register` | Public | Create student account from a verified Google registration ticket and branch |
+| POST | `/auth/google` | Public | Verify Google ID token; sign in student or alumni, or issue registration ticket |
+| POST | `/auth/google/register` | Public | Create student or alumni account (pending approval) from a verified Google registration ticket, role and branch |
+| GET | `/verify/:code` | Public | Check a student ID card from its QR code (no phone, email or father's name) |
 | POST | `/auth/logout` | Public | Clear session |
 | GET | `/auth/me` | 🔐 Any | Get own user object |
 

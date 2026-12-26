@@ -1,5 +1,5 @@
 import express from 'express';
-import { authenticate } from '../middleware/auth.js';
+import { authenticate, authorize, requireApproved } from '../middleware/auth.js';
 import {
     createNotification,
     getNotifications,
@@ -9,17 +9,21 @@ import {
     editNotification,
     deleteNotification
 } from '../controllers/notification.controller.js';
+import { validate } from '../middleware/validate.js';
+import { notificationSchema } from '../utils/validators.js';
 
 const router = express.Router();
 
 router.use(authenticate);
 
-router.post('/', createNotification);
+const canSend = [requireApproved, authorize('admin', 'hod', 'tpo')];
+
+router.post('/', canSend, validate(notificationSchema), createNotification);
 router.get('/', getNotifications);
-router.get('/sent', getSentNotifications);
+router.get('/sent', canSend, getSentNotifications);
 router.put('/read-all', markAllRead);
 router.put('/:id/read', markRead);
-router.put('/:id', editNotification);
-router.delete('/:id', deleteNotification);
+router.put('/:id', canSend, editNotification);
+router.delete('/:id', canSend, deleteNotification);
 
 export default router;

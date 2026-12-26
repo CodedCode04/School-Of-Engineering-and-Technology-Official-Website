@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import { getRoleNavItems } from '../utils/dashboardNav';
 import StudentVerificationList from '../components/StudentVerificationList';
+import EnquiryInbox from '../components/EnquiryInbox';
 import SuccessStories from './SuccessStories';
 
 export default function AdminDashboard() {
@@ -234,6 +235,25 @@ export default function AdminDashboard() {
                     }}
                 >
                     <i className="fas fa-star" /> Alumni stories
+                </button>
+                <button
+                    onClick={() => handleTabChange('enquiries')}
+                    style={{
+                        padding: '10px 18px',
+                        borderRadius: '6px',
+                        border: 'none',
+                        background: activeTab === 'enquiries' ? 'var(--indigo-900)' : 'transparent',
+                        color: activeTab === 'enquiries' ? '#ffffff' : 'var(--text-muted)',
+                        fontWeight: 700,
+                        fontSize: '15px',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        transition: 'all 0.15s ease'
+                    }}
+                >
+                    <i className="fas fa-inbox" /> Enquiries
                 </button>
             </div>
 
@@ -512,6 +532,9 @@ export default function AdminDashboard() {
                     <SuccessStories />
                 </div>
             )}
+
+            {/* TAB 4: CONTACT FORM MESSAGES */}
+            {activeTab === 'enquiries' && <EnquiryInbox />}
         </DashboardLayout>
     );
 }

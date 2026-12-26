@@ -4,6 +4,7 @@ import 'dotenv/config';
 import { initSocket } from './socket.js';
 import mongoose from 'mongoose';
 import { syncApprovedCourses } from './utils/syncApprovedCourses.js';
+import { ensureChatRooms } from './utils/ensureChatRooms.js';
 
 const PORT = process.env.PORT || 5000;
 
@@ -11,6 +12,7 @@ const PORT = process.env.PORT || 5000;
 await connectDB();
 if (mongoose.connection.readyState === 1) {
     await syncApprovedCourses();
+    await ensureChatRooms();
     console.log('Approved course catalog is synchronized');
 } else {
     console.warn('Skipping approved course sync because MongoDB is not connected');

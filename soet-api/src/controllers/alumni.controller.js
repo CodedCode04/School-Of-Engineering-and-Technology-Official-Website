@@ -4,6 +4,9 @@ import MentorshipRequest from '../models/MentorshipRequest.js';
 import SuccessStory from '../models/SuccessStory.js';
 import Notification from '../models/Notification.js';
 import { uploadImage } from '../services/cloudinary.service.js';
+import User from '../models/User.js';
+import { escapeRegex } from '../utils/pagination.js';
+import { toWebUrl } from '../utils/safe-url.js';
 
 // ---- Alumni Profile ----
 export const getProfile = async (req, res, next) => {
@@ -18,7 +21,8 @@ export const getProfile = async (req, res, next) => {
 
 export const submitProfile = async (req, res, next) => {
     try {
-        const { enrollmentNo, branch, passingYear, company, role, location, email, phone, linkedin } = req.body;
+        const { enrollmentNo, branch, passingYear, company, role, location, email, phone } = req.body;
+        const linkedin = toWebUrl(req.body.linkedin, 'LinkedIn profile');
 
         // Upload photo to Cloudinary
         let photoUrl = '';
@@ -65,8 +69,8 @@ export const getDirectory = async (req, res, next) => {
         let query = {};
         if (branch) query.branch = branch;
         if (passingYear) query.passingYear = passingYear;
-        if (company) query.company = { $regex: company, $options: 'i' };
-        if (location) query.location = { $regex: location, $options: 'i' };
+        if (company) query.company = { $regex: escapeRegex(company), $options: 'i' };
+        if (location) query.location = { $regex: escapeRegex(location), $options: 'i' };
 
         const alumni = await AlumniProfile.find(query).populate('user', 'name status').populate('branch');
         const verifiedAlumni = alumni.filter(a => a.user && a.user.status === 'approved');
@@ -90,7 +94,9 @@ export const getJobReferrals = async (req, res, next) => {
 
 export const createJobReferral = async (req, res, next) => {
     try {
-        const { title, company, description, link, branch, expiresAt } = req.body;
+        const { title, company, description, expiresAt } = req.body;
+        const link = toWebUrl(req.body.link, 'Application link');
+        const branch = req.body.branch || undefined; // empty means open to all branches
         const referral = await JobReferral.create({
             alumni: req.user._id,
             title, company, description, link, branch, expiresAt
@@ -105,6 +111,12 @@ export const createJobReferral = async (req, res, next) => {
 export const createMentorshipRequest = async (req, res, next) => {
     try {
         const { alumniId, message } = req.body;
+        const alumni = await User.findOne({ _id: alumniId, role: 'alumni', status: 'approved' }).select('_id');
+        if (!alumni) return res.status(404).json({ error: 'Alumni not found' });
+
+        const open = await MentorshipRequest.exists({ student: req.user._id, alumni: alumniId, status: 'pending' });
+        if (open) return res.status(409).json({ error: 'You already have a request waiting with this person' });
+
         const request = await MentorshipRequest.create({
             student: req.user._id,
             alumni: alumniId,
@@ -143,7 +155,10 @@ export const getMentorshipRequests = async (req, res, next) => {
 export const updateMentorshipRequest = async (req, res, next) => {
     try {
         const { id } = req.params;
-        const { status } = req.body; // accepted | declined
+        const { status } = req.body;
+        if (!['accepted', 'declined'].includes(status)) {
+            return res.status(400).json({ error: 'Invalid status' });
+        }
         const request = await MentorshipRequest.findOne({ _id: id, alumni: req.user._id });
         if (!request) return res.status(404).json({ error: 'Request not found' });
 
@@ -194,7 +209,10 @@ export const createSuccessStory = async (req, res, next) => {
 export const updateSuccessStoryStatus = async (req, res, next) => {
     try {
         const { id } = req.params;
-        const { status } = req.body; // published | rejected
+        const { status } = req.body;
+        if (!['published', 'rejected'].includes(status)) {
+            return res.status(400).json({ error: 'Invalid status' });
+        }
         const story = await SuccessStory.findById(id);
         if (!story) return res.status(404).json({ error: 'Story not found' });
 

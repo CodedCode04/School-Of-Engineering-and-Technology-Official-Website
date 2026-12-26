@@ -6,22 +6,9 @@ export const createNotification = async (req, res, next) => {
     try {
         const { title, message, type, target, attachments } = req.body;
 
-        // Permissions check: HOD/Admin/TPO
-        const role = req.user.role;
-        if (!['admin', 'hod', 'tpo'].includes(role)) {
-            return res.status(403).json({ error: 'You are not authorized to send notifications' });
-        }
-
-        // Normalize branch identifiers: extract ObjectId string from populated object if needed
-        if (role === 'hod' && target.scope === 'branch') {
-            const targetBranchId = target.branch?._id?.toString() || target.branch?.toString();
-            const userBranchId   = req.user.branch?._id?.toString() || req.user.branch?.toString();
-            if (!targetBranchId || targetBranchId !== userBranchId) {
-                return res.status(403).json({ error: 'HOD can only target their own branch' });
-            }
-        }
-        if (role === 'tpo' && !['all', 'branch', 'role', 'user'].includes(target.scope)) {
-            // TPO can target students usually, but we allow them depending on the UI
+        // The route already limits this to approved admin, HOD and TPO accounts.
+        if (req.user.role === 'hod' && target.scope === 'branch' && target.branch !== req.user.branch?.toString()) {
+            return res.status(403).json({ error: 'HOD can only target their own branch' });
         }
 
         const notification = await Notification.create({

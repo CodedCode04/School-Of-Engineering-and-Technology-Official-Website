@@ -1,13 +1,13 @@
 import React from 'react';
 import PageBanner from '../components/PageBanner';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 
 export default function TermsConditions() {
     return (
         <>
             <SEO
-                title="Terms & Conditions | SOET Samrat Vikramaditya University, Ujjain"
-                description="Read the Terms and Conditions for using the School of Engineering and Technology, Samrat Vikramaditya University website."
+                {...PAGE_META['/terms-and-conditions']}
                 canonicalUrl="/terms-and-conditions"
             />
             <PageBanner

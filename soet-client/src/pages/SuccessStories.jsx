@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 import PageBanner from '../components/PageBanner';
 import { Button, Field, Input, Textarea, StatusBadge } from '../components/shared';
 
@@ -101,7 +102,7 @@ export default function SuccessStories({ standalone = false }) {
 
     return (
         <>
-            <SEO title="Alumni stories | SOET Ujjain" description="Graduates of SOET, Samrat Vikramaditya University, Ujjain, on their careers since leaving." canonicalUrl="/success-stories" />
+            <SEO {...PAGE_META['/success-stories']} canonicalUrl="/success-stories" />
             <PageBanner title="Alumni stories" subtitle="Graduates on what they did after SoET." breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Alumni stories' }]} />
             <div className="so-section"><div className="so-wrap">{content}</div></div>
         </>

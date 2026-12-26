@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 import PageBanner from '../components/PageBanner';
 import SubNav from '../components/SubNav';
 import Section from '../components/site/Section';
@@ -76,8 +77,7 @@ export default function Facilities() {
     return (
         <>
             <SEO
-                title="Facilities & Laboratories | SOET Ujjain"
-                description="Explore laboratories, campus infrastructure, technology, safety, and student facilities at SOET, Samrat Vikramaditya University, Ujjain."
+                {...PAGE_META['/facilities']}
                 keywords="SOET facilities, engineering laboratories Ujjain, SOET campus, Samrat Vikramaditya University facilities"
                 canonicalUrl="/facilities"
             />

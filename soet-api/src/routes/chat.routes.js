@@ -1,6 +1,7 @@
 import express from 'express';
 import multer from 'multer';
-import { authenticate } from '../middleware/auth.js';
+import { httpError } from '../utils/http-error.js';
+import { authenticate, requireApproved } from '../middleware/auth.js';
 import { getRooms, getMessages, sendMessage, deleteMessage } from '../controllers/chat.controller.js';
 import { uploadFile } from '../services/supabase.service.js';
 
@@ -18,7 +19,7 @@ const chatFileFilter = (req, file, cb) => {
     if (ALLOWED_CHAT_MIME.includes(file.mimetype)) {
         cb(null, true);
     } else {
-        cb(new Error('Invalid file type. Allowed: images, PDF, Word documents.'), false);
+        cb(httpError(400, 'Invalid file type. Allowed: images, PDF, Word documents.'), false);
     }
 };
 
@@ -30,7 +31,7 @@ const upload = multer({
 });
 
 // ── Routes ────────────────────────────────────────────────────────────────────
-router.use(authenticate);
+router.use(authenticate, requireApproved);
 
 router.get('/rooms', getRooms);
 router.get('/rooms/:roomId/messages', getMessages);

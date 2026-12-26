@@ -1,23 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import { getRoleNavItems } from '../utils/dashboardNav';
 
-const API_URL = import.meta.env.VITE_API_BASE_URL || '';
-axios.defaults.withCredentials = true;
+const NO_FILTERS = { actor: '', action: '', startDate: '', endDate: '', entity: '' };
 
 export default function AuditLog() {
+    const { api } = useAuth();
     const [logs, setLogs] = useState([]);
     const [loading, setLoading] = useState(false);
-    const [filters, setFilters] = useState({
-        actor: '',
-        action: '',
-        startDate: '',
-        endDate: '',
-        entity: ''
-    });
+    const [filters, setFilters] = useState(NO_FILTERS);
 
     const navItems = getRoleNavItems('admin', 'audit-logs');
 
@@ -25,10 +19,10 @@ export default function AuditLog() {
         fetchLogs();
     }, []);
 
-    const fetchLogs = async () => {
+    const fetchLogs = async (params = filters) => {
         setLoading(true);
         try {
-            const res = await axios.get(`${API_URL}/api/audit-logs`, { params: filters });
+            const res = await api.get('/audit-logs', { params: { ...params, limit: 100 } });
             setLogs(res.data);
         } catch (error) {
             toast.error('Failed to fetch audit logs');
@@ -47,8 +41,8 @@ export default function AuditLog() {
     };
 
     const clearFilters = () => {
-        setFilters({ actor: '', action: '', startDate: '', endDate: '', entity: '' });
-        setTimeout(fetchLogs, 100);
+        setFilters(NO_FILTERS);
+        fetchLogs(NO_FILTERS);
     };
 
     const getActionBadge = (action) => {
@@ -148,6 +142,9 @@ export default function AuditLog() {
                             <option value="Syllabus">Syllabus</option>
                             <option value="Announcement">Announcement</option>
                             <option value="User">User</option>
+                            <option value="StudentProfile">Student profile</option>
+                            <option value="Branch">Branch</option>
+                            <option value="Enquiry">Enquiry</option>
                         </select>
                     </div>
 

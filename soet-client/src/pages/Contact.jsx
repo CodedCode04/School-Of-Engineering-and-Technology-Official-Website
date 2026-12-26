@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import axios from 'axios';
 import { Turnstile } from '@marsidev/react-turnstile';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 import PageBanner from '../components/PageBanner';
 import Button from '../components/Button';
 import Section from '../components/site/Section';
@@ -140,7 +141,8 @@ export default function Contact() {
         setStatus({ type: 'info', message: 'Sending your message' });
 
         try {
-            const payload = { ...formData, turnstileToken };
+            const { firstName, lastName, ...rest } = formData;
+            const payload = { ...rest, name: `${firstName.trim()} ${lastName.trim()}`, turnstileToken };
             await submitWithRetry(payload);
             
             setStatus({ type: 'success', message: 'Message sent. We typically reply within one working day.' });
@@ -150,7 +152,7 @@ export default function Contact() {
             });
             setTouched({});
         } catch (error) {
-            setStatus({ type: 'error', message: error.response?.data?.error || 'Your message was not sent. Check your connection and send it again.' });
+            setStatus({ type: 'error', message: error.response?.data?.details?.[0]?.message || error.response?.data?.error || 'Your message was not sent. Check your connection and send it again.' });
         } finally {
             setIsLoading(false);
             setTurnstileToken('');
@@ -176,8 +178,7 @@ export default function Contact() {
     return (
         <>
             <SEO
-                title="Contact SOET Samrat Vikramaditya University | Engineering College Campus in Ujjain"
-                description="Get the official address, phone, email, directions, and enquiry details for SOET Samrat Vikramaditya University in Ujjain."
+                {...PAGE_META['/contact']}
                 keywords="contact SOET Ujjain, Samrat Vikramaditya University address, engineering college Ujjain contact"
                 canonicalUrl="/contact"
                 schemaData={[

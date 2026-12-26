@@ -1,9 +1,9 @@
-import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import { randomBytes } from 'node:crypto';
 import { OAuth2Client } from 'google-auth-library';
 import User from '../models/User.js';
 import Branch from '../models/Branch.js';
+import { signAccessToken } from '../utils/access-token.js';
 import { getGoogleClientId } from '../utils/google-client-id.js';
 import {
     signGoogleRegistrationToken,
@@ -11,33 +11,35 @@ import {
 } from '../utils/google-registration.js';
 
 const googleClient = new OAuth2Client();
+const GOOGLE_ROLES = ['student', 'alumni'];
+const GOOGLE_ROLE_ERROR = 'Google Sign-In is only available for student and alumni accounts. Please use your portal credentials.';
 
-const createSession = (res, user) => {
-    const token = jwt.sign(
-        { id: user._id, email: user.email, role: user.role, name: user.name },
-        process.env.JWT_SECRET,
-        { expiresIn: '1h' }
-    );
-
-    const refreshToken = jwt.sign(
-        { id: user._id, name: user.name, role: user.role },
-        process.env.JWT_SECRET,
-        { expiresIn: '7d' }
-    );
-
+const getCookieOptions = () => {
     const isProduction = process.env.NODE_ENV === 'production';
-    const cookieOptions = {
+    return {
         httpOnly: true,
         secure: isProduction,
         sameSite: isProduction ? 'none' : 'lax'
     };
+};
 
-    res.cookie('refreshToken', refreshToken, { ...cookieOptions, maxAge: 7 * 24 * 60 * 60 * 1000 });
-    res.cookie('accessToken', token, { ...cookieOptions, maxAge: 60 * 60 * 1000 });
+const createSession = async (res, user) => {
+    const token = signAccessToken(user);
+    await user.populate('branch', 'name code');
+
+    res.cookie('accessToken', token, { ...getCookieOptions(), maxAge: 60 * 60 * 1000 });
 
     res.json({
         token,
-        user: { id: user._id, email: user.email, name: user.name, role: user.role, status: user.status }
+        user: {
+            _id: user._id,
+            id: user._id,
+            email: user.email,
+            name: user.name,
+            role: user.role,
+            status: user.status,
+            branch: user.branch
+        }
     });
 };
 
@@ -90,7 +92,7 @@ export const login = async (req, res, next) => {
             return res.status(401).json({ error: 'Invalid credentials' });
         }
 
-        createSession(res, user);
+        await createSession(res, user);
     } catch (error) {
         next(error);
     }
@@ -119,10 +121,8 @@ export const googleLogin = async (req, res, next) => {
 
     try {
         const user = await User.findOne({ email: payload.email.toLowerCase() });
-        if (user && user.role !== 'student') {
-            return res.status(403).json({
-                error: 'Google Sign-In is only available for student accounts. Please use your portal credentials.'
-            });
+        if (user && !GOOGLE_ROLES.includes(user.role)) {
+            return res.status(403).json({ error: GOOGLE_ROLE_ERROR });
         }
 
         if (user?.status === 'blocked') {
@@ -147,13 +147,13 @@ export const googleLogin = async (req, res, next) => {
             });
         }
 
-        createSession(res, user);
+        await createSession(res, user);
     } catch (error) {
         next(error);
     }
 };
 
-export const registerGoogleStudent = async (req, res, next) => {
+export const registerGoogleUser = async (req, res, next) => {
     let registration;
     try {
         registration = verifyGoogleRegistrationToken(req.body.registrationToken);
@@ -162,7 +162,7 @@ export const registerGoogleStudent = async (req, res, next) => {
     }
 
     if (
-        registration.purpose !== 'google-student-registration' ||
+        registration.purpose !== 'google-registration' ||
         registration.emailVerified !== true ||
         typeof registration.email !== 'string' ||
         typeof registration.name !== 'string' ||
@@ -174,12 +174,10 @@ export const registerGoogleStudent = async (req, res, next) => {
     try {
         const existingUser = await User.findOne({ email: registration.email });
         if (existingUser) {
-            if (existingUser.role !== 'student') {
-                return res.status(403).json({
-                    error: 'Google Sign-In is only available for student accounts. Please use your portal credentials.'
-                });
+            if (!GOOGLE_ROLES.includes(existingUser.role)) {
+                return res.status(403).json({ error: GOOGLE_ROLE_ERROR });
             }
-            return res.status(409).json({ error: 'A student account with this email already exists. Please sign in instead.' });
+            return res.status(409).json({ error: 'An account with this email already exists. Please sign in instead.' });
         }
 
         const branch = await Branch.findById(req.body.branch);
@@ -193,7 +191,7 @@ export const registerGoogleStudent = async (req, res, next) => {
             name: registration.name,
             email: registration.email,
             password: hashedPassword,
-            role: 'student',
+            role: req.body.role || 'student',
             branch: branch._id,
             status: 'pending'
         });
@@ -212,8 +210,8 @@ export const registerGoogleStudent = async (req, res, next) => {
 
 export const logout = async (req, res, next) => {
     try {
-        res.clearCookie('refreshToken');
-        res.clearCookie('accessToken');
+        res.clearCookie('refreshToken', getCookieOptions()); // set by older versions
+        res.clearCookie('accessToken', getCookieOptions());
         res.json({ message: 'Logged out successfully' });
     } catch (error) {
         next(error);
@@ -222,11 +220,8 @@ export const logout = async (req, res, next) => {
 
 export const me = async (req, res, next) => {
     try {
-        const token = jwt.sign(
-            { id: req.user._id, email: req.user.email, role: req.user.role, name: req.user.name },
-            process.env.JWT_SECRET,
-            { expiresIn: '1h' }
-        );
+        const token = signAccessToken(req.user);
+        await req.user.populate?.('branch', 'name code');
         res.json({ user: req.user, token });
     } catch (error) {
         next(error);

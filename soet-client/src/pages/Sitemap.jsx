@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import PageBanner from '../components/PageBanner';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 
 const PUBLIC_PAGES = [
     ['Home', '/', 'Overview of SOET, Samrat Vikramaditya University, Ujjain, its programmes, facilities, and student opportunities.'],
@@ -24,8 +25,7 @@ export default function Sitemap() {
     return (
         <>
             <SEO
-                title="HTML Sitemap | SOET Samrat Vikramaditya University, Ujjain"
-                description="Browse all public pages of the School of Engineering and Technology, Samrat Vikramaditya University, Ujjain."
+                {...PAGE_META['/sitemap']}
                 canonicalUrl="/sitemap"
                 schemaData={{
                     '@context': 'https://schema.org',

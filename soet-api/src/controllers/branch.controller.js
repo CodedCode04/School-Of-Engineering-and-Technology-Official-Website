@@ -1,4 +1,6 @@
 import Branch from '../models/Branch.js';
+import { createAuditLog } from '../utils/audit.js';
+import { ensureChatRooms } from '../utils/ensureChatRooms.js';
 
 export const getBranches = async (req, res, next) => {
     try {
@@ -14,13 +16,8 @@ export const createBranch = async (req, res, next) => {
         const { name, code } = req.body;
         const branch = await Branch.create({ name, code });
         
-        // Auto-create chat room for branch
-        const ChatRoom = (await import('../models/ChatRoom.js')).default;
-        await ChatRoom.create({
-            name: `${code} Student Room`,
-            type: 'branch',
-            branch: branch._id
-        });
+        await ensureChatRooms();
+        await createAuditLog(req.user._id, 'CREATE', 'Branch', branch._id, null, { name, code });
 
         res.status(201).json(branch);
     } catch (error) {
@@ -41,6 +38,7 @@ export const updateBranch = async (req, res, next) => {
             return res.status(404).json({ error: 'Branch not found' });
         }
         
+        await createAuditLog(req.user._id, 'UPDATE', 'Branch', branch._id, null, { name: branch.name, code: branch.code });
         res.json(branch);
     } catch (error) {
         if (error.code === 11000) {
@@ -59,6 +57,7 @@ export const deleteBranch = async (req, res, next) => {
             return res.status(404).json({ error: 'Branch not found' });
         }
         
+        await createAuditLog(req.user._id, 'DELETE', 'Branch', branch._id, { name: branch.name, code: branch.code }, null);
         res.json({ message: 'Branch deleted successfully' });
     } catch (error) {
         next(error);

@@ -1,6 +1,8 @@
 import { Server } from 'socket.io';
-import jwt from 'jsonwebtoken';
 import { allowedOrigins } from './config/cors.js';
+import { verifyAccessToken } from './utils/access-token.js';
+import { parseChatContent } from './utils/chat-content.js';
+import User from './models/User.js';
 
 let io;
 
@@ -11,6 +13,9 @@ const getCookieValue = (cookieHeader, name) => {
         .find(part => part.startsWith(`${name}=`));
     return cookie ? decodeURIComponent(cookie.slice(name.length + 1)) : null;
 };
+
+// Accounts waiting for approval never join role, branch or chat rooms.
+const isApproved = (user) => user.role === 'admin' || user.status === 'approved';
 
 export const initSocket = (server) => {
     const developmentOrigins = process.env.NODE_ENV === 'production'
@@ -26,15 +31,24 @@ export const initSocket = (server) => {
         }
     });
 
-    io.use((socket, next) => {
+    io.use(async (socket, next) => {
         const token = socket.handshake.auth.token ||
             getCookieValue(socket.handshake.headers.cookie, 'accessToken');
         if (!token) {
             return next(new Error('Authentication error'));
         }
         try {
-            const decoded = jwt.verify(token, process.env.JWT_SECRET);
-            socket.user = decoded;
+            const user = await User.findById(verifyAccessToken(token).id).select('name role status branch');
+            if (!user || user.status === 'blocked') {
+                return next(new Error('Authentication error'));
+            }
+            socket.user = {
+                id: user._id.toString(),
+                name: user.name,
+                role: user.role,
+                branch: user.branch?.toString(),
+                approved: isApproved(user)
+            };
             next();
         } catch (err) {
             next(new Error('Authentication error'));
@@ -47,11 +61,11 @@ export const initSocket = (server) => {
         // Join personal room
         socket.join(socket.user.id);
         
-        // Join role room
-        socket.join(`role:${socket.user.role}`);
-        
-        // Join branch room if exists
-        if (socket.user.branch) {
+        if (socket.user.approved) {
+            socket.join(`role:${socket.user.role}`);
+        }
+
+        if (socket.user.approved && socket.user.branch) {
             socket.join(`branch:${socket.user.branch}`);
         }
 
@@ -66,12 +80,11 @@ export const initSocket = (server) => {
                 // Dynamically import to avoid circular dependency
                 const { canAccessRoom } = await import('./controllers/chat.controller.js');
                 const ChatRoom = (await import('./models/ChatRoom.js')).default;
-                const User = (await import('./models/User.js')).default;
 
                 const dbUser = await User.findById(socket.user.id);
                 const room = await ChatRoom.findById(roomId);
                 
-                if (room && dbUser && dbUser.status !== 'blocked' && await canAccessRoom(dbUser, room)) {
+                if (room && dbUser && isApproved(dbUser) && await canAccessRoom(dbUser, room)) {
                     socket.join(roomId);
                 } else {
                     socket.emit('chat_error', { message: 'Access denied' });
@@ -89,16 +102,15 @@ export const initSocket = (server) => {
         socket.on('send_message', async (data, callback) => {
             const ack = typeof callback === 'function' ? callback : () => {};
             try {
-                const { roomId, text, attachment } = data || {};
-                const trimmedText = typeof text === 'string' ? text.trim() : '';
+                const { roomId } = data || {};
+                const { text, attachment, error: contentError } = parseChatContent(data || {});
 
-                if (!roomId || (!trimmedText && !attachment)) {
-                    return ack({ ok: false, error: 'Message content is required' });
+                if (!roomId || contentError) {
+                    return ack({ ok: false, error: contentError || 'Room is required' });
                 }
-                
-                const User = (await import('./models/User.js')).default;
+
                 const dbUser = await User.findById(socket.user.id);
-                if (!dbUser || dbUser.status === 'blocked') {
+                if (!dbUser || !isApproved(dbUser)) {
                     socket.emit('chat_error', { message: 'Unauthorized' });
                     return ack({ ok: false, error: 'Unauthorized' });
                 }
@@ -124,7 +136,7 @@ export const initSocket = (server) => {
                 const message = await Message.create({
                     room: roomId,
                     sender: dbUser._id,
-                    text: trimmedText,
+                    text,
                     attachment
                 });
 
@@ -137,12 +149,20 @@ export const initSocket = (server) => {
             }
         });
 
-        socket.on('typing', ({ roomId, isTyping }) => {
-            socket.to(roomId).emit('user_typing', { user: socket.user.id, name: socket.user.name, isTyping });
+        socket.on('typing', (data) => {
+            const { roomId, isTyping } = data || {};
+            // Only announce typing in a room this user was allowed to join.
+            if (typeof roomId !== 'string' || !socket.rooms.has(roomId)) return;
+            socket.to(roomId).emit('user_typing', { user: socket.user.id, name: socket.user.name, isTyping: Boolean(isTyping) });
         });
     });
 
     return io;
+};
+
+/** Drop a user's live connections, for example after they are blocked. */
+export const disconnectUser = (userId) => {
+    io?.in(userId.toString()).disconnectSockets(true);
 };
 
 export const getIO = () => {

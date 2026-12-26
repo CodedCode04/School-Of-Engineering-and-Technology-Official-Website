@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import DashboardLayout from '../components/shared/DashboardLayout';
+import { safeHref } from '../utils/safeHref';
 import { getRoleNavItems } from '../utils/dashboardNav';
 import { resolveAssetUrl } from '../utils/assetUrl';
 
@@ -197,9 +198,9 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                         </div>
 
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '12px', borderTop: '1px solid var(--line)' }}>
-                            {a.linkedin ? (
+                            {safeHref(a.linkedin) ? (
                                 <a
-                                    href={a.linkedin}
+                                    href={safeHref(a.linkedin)}
                                     target="_blank"
                                     rel="noreferrer"
                                     style={{

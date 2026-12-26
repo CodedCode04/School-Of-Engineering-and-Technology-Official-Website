@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
     googleLoginSchema,
-    googleStudentRegistrationSchema,
+    googleRegistrationSchema,
     loginSchema,
     registerSchema,
     syllabusSchema
@@ -73,14 +73,14 @@ test('Google login validation requires a bounded ID token', () => {
 });
 
 test('Google student registration requires a signed registration token and a valid branch ID', () => {
-    const valid = runSchema(googleStudentRegistrationSchema, {
+    const valid = runSchema(googleRegistrationSchema, {
         body: { registrationToken: 'signed-token', branch: '507f1f77bcf86cd799439011' },
         query: {},
         params: {}
     });
     assert.equal(valid.nextCalled, true);
 
-    const invalid = runSchema(googleStudentRegistrationSchema, {
+    const invalid = runSchema(googleRegistrationSchema, {
         body: { registrationToken: '', branch: 'not-a-branch-id' },
         query: {},
         params: {}
@@ -98,7 +98,7 @@ test('Google registration ticket is signed, short-lived, and bound to the regist
     }, secret);
 
     const verified = verifyGoogleRegistrationToken(token, secret);
-    assert.equal(verified.purpose, 'google-student-registration');
+    assert.equal(verified.purpose, 'google-registration');
     assert.equal(verified.email, 'student@example.com');
     assert.equal(verified.name, 'Student Example');
     assert.throws(() => verifyGoogleRegistrationToken(token, 'a-different-secret'));

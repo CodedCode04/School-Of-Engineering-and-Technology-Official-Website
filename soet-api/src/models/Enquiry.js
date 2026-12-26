@@ -14,7 +14,10 @@ const EnquirySchema = new mongoose.Schema({
     },
     phone: {
         type: String,
-        required: true,
+        trim: true
+    },
+    inquiryType: {
+        type: String,
         trim: true
     },
     subject: {

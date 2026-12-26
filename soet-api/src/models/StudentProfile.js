@@ -77,6 +77,12 @@ const studentProfileSchema = new mongoose.Schema({
   verifiedAt: {
     type: Date
   },
+  // Random code in the ID card QR; issued once the profile is verified.
+  verificationCode: {
+    type: String,
+    unique: true,
+    sparse: true
+  },
 
   // Extras for Academic & Achievements
   skills: [{ type: String }],

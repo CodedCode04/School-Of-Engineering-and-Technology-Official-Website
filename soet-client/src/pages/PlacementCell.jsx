@@ -1,5 +1,6 @@
 import React from 'react';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 import PageBanner from '../components/PageBanner';
 import SubNav from '../components/SubNav';
 import Button from '../components/Button';
@@ -44,8 +45,7 @@ export default function PlacementCell() {
     return (
         <>
             <SEO
-                title="Training & Placement Cell | SOET Samrat Vikramaditya University, Ujjain"
-                description="Explore the Training & Placement Cell at SOET, Ujjain: career counselling, industry training, campus recruitment drives, internships, notable placements, and recruiting partners."
+                {...PAGE_META['/placement-cell']}
                 keywords="SOET placement cell, SOET Ujjain placements, engineering placements Ujjain, campus recruitment SOET, training and placement SOET"
                 canonicalUrl="/placement-cell"
             />

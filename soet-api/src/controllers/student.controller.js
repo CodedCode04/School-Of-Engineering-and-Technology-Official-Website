@@ -3,6 +3,7 @@ import User from '../models/User.js';
 import Notification from '../models/Notification.js';
 import { getIO } from '../socket.js';
 import { uploadImage } from '../services/cloudinary.service.js';
+import { ensureVerificationCode, validUntilError } from '../utils/id-card-verification.js';
 
 const notifyVerificationReviewers = async (profile) => {
     try {
@@ -51,7 +52,7 @@ export const getProfile = async (req, res, next) => {
         if (!profile) {
             return res.status(404).json({ error: 'Profile not found' });
         }
-        res.json(profile);
+        res.json(await ensureVerificationCode(profile));
     } catch (error) {
         next(error);
     }
@@ -70,12 +71,20 @@ export const submitProfile = async (req, res, next) => {
             sessionBatch, phone, validUntil, email, currentYear, semester, branch
         } = req.body;
 
-        if (!req.file) {
+        // A rejected student may keep the photo they already sent.
+        if (!req.file && !existingProfile?.photo) {
             return res.status(400).json({ error: 'Photo is required' });
         }
 
+        const dateError = validUntilError(validUntil);
+        if (dateError) {
+            return res.status(400).json({ error: dateError });
+        }
+
         // Upload photo to Cloudinary
-        const { url: photoPath } = await uploadImage(req.file, 'profiles');
+        const photoPath = req.file
+            ? (await uploadImage(req.file, 'profiles')).url
+            : existingProfile.photo;
 
         if (existingProfile) {
             // Update existing profile
@@ -93,6 +102,7 @@ export const submitProfile = async (req, res, next) => {
             existingProfile.semester = semester;
             existingProfile.branch = branch;
             existingProfile.verificationStatus = 'pending';
+            existingProfile.rejectionReason = undefined;
             
             await existingProfile.save();
             await notifyVerificationReviewers(existingProfile);

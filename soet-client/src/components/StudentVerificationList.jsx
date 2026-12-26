@@ -114,8 +114,8 @@ export default function StudentVerificationList() {
     const handleBulkApprove = async () => {
         if (selectedStudents.length === 0) return;
         try {
-            await api.put(`/staff/students/bulk-verify`, { studentIds: selectedStudents });
-            toast.success(`Successfully approved ${selectedStudents.length} students`);
+            const res = await api.put(`/staff/students/bulk-verify`, { studentIds: selectedStudents });
+            toast.success(`Approved ${res.data.verified} of ${selectedStudents.length} students`);
             fetchPending();
         } catch (error) {
             toast.error("Bulk approval failed");
