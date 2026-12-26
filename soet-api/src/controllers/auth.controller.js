@@ -11,6 +11,8 @@ import {
 } from '../utils/google-registration.js';
 
 const googleClient = new OAuth2Client();
+const GOOGLE_ROLES = ['student', 'alumni'];
+const GOOGLE_ROLE_ERROR = 'Google Sign-In is only available for student and alumni accounts. Please use your portal credentials.';
 
 const createSession = (res, user) => {
     const token = jwt.sign(
@@ -119,10 +121,8 @@ export const googleLogin = async (req, res, next) => {
 
     try {
         const user = await User.findOne({ email: payload.email.toLowerCase() });
-        if (user && user.role !== 'student') {
-            return res.status(403).json({
-                error: 'Google Sign-In is only available for student accounts. Please use your portal credentials.'
-            });
+        if (user && !GOOGLE_ROLES.includes(user.role)) {
+            return res.status(403).json({ error: GOOGLE_ROLE_ERROR });
         }
 
         if (user?.status === 'blocked') {
@@ -153,7 +153,7 @@ export const googleLogin = async (req, res, next) => {
     }
 };
 
-export const registerGoogleStudent = async (req, res, next) => {
+export const registerGoogleUser = async (req, res, next) => {
     let registration;
     try {
         registration = verifyGoogleRegistrationToken(req.body.registrationToken);
@@ -162,7 +162,7 @@ export const registerGoogleStudent = async (req, res, next) => {
     }
 
     if (
-        registration.purpose !== 'google-student-registration' ||
+        registration.purpose !== 'google-registration' ||
         registration.emailVerified !== true ||
         typeof registration.email !== 'string' ||
         typeof registration.name !== 'string' ||
@@ -174,12 +174,10 @@ export const registerGoogleStudent = async (req, res, next) => {
     try {
         const existingUser = await User.findOne({ email: registration.email });
         if (existingUser) {
-            if (existingUser.role !== 'student') {
-                return res.status(403).json({
-                    error: 'Google Sign-In is only available for student accounts. Please use your portal credentials.'
-                });
+            if (!GOOGLE_ROLES.includes(existingUser.role)) {
+                return res.status(403).json({ error: GOOGLE_ROLE_ERROR });
             }
-            return res.status(409).json({ error: 'A student account with this email already exists. Please sign in instead.' });
+            return res.status(409).json({ error: 'An account with this email already exists. Please sign in instead.' });
         }
 
         const branch = await Branch.findById(req.body.branch);
@@ -193,7 +191,7 @@ export const registerGoogleStudent = async (req, res, next) => {
             name: registration.name,
             email: registration.email,
             password: hashedPassword,
-            role: 'student',
+            role: req.body.role || 'student',
             branch: branch._id,
             status: 'pending'
         });

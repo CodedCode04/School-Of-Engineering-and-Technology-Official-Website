@@ -1,10 +1,10 @@
 import jwt from 'jsonwebtoken';
 
 const issuer = 'soet-api';
-const audience = 'soet-student-registration';
+const audience = 'soet-google-registration';
 
 export const signGoogleRegistrationToken = (profile, secret = process.env.JWT_SECRET) => jwt.sign({
-    purpose: 'google-student-registration',
+    purpose: 'google-registration',
     googleSub: profile.sub,
     email: profile.email,
     name: profile.name,

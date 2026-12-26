@@ -2,6 +2,7 @@ import StudentProfile from '../models/StudentProfile.js';
 import User from '../models/User.js';
 import Notification from '../models/Notification.js';
 import { getIO } from '../socket.js';
+import { ensureVerificationCode } from '../utils/id-card-verification.js';
 import { canHodAccessBranch, isBranchScopedHod } from '../utils/studentVerificationScope.js';
 
 const sendNotification = async (userId, senderId, message) => {
@@ -48,6 +49,7 @@ export const getVerifiedStudents = async (req, res, next) => {
         }
 
         const students = await StudentProfile.find(query).populate('branch');
+        await Promise.all(students.map(ensureVerificationCode));
         res.json(students);
     } catch (error) {
         next(error);

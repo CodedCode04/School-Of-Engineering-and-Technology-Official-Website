@@ -3,6 +3,7 @@ import User from '../models/User.js';
 import Notification from '../models/Notification.js';
 import { getIO } from '../socket.js';
 import { uploadImage } from '../services/cloudinary.service.js';
+import { ensureVerificationCode } from '../utils/id-card-verification.js';
 
 const notifyVerificationReviewers = async (profile) => {
     try {
@@ -51,7 +52,7 @@ export const getProfile = async (req, res, next) => {
         if (!profile) {
             return res.status(404).json({ error: 'Profile not found' });
         }
-        res.json(profile);
+        res.json(await ensureVerificationCode(profile));
     } catch (error) {
         next(error);
     }

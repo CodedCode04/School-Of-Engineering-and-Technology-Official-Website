@@ -13,9 +13,10 @@ export const googleLoginSchema = z.object({
     })
 });
 
-export const googleStudentRegistrationSchema = z.object({
+export const googleRegistrationSchema = z.object({
     body: z.object({
         registrationToken: z.string().min(1).max(4096),
+        role: z.enum(['student', 'alumni']).optional(),
         branch: z.string().regex(/^[a-f\d]{24}$/i, 'Select a valid branch')
     })
 });

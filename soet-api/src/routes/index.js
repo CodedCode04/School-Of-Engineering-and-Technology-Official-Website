@@ -2,11 +2,12 @@ import express from 'express';
 
 // Controllers
 import { createEnquiry, getEnquiries } from '../controllers/enquiry.controller.js';
-import { login, googleLogin, registerGoogleStudent, register, logout, me } from '../controllers/auth.controller.js';
+import { login, googleLogin, registerGoogleUser, register, logout, me } from '../controllers/auth.controller.js';
 import { uploadSingle } from '../controllers/upload.controller.js';
 import { getProfile, submitProfile } from '../controllers/student.controller.js';
 import { getPendingStudents, getVerifiedStudents, verifyStudent, bulkVerifyStudents } from '../controllers/staff.controller.js';
 import { getUsers, updateUserStatus, updateHodVerificationScope, createTPO, deleteUser, updateChatBlock } from '../controllers/admin.controller.js';
+import { verifyIdCard } from '../controllers/verification.controller.js';
 import { getBranches, createBranch, updateBranch, deleteBranch } from '../controllers/branch.controller.js';
 
 // Middleware
@@ -19,7 +20,7 @@ import { uploadProfilePhoto } from '../middleware/upload.js';
 import {
     enquirySchema,
     googleLoginSchema,
-    googleStudentRegistrationSchema,
+    googleRegistrationSchema,
     loginSchema,
     registerSchema
 } from '../utils/validators.js';
@@ -51,6 +52,7 @@ router.use('/alumni', alumniRoutes);
 
 // ── Public read-only routes ───────────────────────────────────────────────────
 router.get('/branches', getBranches);
+router.get('/verify/:code', verifyIdCard);
 
 // ── Public form submissions (Turnstile protected) ────────────────────────────
 router.post('/enquiries', verifyTurnstile, validate(enquirySchema), createEnquiry);
@@ -60,7 +62,7 @@ router.post('/newsletter', verifyTurnstile, (req, res) => res.json({ success: tr
 router.post('/auth/register', validate(registerSchema), register);
 router.post('/auth/login',    validate(loginSchema),    login);
 router.post('/auth/google',   validate(googleLoginSchema), googleLogin);
-router.post('/auth/google/register', validate(googleStudentRegistrationSchema), registerGoogleStudent);
+router.post('/auth/google/register', validate(googleRegistrationSchema), registerGoogleUser);
 router.post('/auth/logout',   logout);
 router.get('/auth/me',        authenticate, me);
 

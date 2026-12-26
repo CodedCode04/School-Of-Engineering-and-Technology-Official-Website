@@ -23,6 +23,7 @@ const TermsConditions = lazy(() => import('./pages/TermsConditions'));
 const RefundPaymentPolicy = lazy(() => import('./pages/RefundPaymentPolicy'));
 const Sitemap = lazy(() => import('./pages/Sitemap'));
 
+const VerifyIdCard = lazy(() => import('./pages/VerifyIdCard'));
 const Login = lazy(() => import('./pages/Login'));
 const Register = lazy(() => import('./pages/Register'));
 const AwaitingApproval = lazy(() => import('./pages/AwaitingApproval'));
@@ -82,6 +83,7 @@ export default function App() {
             <Route path="/terms-and-conditions" element={<TermsConditions />} />
             <Route path="/refund-and-payment-policy" element={<RefundPaymentPolicy />} />
             <Route path="/sitemap" element={<Sitemap />} />
+            <Route path="/verify/:code" element={<VerifyIdCard />} />
             <Route path="/unauthorized" element={<Unauthorized />} />
             <Route path="*" element={<NotFound />} />
           </Route>

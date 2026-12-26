@@ -1,0 +1,138 @@
+/* Uses the student ID card's own colours (see components/IdCard.css). */
+.verify-page {
+    padding: 40px 16px;
+}
+
+.verify-card {
+    max-width: 520px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #fdfaf2;
+    border: 1px solid rgba(139, 31, 65, 0.2);
+    border-bottom: 14px solid #1a237e;
+    border-radius: 12px;
+}
+
+.verify-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #7A1736 0%, #8B1F41 60%, #9B244A 100%);
+    border-bottom: 2.5px solid #D4AF37;
+}
+
+.verify-header img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.verify-header p {
+    margin: 0;
+    line-height: 1.3;
+}
+
+.verify-header .verify-university {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.verify-header .verify-school {
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFE7A0;
+}
+
+.verify-body {
+    position: relative;
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.verify-body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--verify-watermark) center / 260px no-repeat;
+    opacity: 0.07;
+    pointer-events: none;
+}
+
+.verify-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #1a237e;
+}
+
+.verify-status h1 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.25;
+    color: inherit;
+}
+
+.verify-status i { font-size: 24px; }
+.verify-status.is-valid { color: #166534; }
+.verify-status.is-expired,
+.verify-status.is-error { color: #92400e; }
+.verify-status.is-revoked,
+.verify-status.is-notFound { color: #b91c1c; }
+
+.verify-text {
+    margin: 10px 0 0;
+    color: #374151;
+}
+
+.verify-photo {
+    display: block;
+    width: 120px;
+    height: 144px;
+    margin: 20px auto 0;
+    object-fit: cover;
+    border: 2px solid #8B1F41;
+    border-radius: 8px;
+}
+
+.verify-details {
+    margin: 20px 0 0;
+    text-align: left;
+}
+
+.verify-details > div {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(139, 31, 65, 0.15);
+}
+
+.verify-details dt {
+    font-weight: 700;
+    color: #8B1F41;
+}
+
+.verify-details dd {
+    margin: 0;
+    font-weight: 600;
+    color: #111827;
+    overflow-wrap: anywhere;
+}
+
+.verify-approval {
+    margin: 20px 0 0;
+    font-weight: 700;
+    color: #1a237e;
+}
+
+.verify-contact {
+    margin: 20px 0 0;
+    font-size: 14px;
+    color: #374151;
+}
+
+.verify-contact a { color: #8B1F41; }
