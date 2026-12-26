@@ -24,6 +24,7 @@ export const getRoleNavItems = (role, activeKey = '') => {
                 { key: 'student-verification', label: 'Student checks', path: '/admin-dashboard?tab=student-verification', icon: 'fas fa-user-graduate' },
                 { key: 'alumni-directory', label: 'Alumni directory', path: '/alumni-directory', icon: 'fas fa-landmark' },
                 { key: 'success-stories', label: 'Alumni stories', path: '/admin-dashboard?tab=success-stories', icon: 'fas fa-star' },
+                { key: 'enquiries', label: 'Enquiries', path: '/admin-dashboard?tab=enquiries', icon: 'fas fa-inbox' },
                 { key: 'announcements', label: 'Announcements', path: '/manage-announcements', icon: 'fas fa-bullhorn' },
                 { key: 'syllabus', label: 'Syllabus', path: '/manage-syllabus', icon: 'fas fa-book' },
                 { key: 'audit-logs', label: 'Activity log', path: '/audit-logs', icon: 'fas fa-clipboard-list' },

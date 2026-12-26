@@ -4,7 +4,8 @@ import {
     createVerificationCode,
     isCardExpired,
     isVerificationCode,
-    toPublicVerification
+    toPublicVerification,
+    validUntilError
 } from '../src/utils/id-card-verification.js';
 import { googleRegistrationSchema } from '../src/utils/validators.js';
 
@@ -64,6 +65,13 @@ test('a card expires after its last day ends in India', () => {
     assert.equal(isCardExpired(validUntil, new Date('2026-06-30T18:00:00Z')), false);
     assert.equal(isCardExpired(validUntil, new Date('2026-06-30T19:00:00Z')), true);
     assert.equal(toPublicVerification(profile({ validUntil }), now).status, 'expired');
+});
+
+test('new cards need a real expiry date that has not passed', () => {
+    assert.equal(validUntilError('2028-06-30', now), null);
+    assert.equal(validUntilError('2026-12-26', now), null);
+    assert.match(validUntilError('2005-01-15', now), /already passed/);
+    for (const bad of [undefined, '', 'abc']) assert.match(validUntilError(bad, now), /valid ID card expiry/);
 });
 
 test('Google registration accepts only student and alumni roles', () => {

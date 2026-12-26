@@ -1,5 +1,6 @@
 import React from 'react';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 import PageBanner from '../components/PageBanner';
 import SubNav from '../components/SubNav';
 import Button from '../components/Button';
@@ -117,8 +118,7 @@ export default function Activities() {
     return (
         <>
             <SEO
-                title="Activities, Events & Clubs | SOET Ujjain"
-                description="Discover academic activities, cultural events, sports, social initiatives, and student clubs at SOET, Samrat Vikramaditya University, Ujjain."
+                {...PAGE_META['/activities']}
                 keywords="SOET activities, SOET events, engineering college clubs Ujjain, SOET student clubs"
                 canonicalUrl="/activities"
             />

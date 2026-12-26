@@ -14,7 +14,7 @@ const AuditLogSchema = new mongoose.Schema({
     entity: {
         type: String,
         required: true,
-        enum: ['Syllabus'] // Expandable later for other entities
+        enum: ['Syllabus', 'Announcement', 'User', 'StudentProfile', 'Branch', 'Enquiry']
     },
     entityId: {
         type: mongoose.Schema.Types.ObjectId,

@@ -1,15 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 import PageBanner from '../components/PageBanner';
 import Button from '../components/Button';
 import Section from '../components/site/Section';
 import { useAuth } from '../context/AuthContext';
 import { resolveAssetUrl } from '../utils/assetUrl';
 import { LEVELS } from '../constants/syllabus';
-
-const API_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 const BREADCRUMBS = [{ label: 'Home', to: '/' }, { label: 'Syllabus' }];
 
@@ -50,7 +48,7 @@ function SyllabusEntry({ entry }) {
 }
 
 export default function Syllabus() {
-    const { user } = useAuth();
+    const { user, api } = useAuth();
     const [selected, setSelected] = useState('all');
     const [query, setQuery] = useState('');
     const [dynamicSyllabi, setDynamicSyllabi] = useState([]);
@@ -58,7 +56,7 @@ export default function Syllabus() {
     // If user is authenticated, attempt to fetch dynamic uploads
     useEffect(() => {
         if (user) {
-            axios.get(`${API_URL}/api/syllabus`, { withCredentials: true })
+            api.get('/syllabus')
                 .then(res => {
                     if (Array.isArray(res.data)) {
                         setDynamicSyllabi(res.data);
@@ -68,7 +66,7 @@ export default function Syllabus() {
                     // Fail silently for public viewing
                 });
         }
-    }, [user]);
+    }, [user, api]);
 
     const q = query.trim().toLowerCase();
     const groups = LEVELS
@@ -79,8 +77,7 @@ export default function Syllabus() {
     return (
         <>
             <SEO
-                title="Engineering Syllabus | SOET Ujjain"
-                description="Access B.Tech, M.Tech, Diploma, and working professional engineering syllabi for SOET, Samrat Vikramaditya University, Ujjain."
+                {...PAGE_META['/syllabus']}
                 keywords="SOET syllabus, B.Tech syllabus Ujjain, M.Tech syllabus, Samrat Vikramaditya University syllabus"
                 canonicalUrl="/syllabus"
             />

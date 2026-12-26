@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 import PageBanner from '../components/PageBanner';
 import SubNav from '../components/SubNav';
 import Button from '../components/Button';
@@ -108,8 +109,7 @@ export default function Admissions() {
     return (
         <>
             <SEO
-                title="B.Tech & M.Tech Admissions | Engineering Colleges in Ujjain & MP - SOET Samrat Vikramaditya University"
-                description="Eligibility, application steps, documents and admission contacts for B.Tech, M.Tech and diploma programmes at SOET, a government engineering college in Ujjain, Madhya Pradesh."
+                {...PAGE_META['/admissions']}
                 keywords="B.Tech admission Ujjain, M.Tech admission Madhya Pradesh, SOET Samrat Vikramaditya University admission, engineering admission Ujjain"
                 canonicalUrl="/admissions"
                 schemaData={SCHEMA}

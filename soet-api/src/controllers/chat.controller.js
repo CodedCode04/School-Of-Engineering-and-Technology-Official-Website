@@ -2,6 +2,8 @@ import ChatRoom from '../models/ChatRoom.js';
 import Message from '../models/Message.js';
 import StudentProfile from '../models/StudentProfile.js';
 import { getPagination } from '../utils/pagination.js';
+import { ensureChatRooms } from '../utils/ensureChatRooms.js';
+import { parseChatContent } from '../utils/chat-content.js';
 
 export const canAccessRoom = async (user, room) => {
     if (!user) return false;
@@ -70,18 +72,8 @@ export const getRooms = async (req, res, next) => {
     try {
         let rooms = await ChatRoom.find().populate('branch', 'name code');
 
-        // If no rooms exist in database, create the core default rooms
         if (rooms.length === 0) {
-            const defaults = [
-                { name: 'Campus Common Room', type: 'general' },
-                { name: 'Teachers Group', type: 'teachers' },
-                { name: 'HOD Group', type: 'hod' },
-                { name: 'Administrative Group', type: 'admin' },
-                { name: 'Alumni & Student Network', type: 'alumni' }
-            ];
-            for (const item of defaults) {
-                await ChatRoom.create(item);
-            }
+            await ensureChatRooms();
             rooms = await ChatRoom.find().populate('branch', 'name code');
         }
 
@@ -115,7 +107,15 @@ export const getMessages = async (req, res, next) => {
             .limit(limit)
             .populate('sender', 'name role');
             
-        res.json(messages.reverse());
+        // A deleted message keeps its place in the thread but never its content.
+        res.json(messages.reverse().map((message) => {
+            const data = message.toObject();
+            if (data.deleted) {
+                delete data.text;
+                delete data.attachment;
+            }
+            return data;
+        }));
     } catch (error) {
         next(error);
     }
@@ -124,7 +124,7 @@ export const getMessages = async (req, res, next) => {
 export const sendMessage = async (req, res, next) => {
     try {
         const { roomId } = req.params;
-        const { text, attachment } = req.body;
+        const { text, attachment, error: contentError } = parseChatContent(req.body);
 
         const room = await ChatRoom.findById(roomId);
         if (!room) return res.status(404).json({ error: 'Room not found' });
@@ -139,8 +139,8 @@ export const sendMessage = async (req, res, next) => {
             }
         }
 
-        if (!text && !attachment) {
-            return res.status(400).json({ error: 'Message content is required' });
+        if (contentError) {
+            return res.status(400).json({ error: contentError });
         }
 
         const message = await Message.create({

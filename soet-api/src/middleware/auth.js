@@ -1,4 +1,4 @@
-import jwt from 'jsonwebtoken';
+import { verifyAccessToken } from '../utils/access-token.js';
 import User from '../models/User.js';
 
 export const authenticate = async (req, res, next) => {
@@ -17,7 +17,7 @@ export const authenticate = async (req, res, next) => {
             return res.status(401).json({ error: 'Unauthorized: Missing token' });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = verifyAccessToken(token);
         const user = await User.findById(decoded.id).select('-password');
         
         if (!user) {
@@ -73,7 +73,7 @@ export const optionalAuth = async (req, res, next) => {
         }
 
         if (token) {
-            const decoded = jwt.verify(token, process.env.JWT_SECRET);
+            const decoded = verifyAccessToken(token);
             const user = await User.findById(decoded.id).select('-password');
             if (user && user.status !== 'blocked') {
                 req.user = user;

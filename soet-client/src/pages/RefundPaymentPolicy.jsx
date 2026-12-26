@@ -1,13 +1,13 @@
 import React from 'react';
 import PageBanner from '../components/PageBanner';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 
 export default function RefundPaymentPolicy() {
     return (
         <>
             <SEO
-                title="Refund & Payment Policy | SOET Samrat Vikramaditya University, Ujjain"
-                description="Read the Refund and Payment Policy information for School of Engineering and Technology, Samrat Vikramaditya University, Ujjain."
+                {...PAGE_META['/refund-and-payment-policy']}
                 canonicalUrl="/refund-and-payment-policy"
             />
             <PageBanner

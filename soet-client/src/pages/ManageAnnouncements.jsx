@@ -6,6 +6,7 @@ import 'react-quill/dist/quill.snow.css';
 import { useAuth } from '../context/AuthContext';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import Card from '../components/shared/Card';
+import { fetchAllPages } from '../utils/fetchAllPages';
 import { getRoleNavItems, getRoleDashboardRoute } from '../utils/dashboardNav';
 
 export default function ManageAnnouncements() {
@@ -50,9 +51,7 @@ export default function ManageAnnouncements() {
     const fetchAnnouncements = async () => {
         setIsLoading(true);
         try {
-            const res = await api.get('/announcements?all=true');
-            const data = res.data?.data || res.data || [];
-            setAnnouncements(Array.isArray(data) ? data : []);
+            setAnnouncements(await fetchAllPages(params => api.get('/announcements', { params: { ...params, all: true } })));
         } catch (error) {
             toast.error('Failed to load announcements');
         } finally {
@@ -125,7 +124,7 @@ export default function ManageAnnouncements() {
         data.append('branch', formData.branch);
         data.append('isImportant', formData.isImportant);
         data.append('status', formData.status);
-        if (formData.expiresAt) data.append('expiresAt', formData.expiresAt);
+        data.append('expiresAt', formData.expiresAt); // empty clears an earlier date
         
         if (coverImage) data.append('coverImage', coverImage);
         for (let i = 0; i < attachments.length; i++) {

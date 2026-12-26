@@ -91,6 +91,7 @@ export default function App() {
           {/* Auth Routes */}
           <Route path="/login" element={<Login />} />
           <Route path="/admin-login" element={<Navigate to="/login" replace />} />
+          <Route path="/register" element={<Navigate to="/register/student" replace />} />
           <Route path="/register/:role" element={<Register />} />
           <Route path="/awaiting-approval" element={<AwaitingApproval />} />
 

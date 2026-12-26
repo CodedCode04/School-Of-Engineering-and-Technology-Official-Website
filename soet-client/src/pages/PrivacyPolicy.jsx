@@ -2,13 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import PageBanner from '../components/PageBanner';
 import SEO from '../components/SEO';
+import { PAGE_META } from '../constants/pageMeta';
 
 export default function PrivacyPolicy() {
     return (
         <>
             <SEO
-                title="Privacy Policy | SOET Samrat Vikramaditya University, Ujjain"
-                description="Read the Privacy Policy for the School of Engineering and Technology, Samrat Vikramaditya University, Ujjain."
+                {...PAGE_META['/privacy-policy']}
                 canonicalUrl="/privacy-policy"
             />
             <PageBanner

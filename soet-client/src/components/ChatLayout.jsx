@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { io } from 'socket.io-client';
 import toast from 'react-hot-toast';
+import { safeHref } from '../utils/safeHref';
 
 export default function ChatLayout() {
     const { token, api, user } = useAuth();
@@ -697,13 +698,13 @@ export default function ChatLayout() {
                                                             <div style={{ marginTop: msg.text ? '10px' : '0' }}>
                                                                 {msg.attachment.match(/\.(jpeg|jpg|png|gif|webp)$/i) ? (
                                                                     <a
-                                                                        href={msg.attachment.startsWith('http') ? msg.attachment : msg.attachment}
+                                                                        href={safeHref(msg.attachment)}
                                                                         target="_blank"
                                                                         rel="noreferrer"
                                                                         style={{ display: 'block', borderRadius: '6px', overflow: 'hidden' }}
                                                                     >
                                                                         <img
-                                                                            src={msg.attachment.startsWith('http') ? msg.attachment : msg.attachment}
+                                                                            src={safeHref(msg.attachment)}
                                                                             alt="Attachment"
                                                                             style={{
                                                                                 maxWidth: '280px',
@@ -716,7 +717,7 @@ export default function ChatLayout() {
                                                                     </a>
                                                                 ) : (
                                                                     <a
-                                                                        href={msg.attachment.startsWith('http') ? msg.attachment : msg.attachment}
+                                                                        href={safeHref(msg.attachment)}
                                                                         target="_blank"
                                                                         rel="noreferrer"
                                                                         style={{

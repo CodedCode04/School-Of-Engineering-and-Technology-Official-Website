@@ -441,8 +441,13 @@ export default function ProfileCompletion() {
                                 value={formData.validUntil}
                                 onChange={handleChange}
                                 required
+                                min={new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date())}
+                                aria-describedby="validUntilHelp"
                                 className="form-date-control"
                             />
+                            <span id="validUntilHelp" className="form-field-helper-msg">
+                                The date your course ends, not your date of birth.
+                            </span>
                         </div>
                         <div className="form-field-group form-field-span-full">
                             <label htmlFor="studentPhoto" className="form-field-label">

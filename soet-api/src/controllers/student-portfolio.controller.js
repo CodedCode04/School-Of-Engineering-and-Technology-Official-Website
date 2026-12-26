@@ -2,6 +2,22 @@ import StudentProfile from '../models/StudentProfile.js';
 import AcademicRecord from '../models/AcademicRecord.js';
 import Achievement from '../models/Achievement.js';
 import { uploadImage, uploadRawFile } from '../services/cloudinary.service.js';
+import { httpError } from '../utils/http-error.js';
+import { toWebUrl } from '../utils/safe-url.js';
+
+// Lists arrive as JSON text because the form is sent as multipart data.
+const parseList = (value, label) => {
+    let list = value;
+    if (typeof value === 'string') {
+        try {
+            list = JSON.parse(value);
+        } catch {
+            throw httpError(400, `${label} is not valid`);
+        }
+    }
+    if (!Array.isArray(list)) throw httpError(400, `${label} is not valid`);
+    return list;
+};
 
 export const getPortfolio = async (req, res, next) => {
     try {
@@ -21,12 +37,13 @@ export const updateProfileExtras = async (req, res, next) => {
         const { skills, projects, internships, placementStatus, linkedin, github } = req.body;
         
         const updates = {};
-        if (skills) updates.skills = typeof skills === 'string' ? JSON.parse(skills) : skills;
-        if (projects) updates.projects = typeof projects === 'string' ? JSON.parse(projects) : projects;
-        if (internships) updates.internships = typeof internships === 'string' ? JSON.parse(internships) : internships;
+        if (skills) updates.skills = parseList(skills, 'Skills').map(skill => String(skill).trim()).filter(Boolean);
+        if (projects) updates.projects = parseList(projects, 'Projects')
+            .map(project => ({ ...project, link: toWebUrl(project?.link, 'Project link') }));
+        if (internships) updates.internships = parseList(internships, 'Internships');
         if (placementStatus) updates.placementStatus = placementStatus;
-        if (linkedin !== undefined) updates.linkedin = linkedin;
-        if (github !== undefined) updates.github = github;
+        if (linkedin !== undefined) updates.linkedin = toWebUrl(linkedin, 'LinkedIn profile');
+        if (github !== undefined) updates.github = toWebUrl(github, 'GitHub profile');
 
         // Upload resume to Cloudinary (raw resource — preserves PDF)
         if (req.file) {
@@ -37,7 +54,7 @@ export const updateProfileExtras = async (req, res, next) => {
         const profile = await StudentProfile.findOneAndUpdate(
             { user: req.user._id },
             { $set: updates },
-            { new: true }
+            { new: true, runValidators: true }
         );
 
         res.json(profile);
@@ -62,6 +79,9 @@ export const addAcademicRecord = async (req, res, next) => {
         await updateProfileCurrentCgpa(req.user._id);
         res.status(201).json(record);
     } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).json({ error: 'You already added a record for this semester' });
+        }
         next(error);
     }
 };
@@ -70,8 +90,8 @@ export const updateAcademicRecord = async (req, res, next) => {
     try {
         const record = await AcademicRecord.findOneAndUpdate(
             { _id: req.params.id, student: req.user._id },
-            req.body,
-            { new: true }
+            { $set: req.body },
+            { new: true, runValidators: true }
         );
         if (!record) return res.status(404).json({ error: 'Record not found' });
         await updateProfileCurrentCgpa(req.user._id);
@@ -131,7 +151,10 @@ export const addAchievement = async (req, res, next) => {
 
 export const updateAchievement = async (req, res, next) => {
     try {
-        const updates = { ...req.body };
+        const updates = {};
+        for (const field of ['title', 'category', 'date', 'description']) {
+            if (req.body[field] !== undefined) updates[field] = req.body[field];
+        }
 
         if (req.file) {
             const isPdf = req.file.mimetype === 'application/pdf';
@@ -143,8 +166,8 @@ export const updateAchievement = async (req, res, next) => {
 
         const achievement = await Achievement.findOneAndUpdate(
             { _id: req.params.id, student: req.user._id },
-            updates,
-            { new: true }
+            { $set: updates },
+            { new: true, runValidators: true }
         );
         if (!achievement) return res.status(404).json({ error: 'Achievement not found' });
         res.json(achievement);

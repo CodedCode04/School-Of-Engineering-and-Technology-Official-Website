@@ -7,7 +7,7 @@ import {
     updateAnnouncement,
     deleteAnnouncement
 } from '../controllers/announcement.controller.js';
-import { authenticate, authorize, requireApproved } from '../middleware/auth.js';
+import { authenticate, authorize, optionalAuth, requireApproved } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -24,8 +24,8 @@ const uploadFields = upload.fields([
 ]);
 
 // ── Public routes ─────────────────────────────────────────────────────────────
-router.get('/', getAnnouncements);
-router.get('/:id', getAnnouncementById);
+router.get('/', optionalAuth, getAnnouncements);
+router.get('/:id', optionalAuth, getAnnouncementById);
 
 // ── Protected routes (Admin, HOD, TPO) ───────────────────────────────────────
 router.use(authenticate, requireApproved, authorize('admin', 'hod', 'tpo'));

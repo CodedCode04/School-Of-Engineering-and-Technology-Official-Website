@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import DashboardLayout from '../components/shared/DashboardLayout';
+import { safeHref } from '../utils/safeHref';
 import { getRoleNavItems } from '../utils/dashboardNav';
 
 export default function JobReferrals({ isEmbedded = false }) {
@@ -266,7 +267,7 @@ export default function JobReferrals({ isEmbedded = false }) {
                             </span>
 
                             <a
-                                href={job.link}
+                                href={safeHref(job.link)}
                                 target="_blank"
                                 rel="noreferrer"
                                 style={{

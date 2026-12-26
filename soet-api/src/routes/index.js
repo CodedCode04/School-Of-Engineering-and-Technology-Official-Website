@@ -1,27 +1,31 @@
 import express from 'express';
 
 // Controllers
-import { createEnquiry, getEnquiries } from '../controllers/enquiry.controller.js';
+import { createEnquiry, getEnquiries, updateEnquiryStatus } from '../controllers/enquiry.controller.js';
 import { login, googleLogin, registerGoogleUser, register, logout, me } from '../controllers/auth.controller.js';
 import { uploadSingle } from '../controllers/upload.controller.js';
 import { getProfile, submitProfile } from '../controllers/student.controller.js';
 import { getPendingStudents, getVerifiedStudents, verifyStudent, bulkVerifyStudents } from '../controllers/staff.controller.js';
 import { getUsers, updateUserStatus, updateHodVerificationScope, createTPO, deleteUser, updateChatBlock } from '../controllers/admin.controller.js';
 import { verifyIdCard } from '../controllers/verification.controller.js';
+import { subscribe } from '../controllers/newsletter.controller.js';
 import { getBranches, createBranch, updateBranch, deleteBranch } from '../controllers/branch.controller.js';
 
 // Middleware
 import { authenticate, authorize, requireApproved } from '../middleware/auth.js';
+import { loginLimiter } from '../middleware/rate-limit.js';
 import { validate } from '../middleware/validate.js';
 import { verifyTurnstile } from '../middleware/turnstile.js';
 import { uploadProfilePhoto } from '../middleware/upload.js';
 
 // Validators
 import {
+    createTpoSchema,
     enquirySchema,
     googleLoginSchema,
     googleRegistrationSchema,
     loginSchema,
+    newsletterSchema,
     registerSchema
 } from '../utils/validators.js';
 import multer from 'multer';
@@ -56,11 +60,11 @@ router.get('/verify/:code', verifyIdCard);
 
 // ── Public form submissions (Turnstile protected) ────────────────────────────
 router.post('/enquiries', verifyTurnstile, validate(enquirySchema), createEnquiry);
-router.post('/newsletter', verifyTurnstile, (req, res) => res.json({ success: true, message: 'Subscribed' }));
+router.post('/newsletter', verifyTurnstile, validate(newsletterSchema), subscribe);
 
 // ── Auth Routes ───────────────────────────────────────────────────────────────
 router.post('/auth/register', validate(registerSchema), register);
-router.post('/auth/login',    validate(loginSchema),    login);
+router.post('/auth/login',    loginLimiter, validate(loginSchema),    login);
 router.post('/auth/google',   validate(googleLoginSchema), googleLogin);
 router.post('/auth/google/register', validate(googleRegistrationSchema), registerGoogleUser);
 router.post('/auth/logout',   logout);
@@ -89,6 +93,7 @@ adminRouter.use(authenticate, authorize('admin'));
 
 adminRouter.post('/uploads', genericUpload.single('file'), uploadSingle);
 adminRouter.get('/enquiries', getEnquiries);
+adminRouter.put('/enquiries/:id/status', updateEnquiryStatus);
 
 // User management
 adminRouter.get('/users',                  getUsers);
@@ -96,7 +101,7 @@ adminRouter.put('/users/:id/status',       updateUserStatus);
 adminRouter.put('/users/:id/verification-scope', updateHodVerificationScope);
 adminRouter.put('/users/:id/chat-block',   updateChatBlock);
 adminRouter.delete('/users/:id',           deleteUser);
-adminRouter.post('/users/tpo',             createTPO);
+adminRouter.post('/users/tpo',             validate(createTpoSchema), createTPO);
 
 // Branch management
 adminRouter.post('/branches',      createBranch);

@@ -57,7 +57,7 @@ export default function AlumniDashboard() {
         return <AlumniProfileCompletion onComplete={() => window.location.reload()} />;
     }
 
-    if (user?.status === 'pending') {
+    if (user?.status !== 'approved') {
         return (
             <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--cream-50)', padding: '20px' }}>
                 <div style={{ background: '#ffffff', borderRadius: '6px', border: '1px solid var(--line)', padding: '40px', maxWidth: '500px', width: '100%', textAlign: 'center', boxShadow: '0 10px 25px rgba(0,0,0,0.05)' }}>

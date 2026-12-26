@@ -40,7 +40,9 @@ export default function StudentPortfolio() {
         e.preventDefault();
         setSubmitting(true);
         const formData = new FormData(e.target);
-        
+        const skills = formData.get('skills').split(',').map(skill => skill.trim()).filter(Boolean);
+        formData.set('skills', JSON.stringify(skills));
+
         try {
             await api.put('/student/portfolio/extras', formData, {
                 headers: { 'Content-Type': 'multipart/form-data' }
@@ -48,7 +50,7 @@ export default function StudentPortfolio() {
             toast.success('Profile extras updated successfully');
             fetchPortfolio();
         } catch (error) {
-            toast.error('Update failed');
+            toast.error(error.response?.data?.error || 'Update failed');
         } finally {
             setSubmitting(false);
         }
@@ -252,14 +254,7 @@ export default function StudentPortfolio() {
                                     defaultValue={(profile.skills || []).join(', ')}
                                     placeholder="e.g. React, Node.js, Python, Data Structures, Figma"
                                     style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--line-strong)', fontSize: '15px', boxSizing: 'border-box' }}
-                                    onChange={e => {
-                                        const el = e.target;
-                                        if (el.form.elements['skillsJson']) {
-                                            el.form.elements['skillsJson'].value = JSON.stringify(el.value.split(',').map(s => s.trim()).filter(Boolean));
-                                        }
-                                    }}
                                 />
-                                <input type="hidden" name="skills" id="skillsJson" defaultValue={JSON.stringify(profile.skills || [])} />
                             </div>
 
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>

@@ -30,6 +30,16 @@ export const isCardExpired = (validUntil, now = new Date()) => {
     return today > new Date(validUntil).toISOString().slice(0, 10);
 };
 
+// Returns an error message, or null when the date can go on a new card.
+export const validUntilError = (validUntil, now = new Date()) => {
+    if (!validUntil || Number.isNaN(new Date(validUntil).getTime())) {
+        return 'Enter a valid ID card expiry date';
+    }
+    return isCardExpired(validUntil, now)
+        ? 'The ID card "Valid Until" date has already passed. Enter the date your course ends, not your date of birth.'
+        : null;
+};
+
 /**
  * Build the public response for a scanned card. Anyone holding the card can
  * see this, so phone, email and father's name must stay out of it.

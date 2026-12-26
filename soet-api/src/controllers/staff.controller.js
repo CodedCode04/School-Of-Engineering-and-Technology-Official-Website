@@ -3,6 +3,7 @@ import User from '../models/User.js';
 import Notification from '../models/Notification.js';
 import { getIO } from '../socket.js';
 import { ensureVerificationCode } from '../utils/id-card-verification.js';
+import { createAuditLog } from '../utils/audit.js';
 import { canHodAccessBranch, isBranchScopedHod } from '../utils/studentVerificationScope.js';
 
 const sendNotification = async (userId, senderId, message) => {
@@ -22,6 +23,10 @@ const sendNotification = async (userId, senderId, message) => {
         console.error('Notification error:', err);
     }
 };
+
+// Never lifts a block that an admin has put on the account.
+const approveAccount = (userId) =>
+    User.updateOne({ _id: userId, status: { $ne: 'blocked' } }, { $set: { status: 'approved' } });
 
 export const getPendingStudents = async (req, res, next) => {
     try {
@@ -79,6 +84,12 @@ export const verifyStudent = async (req, res, next) => {
             return res.status(403).json({ error: 'You can only verify students from your branch' });
         }
 
+        const account = await User.findById(profile.user).select('status');
+        if (status === 'verified' && (!account || account.status === 'blocked')) {
+            return res.status(409).json({ error: 'This account is blocked. An admin has to unblock it first.' });
+        }
+
+        const previousStatus = profile.verificationStatus;
         profile.verificationStatus = status;
         if (status === 'rejected') {
             profile.rejectionReason = reason;
@@ -91,8 +102,9 @@ export const verifyStudent = async (req, res, next) => {
         await profile.save();
 
         if (status === 'verified') {
-            await User.findByIdAndUpdate(profile.user, { status: 'approved' });
+            await approveAccount(profile.user);
         }
+        await createAuditLog(req.user._id, 'UPDATE', 'StudentProfile', profile._id, { status: previousStatus }, { status, name: profile.name, enrollmentNo: profile.enrollmentNo, reason });
 
         // Notification Hook
         await sendNotification(profile.user, req.user._id, `Your profile verification has been ${status}.`);
@@ -111,13 +123,14 @@ export const bulkVerifyStudents = async (req, res, next) => {
             return res.status(400).json({ error: 'studentIds array is required' });
         }
 
-        const query = { _id: { $in: studentIds } };
+        const query = { _id: { $in: studentIds }, verificationStatus: 'pending' };
 
         if (isBranchScopedHod(req.user)) {
             query.branch = req.user.branch;
         }
 
-        const profiles = await StudentProfile.find(query);
+        const pending = await StudentProfile.find(query).populate('user', 'status');
+        const profiles = pending.filter(profile => profile.user && profile.user.status !== 'blocked');
 
         const updatePromises = profiles.map(async (profile) => {
             profile.verificationStatus = 'verified';
@@ -125,13 +138,14 @@ export const bulkVerifyStudents = async (req, res, next) => {
             profile.verifiedBy = req.user._id;
             profile.verifiedAt = new Date();
             await profile.save();
-            await User.findByIdAndUpdate(profile.user, { status: 'approved' });
-            await sendNotification(profile.user, req.user._id, `Your profile verification has been verified.`);
+            await approveAccount(profile.user);
+            await createAuditLog(req.user._id, 'UPDATE', 'StudentProfile', profile._id, { status: 'pending' }, { status: 'verified', name: profile.name, enrollmentNo: profile.enrollmentNo });
+            await sendNotification(profile.user._id, req.user._id, `Your profile verification has been verified.`);
         });
 
         await Promise.all(updatePromises);
 
-        res.json({ message: `${profiles.length} student profiles verified successfully` });
+        res.json({ message: `${profiles.length} student profiles verified successfully`, verified: profiles.length });
     } catch (error) {
         next(error);
     }

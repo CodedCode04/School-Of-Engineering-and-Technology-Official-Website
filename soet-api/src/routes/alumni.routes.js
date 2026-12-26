@@ -7,6 +7,7 @@ import {
 } from '../controllers/alumni.controller.js';
 import { authenticate, authorize, requireApproved, optionalAuth } from '../middleware/auth.js';
 import multer from 'multer';
+import { httpError } from '../utils/http-error.js';
 
 const router = express.Router();
 
@@ -15,7 +16,7 @@ const imageFileFilter = (req, file, cb) => {
     if (allowed.includes(file.mimetype)) {
         return cb(null, true);
     }
-    return cb(new Error('Only JPG, PNG, GIF, and WebP images are allowed'), false);
+    return cb(httpError(400, 'Only JPG, PNG, GIF, and WebP images are allowed'), false);
 };
 
 // Memory storage — photos uploaded directly to Supabase by the controller
@@ -26,15 +27,15 @@ const upload = multer({
 });
 
 // Profile
-router.get('/profile', authenticate, getProfile);
-router.post('/profile', authenticate, upload.single('photo'), submitProfile);
-router.put('/profile', authenticate, upload.single('photo'), submitProfile);
+router.get('/profile', authenticate, authorize('alumni'), getProfile);
+router.post('/profile', authenticate, authorize('alumni'), upload.single('photo'), submitProfile);
+router.put('/profile', authenticate, authorize('alumni'), upload.single('photo'), submitProfile);
 
 // Directory
-router.get('/directory', authenticate, getDirectory);
+router.get('/directory', authenticate, requireApproved, getDirectory);
 
 // Job Referrals
-router.get('/jobs', authenticate, getJobReferrals);
+router.get('/jobs', authenticate, requireApproved, getJobReferrals);
 router.post('/jobs', authenticate, authorize('alumni'), requireApproved, createJobReferral);
 
 // Mentorship
