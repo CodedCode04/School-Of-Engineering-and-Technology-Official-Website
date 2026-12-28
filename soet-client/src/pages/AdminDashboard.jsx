@@ -7,6 +7,11 @@ import { getRoleNavItems } from '../utils/dashboardNav';
 import StudentVerificationList from '../components/StudentVerificationList';
 import EnquiryInbox from '../components/EnquiryInbox';
 import SuccessStories from './SuccessStories';
+import Dialog from '../components/shared/Dialog';
+import { deleteUser } from '../services/admin.service';
+
+// Accounts the admin can delete from this page, with the label used in the dialog.
+const DELETABLE_ROLES = { student: 'student', alumni: 'alumni', teacher: 'teacher' };
 
 export default function AdminDashboard() {
     const { user, api } = useAuth();
@@ -19,6 +24,8 @@ export default function AdminDashboard() {
     const [usersList, setUsersList] = useState([]);
     const [searchQuery, setSearchQuery] = useState('');
     const [loadingUsers, setLoadingUsers] = useState(false);
+    const [userToDelete, setUserToDelete] = useState(null);
+    const [deleting, setDeleting] = useState(false);
 
     // Sync tab when search params change
     useEffect(() => {
@@ -51,6 +58,21 @@ export default function AdminDashboard() {
             fetchUsers(userRoleTab);
         } catch {
             toast.error('Status update failed');
+        }
+    };
+
+    const handleDeleteUser = async () => {
+        if (!userToDelete || deleting) return;
+        setDeleting(true);
+        try {
+            await deleteUser(api, userToDelete._id);
+            toast.success(`${userToDelete.name} has been deleted`);
+            setUserToDelete(null);
+            fetchUsers(userRoleTab);
+        } catch (error) {
+            toast.error(error.response?.data?.error || 'Failed to delete user');
+        } finally {
+            setDeleting(false);
         }
     };
 
@@ -490,6 +512,28 @@ export default function AdminDashboard() {
                                                                 <i className="fas fa-unlock" /> Unblock
                                                             </button>
                                                         )}
+                                                        {DELETABLE_ROLES[u.role] && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => setUserToDelete(u)}
+                                                                aria-label={`Delete ${u.name}`}
+                                                                style={{
+                                                                    padding: '6px 12px',
+                                                                    background: '#fff',
+                                                                    color: 'var(--danger-700)',
+                                                                    border: '1px solid var(--danger-700)',
+                                                                    borderRadius: '6px',
+                                                                    cursor: 'pointer',
+                                                                    fontSize: '13px',
+                                                                    fontWeight: 600,
+                                                                    display: 'inline-flex',
+                                                                    alignItems: 'center',
+                                                                    gap: '4px'
+                                                                }}
+                                                            >
+                                                                <i className="fas fa-trash" /> Delete
+                                                            </button>
+                                                        )}
                                                     </div>
                                                 </td>
                                             </tr>
@@ -535,6 +579,24 @@ export default function AdminDashboard() {
 
             {/* TAB 4: CONTACT FORM MESSAGES */}
             {activeTab === 'enquiries' && <EnquiryInbox />}
+
+            <Dialog
+                isOpen={Boolean(userToDelete)}
+                onClose={() => { if (!deleting) setUserToDelete(null); }}
+                title={`Delete this ${DELETABLE_ROLES[userToDelete?.role] || 'user'} account?`}
+                confirmText="Delete permanently"
+                onConfirm={handleDeleteUser}
+                isDestructive
+                loading={deleting}
+            >
+                <p style={{ margin: '0 0 12px 0' }}>
+                    <strong>{userToDelete?.name}</strong> ({userToDelete?.email})
+                </p>
+                <p style={{ margin: 0 }}>
+                    This removes the account and its profile records, and cannot be undone.
+                    To stop access but keep the records, use Block instead.
+                </p>
+            </Dialog>
         </DashboardLayout>
     );
 }
