@@ -11,6 +11,7 @@
     "seed:chat": "node scripts/seed-chat-rooms.js",
     "seed:test": "node scripts/seed-test-accounts.js",
     "provision:production-roles": "node scripts/provision-production-roles.js",
+    "move:private-files": "node scripts/move-private-files.js",
     "seed:students": "node scripts/seed-students.js"
   },
   "keywords": [],

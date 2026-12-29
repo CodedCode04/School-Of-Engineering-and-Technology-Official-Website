@@ -12,6 +12,7 @@
  *   // store url in DB, publicId for future deletion
  */
 import { v2 as cloudinary } from 'cloudinary';
+import { assertFileContent } from '../utils/file-type.js';
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -30,7 +31,8 @@ cloudinary.config({
  * @param {string} folder         – Cloudinary folder: 'profiles' | 'alumni' | 'achievements'
  * @returns {Promise<{ url: string, publicId: string }>}
  */
-export const uploadImage = (file, folder = 'general') => {
+export const uploadImage = async (file, folder = 'general') => {
+    assertFileContent(file);
     return new Promise((resolve, reject) => {
         const uploadStream = cloudinary.uploader.upload_stream(
             {
@@ -91,4 +93,14 @@ export const deleteCloudinaryFile = async (publicId, resourceType = 'image') => 
     } catch (error) {
         console.error(`Cloudinary cleanup failed for ${publicId}:`, error.message);
     }
+};
+
+/** Delete a file from Cloudinary by the URL stored in the database. */
+export const deleteCloudinaryUrl = async (url) => {
+    const match = /^https:\/\/res\.cloudinary\.com\/[^/]+\/(image|raw)\/upload\/(?:v\d+\/)?(soet\/.+)$/.exec(url || '');
+    if (!match) return;
+    const [, resourceType, path] = match;
+    // The ID of an image has no file extension; the ID of a raw file includes it.
+    const publicId = decodeURIComponent(resourceType === 'image' ? path.replace(/\.[^./]+$/, '') : path);
+    await deleteCloudinaryFile(publicId, resourceType);
 };

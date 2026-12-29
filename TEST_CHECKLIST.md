@@ -40,6 +40,7 @@
 ### Login
 - [ ] Correct credentials → correct dashboard redirect per role
 - [ ] Wrong password → error toast shown
+- [ ] Admin, HOD, faculty and TPO accounts log in only on the "Faculty, HOD or Admin" tab; students and alumni only on their own tab
 - [ ] Blocked user → "User is blocked" error
 - [ ] Pending user after login → `/awaiting-approval` page shown
 - [ ] JWT is stored in memory (not visible in Application → Storage tab)
@@ -52,10 +53,10 @@
 ## 3. 👤 STUDENT ROLE
 
 ### Profile Flow
-- [ ] After first login → redirected to `/student/profile-completion`
+- [ ] `/register/student` asks for the login and all profile details on one page
 - [ ] Form requires enrollment no, branch, year, semester
 - [ ] Photo upload (JPG/PNG, max 5MB) works; larger file blocked
-- [ ] After submission → redirected to `/student/verification-pending`
+- [ ] After submission → `/awaiting-approval`; one approval in Student checks opens the portal
 - [ ] After HOD/Admin approves → `/student-dashboard` accessible
 
 ### Dashboard
@@ -165,7 +166,7 @@
 ## 7. 🎓 ALUMNI ROLE
 
 ### Profile
-- [ ] After login → `/alumni/profile-completion` shown until profile submitted
+- [ ] `/register/alumni` asks for the login and all profile details on one page
 - [ ] Can update profile (company, role, location, LinkedIn, photo)
 - [ ] Photo preview shown after upload
 

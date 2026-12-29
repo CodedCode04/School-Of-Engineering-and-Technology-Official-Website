@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import Dialog from '../components/shared/Dialog';
+import { apiErrorMessage } from '../utils/apiError';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import { safeHref } from '../utils/safeHref';
 import { getRoleNavItems } from '../utils/dashboardNav';
@@ -16,6 +18,8 @@ export default function JobReferrals({ isEmbedded = false }) {
     });
     const [submitting, setSubmitting] = useState(false);
     const [loading, setLoading] = useState(true);
+    const [jobToDelete, setJobToDelete] = useState(null);
+    const [deleting, setDeleting] = useState(false);
 
     const navItems = getRoleNavItems(user?.role, 'job-referrals');
 
@@ -46,14 +50,41 @@ export default function JobReferrals({ isEmbedded = false }) {
             setFormData({ title: '', company: '', description: '', link: '', expiresAt: '', branch: '' });
             fetchJobs();
         } catch (error) {
-            toast.error(error.response?.data?.error || 'Failed to post job');
+            toast.error(apiErrorMessage(error, 'Failed to post job'));
         } finally {
             setSubmitting(false);
         }
     };
 
+    const handleDelete = async () => {
+        setDeleting(true);
+        try {
+            await api.delete(`/alumni/jobs/${jobToDelete._id}`);
+            toast.success('Job post deleted');
+            setJobToDelete(null);
+            fetchJobs();
+        } catch (error) {
+            toast.error(apiErrorMessage(error, 'Failed to delete the job post'));
+        } finally {
+            setDeleting(false);
+        }
+    };
+
+    const canDelete = (job) => user?.role === 'admin' || job.alumni?._id === user?._id;
+
     const content = (
         <div>
+            <Dialog
+                isOpen={Boolean(jobToDelete)}
+                onClose={() => { if (!deleting) setJobToDelete(null); }}
+                title="Delete this job post?"
+                confirmText="Delete"
+                onConfirm={handleDelete}
+                isDestructive
+                loading={deleting}
+            >
+                <p style={{ margin: 0 }}><strong>{jobToDelete?.title}</strong>, {jobToDelete?.company}</p>
+            </Dialog>
             {/* Header Action Bar */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
                 <div>
@@ -120,6 +151,7 @@ export default function JobReferrals({ isEmbedded = false }) {
                                     type="text"
                                     placeholder="e.g. Software Development Engineer - I"
                                     value={formData.title}
+                                    maxLength={150}
                                     onChange={e => setFormData({ ...formData, title: e.target.value })}
                                     style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line-strong)', borderRadius: '6px', fontSize: '14px', boxSizing: 'border-box' }}
                                 />
@@ -133,6 +165,7 @@ export default function JobReferrals({ isEmbedded = false }) {
                                     type="text"
                                     placeholder="e.g. Microsoft, Oracle, Razorpay"
                                     value={formData.company}
+                                    maxLength={150}
                                     onChange={e => setFormData({ ...formData, company: e.target.value })}
                                     style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line-strong)', borderRadius: '6px', fontSize: '14px', boxSizing: 'border-box' }}
                                 />
@@ -146,6 +179,7 @@ export default function JobReferrals({ isEmbedded = false }) {
                                     type="url"
                                     placeholder="https://..."
                                     value={formData.link}
+                                    maxLength={500}
                                     onChange={e => setFormData({ ...formData, link: e.target.value })}
                                     style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line-strong)', borderRadius: '6px', fontSize: '14px', boxSizing: 'border-box' }}
                                 />
@@ -186,6 +220,7 @@ export default function JobReferrals({ isEmbedded = false }) {
                                 rows={4}
                                 placeholder="Details about responsibilities, eligibility criteria, required skills..."
                                 value={formData.description}
+                                maxLength={5000}
                                 onChange={e => setFormData({ ...formData, description: e.target.value })}
                                 style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line-strong)', borderRadius: '6px', fontSize: '14px', boxSizing: 'border-box', resize: 'vertical' }}
                             />
@@ -266,6 +301,16 @@ export default function JobReferrals({ isEmbedded = false }) {
                                 Posted by: <strong style={{ color: 'var(--indigo-900)' }}>{job.alumni?.name || 'Portal Member'}</strong>
                             </span>
 
+                            {canDelete(job) && (
+                                <button
+                                    type="button"
+                                    onClick={() => setJobToDelete(job)}
+                                    aria-label={`Delete ${job.title}`}
+                                    style={{ marginLeft: 'auto', marginRight: '10px', padding: '8px 14px', background: '#fff', color: 'var(--danger-700)', border: '1px solid var(--danger-700)', borderRadius: '6px', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}
+                                >
+                                    Delete
+                                </button>
+                            )}
                             <a
                                 href={safeHref(job.link)}
                                 target="_blank"

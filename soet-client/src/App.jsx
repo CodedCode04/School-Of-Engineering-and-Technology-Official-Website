@@ -26,9 +26,9 @@ const Sitemap = lazy(() => import('./pages/Sitemap'));
 const VerifyIdCard = lazy(() => import('./pages/VerifyIdCard'));
 const Login = lazy(() => import('./pages/Login'));
 const Register = lazy(() => import('./pages/Register'));
+const ConfirmEmail = lazy(() => import('./pages/ConfirmEmail'));
 const AwaitingApproval = lazy(() => import('./pages/AwaitingApproval'));
 const ProfileCompletion = lazy(() => import('./pages/ProfileCompletion'));
-const VerificationPending = lazy(() => import('./pages/VerificationPending'));
 
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 const HodDashboard = lazy(() => import('./pages/HodDashboard'));
@@ -48,6 +48,7 @@ const MentorshipRequests = lazy(() => import('./pages/MentorshipRequests'));
 const SuccessStories = lazy(() => import('./pages/SuccessStories'));
 const ManageAnnouncements = lazy(() => import('./pages/ManageAnnouncements'));
 const ManageSyllabus = lazy(() => import('./pages/ManageSyllabus'));
+const AccountPassword = lazy(() => import('./pages/AccountPassword'));
 const AuditLog = lazy(() => import('./pages/AuditLog'));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
 const SendNotificationPage = lazy(() => import('./pages/SendNotificationPage'));
@@ -93,11 +94,12 @@ export default function App() {
           <Route path="/admin-login" element={<Navigate to="/login" replace />} />
           <Route path="/register" element={<Navigate to="/register/student" replace />} />
           <Route path="/register/:role" element={<Register />} />
+          <Route path="/confirm-email" element={<ConfirmEmail />} />
           <Route path="/awaiting-approval" element={<AwaitingApproval />} />
 
           {/* Student Profile Flow */}
           <Route path="/student/profile-completion" element={<ProtectedRoute allowedRoles={['student']}><ProfileCompletion /></ProtectedRoute>} />
-          <Route path="/student/verification-pending" element={<ProtectedRoute allowedRoles={['student']}><VerificationPending /></ProtectedRoute>} />
+          <Route path="/student/verification-pending" element={<Navigate to="/awaiting-approval" replace />} />
 
           {/* Protected Dashboard Routes */}
           <Route path="/admin-dashboard" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard /></ProtectedRoute>} />
@@ -113,6 +115,7 @@ export default function App() {
           <Route path="/manage-announcements" element={<ProtectedRoute allowedRoles={['admin', 'hod', 'tpo']}><ManageAnnouncements /></ProtectedRoute>} />
           <Route path="/manage-syllabus" element={<ProtectedRoute allowedRoles={['admin', 'hod']}><ManageSyllabus /></ProtectedRoute>} />
           <Route path="/audit-logs" element={<ProtectedRoute allowedRoles={['admin']}><AuditLog /></ProtectedRoute>} />
+          <Route path="/account/password" element={<ProtectedRoute allowedRoles={['admin', 'hod', 'teacher', 'student', 'tpo', 'alumni']}><AccountPassword /></ProtectedRoute>} />
           <Route path="/notifications" element={<ProtectedRoute allowedRoles={['admin', 'hod', 'teacher', 'student', 'tpo', 'alumni']}><NotificationsPage /></ProtectedRoute>} />
           <Route path="/notifications/send" element={<ProtectedRoute allowedRoles={['admin', 'hod', 'tpo']}><SendNotificationPage /></ProtectedRoute>} />
           <Route path="/chat" element={<ProtectedRoute allowedRoles={['admin', 'hod', 'teacher', 'student', 'tpo', 'alumni']}><ChatPage /></ProtectedRoute>} />

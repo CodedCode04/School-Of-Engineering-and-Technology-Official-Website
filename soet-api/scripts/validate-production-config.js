@@ -57,6 +57,10 @@ if (/your_|test|example|0000000000000000000000000000000/i.test(process.env.TURNS
     warnings.push('TURNSTILE_SECRET_KEY is missing or appears to be a test key.');
 }
 
+if (!process.env.RESEND_API_KEY?.trim() || !process.env.EMAIL_FROM?.trim()) {
+    warnings.push('RESEND_API_KEY or EMAIL_FROM is missing, so new accounts are not asked to confirm their email.');
+}
+
 if (warnings.length > 0) {
     warnings.forEach((warning) => console.warn(`WARNING: ${warning}`));
 }

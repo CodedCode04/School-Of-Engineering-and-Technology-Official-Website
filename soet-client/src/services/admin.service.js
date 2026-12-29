@@ -42,6 +42,22 @@ export const deleteUser = (api, id) =>
     api.delete(`/admin/users/${id}`);
 
 /**
+ * Give a user a temporary password. Resolves to { temporaryPassword }.
+ * @param {import('axios').AxiosInstance} api
+ * @param {string} id
+ */
+export const resetPassword = (api, id) =>
+    api.post(`/admin/users/${id}/reset-password`);
+
+/**
+ * Let someone in who cannot get the confirmation email.
+ * @param {import('axios').AxiosInstance} api
+ * @param {string} id
+ */
+export const waiveEmail = (api, id) =>
+    api.post(`/admin/users/${id}/waive-email`);
+
+/**
  * Create a TPO account.
  * @param {import('axios').AxiosInstance} api
  * @param {{ name: string, email: string, password: string }} data

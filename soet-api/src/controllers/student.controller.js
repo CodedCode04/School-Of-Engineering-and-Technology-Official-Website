@@ -1,11 +1,13 @@
 import StudentProfile from '../models/StudentProfile.js';
 import User from '../models/User.js';
 import Notification from '../models/Notification.js';
-import { getIO } from '../socket.js';
+import Branch from '../models/Branch.js';
+import { disconnectUser, getIO } from '../socket.js';
 import { uploadImage } from '../services/cloudinary.service.js';
+import { isEnrollmentNoFree } from '../utils/account-records.js';
 import { ensureVerificationCode, validUntilError } from '../utils/id-card-verification.js';
 
-const notifyVerificationReviewers = async (profile) => {
+export const notifyVerificationReviewers = async (profile) => {
     try {
         const reviewers = await User.find({
             $or: [
@@ -58,6 +60,15 @@ export const getProfile = async (req, res, next) => {
     }
 };
 
+// The account follows the submitted branch, and waits until staff checked the details.
+const awaitApproval = async (user, branch) => {
+    const wasApproved = user.status === 'approved';
+    user.branch = branch;
+    user.status = 'pending';
+    await user.save();
+    if (wasApproved) disconnectUser(user._id);
+};
+
 export const submitProfile = async (req, res, next) => {
     try {
         const existingProfile = await StudentProfile.findOne({ user: req.user._id });
@@ -79,6 +90,13 @@ export const submitProfile = async (req, res, next) => {
         const dateError = validUntilError(validUntil);
         if (dateError) {
             return res.status(400).json({ error: dateError });
+        }
+
+        if (!(await Branch.exists({ _id: branch }))) {
+            return res.status(400).json({ error: 'Select a valid branch or specialization' });
+        }
+        if (!(await isEnrollmentNoFree(enrollmentNo, req.user._id))) {
+            return res.status(409).json({ error: 'Another account already uses this enrolment number' });
         }
 
         // Upload photo to Cloudinary
@@ -105,6 +123,7 @@ export const submitProfile = async (req, res, next) => {
             existingProfile.rejectionReason = undefined;
             
             await existingProfile.save();
+            await awaitApproval(req.user, branch);
             await notifyVerificationReviewers(existingProfile);
             return res.json({ message: 'Profile resubmitted successfully', profile: existingProfile });
         }
@@ -127,6 +146,7 @@ export const submitProfile = async (req, res, next) => {
             verificationStatus: 'pending'
         });
 
+        await awaitApproval(req.user, branch);
         await notifyVerificationReviewers(newProfile);
         res.status(201).json({ message: 'Profile submitted successfully', profile: newProfile });
     } catch (error) {

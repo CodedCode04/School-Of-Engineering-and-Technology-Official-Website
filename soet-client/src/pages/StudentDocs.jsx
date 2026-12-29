@@ -20,7 +20,7 @@ export default function StudentDocs() {
                 if (!data || data.verificationStatus === 'not_submitted' || data.verificationStatus === 'rejected') {
                     navigate('/student/profile-completion');
                 } else if (data.verificationStatus === 'pending') {
-                    navigate('/student/verification-pending');
+                    navigate('/awaiting-approval');
                 } else {
                     setProfile(data);
                     setLoading(false);

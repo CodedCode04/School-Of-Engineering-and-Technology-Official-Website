@@ -47,6 +47,9 @@ test('a page is sent with its own title, canonical link and security headers', a
     assert.match(html, /<link rel="canonical" href="https:\/\/soet\.ac\.in\/admissions"/);
     assert.match(html, /property="og:url" content="https:\/\/soet\.ac\.in\/admissions"/);
     assert.equal(response.headers.get('X-Frame-Options'), 'SAMEORIGIN');
+    const policy = response.headers.get('Content-Security-Policy');
+    assert.match(policy, /script-src 'self' https:/);
+    assert.ok(read('../public/_headers').includes(policy), 'worker.js and _headers must send the same policy');
     assert.equal(response.headers.get('X-Robots-Tag'), null);
     assert.equal(response.headers.get('ETag'), null);
 });

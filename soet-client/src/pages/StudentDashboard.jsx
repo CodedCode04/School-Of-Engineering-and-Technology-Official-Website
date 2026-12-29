@@ -30,7 +30,7 @@ export default function StudentDashboard() {
                 if (!data || data.verificationStatus === 'not_submitted' || data.verificationStatus === 'rejected') {
                     navigate('/student/profile-completion');
                 } else if (data.verificationStatus === 'pending') {
-                    navigate('/student/verification-pending');
+                    navigate('/awaiting-approval');
                 } else {
                     setProfile(data);
                     setLoading(false);
@@ -64,7 +64,6 @@ export default function StudentDashboard() {
             <Facts
                 items={[
                     ['Enrolment number', profile?.enrollmentNo || 'Not set'],
-                    ['Roll number', profile?.rollNo || 'Not set'],
                     ['Batch', profile?.sessionBatch || 'Not set'],
                     ['Profile', 'Verified'],
                 ]}

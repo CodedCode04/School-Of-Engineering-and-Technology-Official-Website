@@ -416,16 +416,16 @@ export default function StudentVerificationList() {
                                         </td>
                                         <td style={{ padding: '14px 16px' }}>
                                             <div style={{ fontWeight: 600, color: 'var(--indigo-900)' }}>
-                                                {s.course || 'B.Tech'}
+                                                {s.course || 'Course not given'}
                                             </div>
                                             <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '1px' }}>
-                                                {s.branch?.name || s.department || 'Engineering'}
+                                                {s.branch?.name || s.department || 'Branch not given'}
                                             </div>
                                         </td>
                                         <td style={{ padding: '14px 16px', color: '#3F3B5C' }}>
-                                            <div>{s.sessionBatch || '2023-2027'}</div>
+                                            <div>{s.sessionBatch || 'Batch not given'}</div>
                                             <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-                                                Sem: {s.semester || 1}
+                                                Sem: {s.semester || 'not given'}
                                             </div>
                                         </td>
                                         <td style={{ padding: '14px 16px', textAlign: 'right' }}>

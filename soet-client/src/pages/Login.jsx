@@ -13,7 +13,8 @@ export default function Login() {
     const [showHelpBox, setShowHelpBox] = useState(false);
     const [activeLoginTab, setActiveLoginTab] = useState('student');
     
-    const { login, googleLogin } = useAuth();
+    const { login, googleLogin, resendConfirmation } = useAuth();
+    const [needsConfirmation, setNeedsConfirmation] = useState(false);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -31,7 +32,7 @@ export default function Login() {
         setErrorMessage('');
         setIsSubmitting(true);
         try {
-            const result = await googleLogin(credential);
+            const result = await googleLogin(credential, activeLoginTab);
             if (result.requiresRegistration) {
                 navigate(`/register/${activeLoginTab}`, {
                     state: { googleRegistration: { ...result.profile, registrationToken: result.registrationToken } }
@@ -40,6 +41,9 @@ export default function Login() {
             }
 
             toast.success('Logged in');
+            if (result.passwordRemoved) {
+                toast('Your email is now confirmed by Google, so the old password was switched off. You can set a new one with the key button in the portal.', { duration: 12000 });
+            }
             navigate(result.user.role === 'alumni' ? '/alumni' : '/student-dashboard');
         } catch (error) {
             const message = error.response?.data?.error || 'Google sign-in failed. Please try again.';
@@ -50,9 +54,24 @@ export default function Login() {
         }
     };
 
+    const handleResend = async () => {
+        setIsSubmitting(true);
+        try {
+            const { message } = await resendConfirmation(email.trim(), password);
+            setErrorMessage('');
+            setNeedsConfirmation(false);
+            toast.success(message);
+        } catch (error) {
+            setErrorMessage(error.response?.data?.error || 'The email could not be sent. Try again later.');
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setErrorMessage('');
+        setNeedsConfirmation(false);
         
         const cleanEmail = email.trim();
         if (!cleanEmail || !password) {
@@ -64,9 +83,14 @@ export default function Login() {
 
         setIsSubmitting(true);
         try {
-            const user = await login(cleanEmail, password);
+            const user = await login(cleanEmail, password, activeLoginTab);
             toast.success('Logged in');
-            
+
+            if (user.mustChangePassword) {
+                navigate('/account/password');
+                return;
+            }
+
             if (user.status !== 'approved' && user.role !== 'admin') {
                 if (user.role === 'student') {
                     navigate('/student-dashboard');
@@ -92,6 +116,7 @@ export default function Login() {
         } catch (error) {
             const failMsg = error.response?.data?.error || 'That email and password don’t match. Check both and try again.';
             setErrorMessage(failMsg);
+            setNeedsConfirmation(error.response?.data?.code === 'EMAIL_NOT_CONFIRMED');
             toast.error(failMsg);
         } finally {
             setIsSubmitting(false);
@@ -140,9 +165,15 @@ export default function Login() {
                         setErrorMessage('');
                     }}
                 >
-                    Faculty or HOD
+                    Faculty, HOD or Admin
                 </button>
             </div>
+
+            {needsConfirmation && (
+                <div style={{ marginBottom: '16px' }}>
+                    <Button variant="secondary" size="sm" onClick={handleResend} disabled={isSubmitting}>Send the link again</Button>
+                </div>
+            )}
 
             {showHelpBox && (
                 <div className="soet-auth-help-box" role="region" aria-label="Account Recovery Instructions">
@@ -158,7 +189,7 @@ export default function Login() {
                         </button>
                     </div>
                     <p style={{ margin: 0 }}>
-                        Passwords are reset by the school office. Ask your department, or email <a href="mailto:soetvikramujn@gmail.com">soetvikramujn@gmail.com</a> with your roll number or employee ID.
+                        Students and alumni can log in with Google using the same email, and then set a new password. Everyone else gets a temporary password from the school office: email <a href="mailto:soetvikramujn@gmail.com">soetvikramujn@gmail.com</a> with your enrolment number or employee ID.
                     </p>
                 </div>
             )}

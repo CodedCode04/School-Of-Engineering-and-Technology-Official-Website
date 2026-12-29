@@ -18,6 +18,9 @@ const AcademicRecordSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
+    // Set when staff compared the marks with the result sheet; editing clears it.
+    checkedAt: { type: Date },
+    checkedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
     backlogs: {
         type: Number,
         default: 0

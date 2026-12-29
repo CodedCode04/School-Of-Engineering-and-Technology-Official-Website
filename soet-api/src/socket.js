@@ -1,6 +1,6 @@
 import { Server } from 'socket.io';
 import { allowedOrigins } from './config/cors.js';
-import { verifyAccessToken } from './utils/access-token.js';
+import { resolveSession } from './utils/session.js';
 import { parseChatContent } from './utils/chat-content.js';
 import User from './models/User.js';
 
@@ -15,6 +15,7 @@ const getCookieValue = (cookieHeader, name) => {
 };
 
 // Accounts waiting for approval never join role, branch or chat rooms.
+export const APPROVED_ROOM = 'approved';
 const isApproved = (user) => user.role === 'admin' || user.status === 'approved';
 
 export const initSocket = (server) => {
@@ -38,8 +39,8 @@ export const initSocket = (server) => {
             return next(new Error('Authentication error'));
         }
         try {
-            const user = await User.findById(verifyAccessToken(token).id).select('name role status branch');
-            if (!user || user.status === 'blocked') {
+            const { user } = await resolveSession(token);
+            if (user.status === 'blocked' || user.mustChangePassword) {
                 return next(new Error('Authentication error'));
             }
             socket.user = {
@@ -62,6 +63,7 @@ export const initSocket = (server) => {
         socket.join(socket.user.id);
         
         if (socket.user.approved) {
+            socket.join(APPROVED_ROOM);
             socket.join(`role:${socket.user.role}`);
         }
 
@@ -103,7 +105,7 @@ export const initSocket = (server) => {
             const ack = typeof callback === 'function' ? callback : () => {};
             try {
                 const { roomId } = data || {};
-                const { text, attachment, error: contentError } = parseChatContent(data || {});
+                const { text, attachment, error: contentError } = parseChatContent(data || {}, socket.user.id);
 
                 if (!roomId || contentError) {
                     return ack({ ok: false, error: contentError || 'Room is required' });
@@ -123,7 +125,7 @@ export const initSocket = (server) => {
                     }
                 }
 
-                const { canAccessRoom } = await import('./controllers/chat.controller.js');
+                const { canAccessRoom, toChatMessage } = await import('./controllers/chat.controller.js');
                 const ChatRoom = (await import('./models/ChatRoom.js')).default;
                 const room = await ChatRoom.findById(roomId);
                 
@@ -140,7 +142,7 @@ export const initSocket = (server) => {
                     attachment
                 });
 
-                const populatedMessage = await message.populate('sender', 'name role');
+                const populatedMessage = await toChatMessage(await message.populate('sender', 'name role'));
                 io.to(roomId).emit('new_message', populatedMessage);
                 ack({ ok: true, message: populatedMessage });
             } catch (err) {

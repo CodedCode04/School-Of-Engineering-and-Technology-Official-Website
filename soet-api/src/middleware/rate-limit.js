@@ -1,13 +1,13 @@
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { verifyAccessToken } from '../utils/access-token.js';
+import { readToken } from '../utils/session.js';
 
 const WINDOW_MS = 15 * 60 * 1000;
 const isDevelopment = () => process.env.NODE_ENV === 'development';
 const isLocal = (req) => req.ip === '127.0.0.1' || req.ip === '::1';
 
 const signedInUserId = (req) => {
-    const header = req.headers.authorization;
-    const token = header?.startsWith('Bearer ') ? header.slice(7) : req.cookies?.accessToken;
+    const token = readToken(req);
     if (!token) return null;
     try {
         return verifyAccessToken(token).id;
@@ -43,10 +43,44 @@ export const postLimiter = createLimiter({
     message: { error: 'Too many submission attempts, please try again later.' }
 });
 
-/** Slows password guessing: 10 failed logins per account and address. */
-export const loginLimiter = createLimiter({
+const accountKey = (req) => String(req.body?.email).trim().toLowerCase();
+
+/**
+ * Slows password guessing. Only failed logins count:
+ * 10 for one account from one address, 50 for one account from anywhere, and
+ * 100 from one address over all accounts (a whole campus can share an address).
+ */
+export const loginLimiter = [
+    createLimiter({
+        limit: 100,
+        skipSuccessfulRequests: true,
+        keyGenerator: (req) => ipKeyGenerator(req.ip),
+        message: { error: 'Too many failed logins from this network. Try again in 15 minutes.' }
+    }),
+    createLimiter({
+        limit: 50,
+        skipSuccessfulRequests: true,
+        keyGenerator: accountKey,
+        message: { error: 'Too many failed logins for this account. Try again in 15 minutes.' }
+    }),
+    createLimiter({
+        limit: 10,
+        skipSuccessfulRequests: true,
+        keyGenerator: (req) => `${ipKeyGenerator(req.ip)}:${accountKey(req)}`,
+        message: { error: 'Too many failed logins for this account. Try again in 15 minutes.' }
+    })
+];
+
+/** Every registration can cost an email and an image upload. A campus can share an address. */
+export const registerLimiter = createLimiter({
+    limit: 40,
+    keyGenerator: (req) => ipKeyGenerator(req.ip),
+    message: { error: 'Too many registrations from this network. Try again in 15 minutes.' }
+});
+
+/** Wrong current passwords on the change-password form. */
+export const passwordLimiter = createLimiter({
     limit: 10,
     skipSuccessfulRequests: true,
-    keyGenerator: (req) => `${ipKeyGenerator(req.ip)}:${String(req.body?.email).toLowerCase()}`,
-    message: { error: 'Too many failed logins for this account. Try again in 15 minutes.' }
+    message: { error: 'Too many attempts. Try again in 15 minutes.' }
 });

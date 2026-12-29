@@ -10,7 +10,7 @@ import {
     deleteNotification
 } from '../controllers/notification.controller.js';
 import { validate } from '../middleware/validate.js';
-import { notificationSchema } from '../utils/validators.js';
+import { notificationEditSchema, notificationSchema } from '../utils/validators.js';
 
 const router = express.Router();
 
@@ -23,7 +23,7 @@ router.get('/', getNotifications);
 router.get('/sent', canSend, getSentNotifications);
 router.put('/read-all', markAllRead);
 router.put('/:id/read', markRead);
-router.put('/:id', canSend, editNotification);
+router.put('/:id', canSend, validate(notificationEditSchema), editNotification);
 router.delete('/:id', canSend, deleteNotification);
 
 export default router;

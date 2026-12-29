@@ -16,6 +16,13 @@ const parseExpiry = (value) => {
     return new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T23:59:59.999+05:30` : value);
 };
 
+/** Returns why this person may not change an announcement, or null. */
+const editError = (user, announcement) => {
+    if (user.role === 'tpo' && announcement.category !== 'Placement') return 'TPO can only manage Placement announcements';
+    if (user.role === 'hod' && !announcement.createdBy.equals(user._id)) return 'You can change only the announcements you created';
+    return null;
+};
+
 const summarize = ({ title, category, branch, status }) => ({ title, category, branch, status });
 
 const EDITABLE_FIELDS = ['title', 'category', 'branch', 'status', 'publishAt'];
@@ -164,9 +171,8 @@ export const updateAnnouncement = async (req, res, next) => {
         if (req.user.role === 'tpo' && req.body.category && req.body.category !== 'Placement') {
             return res.status(403).json({ error: 'TPO can only manage Placement announcements' });
         }
-        if (req.user.role === 'tpo' && announcement.category !== 'Placement') {
-            return res.status(403).json({ error: 'TPO cannot edit non-Placement announcements' });
-        }
+        const denied = editError(req.user, announcement);
+        if (denied) return res.status(403).json({ error: denied });
 
         const before = summarize(announcement);
 
@@ -240,9 +246,8 @@ export const deleteAnnouncement = async (req, res, next) => {
         const announcement = await Announcement.findById(req.params.id);
         if (!announcement) return res.status(404).json({ error: 'Announcement not found' });
 
-        if (req.user.role === 'tpo' && announcement.category !== 'Placement') {
-            return res.status(403).json({ error: 'TPO cannot delete non-Placement announcements' });
-        }
+        const denied = editError(req.user, announcement);
+        if (denied) return res.status(403).json({ error: denied });
 
         // Delete files from Supabase
         if (announcement.coverImageKey) await deleteFile(announcement.coverImageKey);

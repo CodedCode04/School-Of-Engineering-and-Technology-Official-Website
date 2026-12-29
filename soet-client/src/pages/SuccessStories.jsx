@@ -60,10 +60,10 @@ export default function SuccessStories({ standalone = false }) {
             {showForm && (
                 <form className="soet-story soet-story__form" onSubmit={handleSubmit}>
                     <Field id="story-title" label="Title" required>
-                        <Input id="story-title" required value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })} />
+                        <Input id="story-title" required maxLength={150} value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })} />
                     </Field>
                     <Field id="story-body" label="Your story" required>
-                        <Textarea id="story-body" required rows={8} value={formData.body} onChange={(e) => setFormData({ ...formData, body: e.target.value })} />
+                        <Textarea id="story-body" required maxLength={10000} rows={8} value={formData.body} onChange={(e) => setFormData({ ...formData, body: e.target.value })} />
                     </Field>
                     <p className="soet-story__meta">An administrator reads each story before it is published.</p>
                     <div className="soet-row">

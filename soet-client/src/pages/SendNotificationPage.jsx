@@ -12,7 +12,7 @@ export default function SendNotificationPage() {
     const [title, setTitle] = useState('');
     const [message, setMessage] = useState('');
     const [type, setType] = useState('official');
-    const [scope, setScope] = useState('all');
+    const [scope, setScope] = useState(user?.role === 'hod' ? 'branch' : 'all');
     const [targetRole, setTargetRole] = useState('student');
     const [branches, setBranches] = useState([]);
     const [selectedBranch, setSelectedBranch] = useState('');
@@ -216,9 +216,9 @@ export default function SendNotificationPage() {
                                         boxSizing: 'border-box'
                                     }}
                                 >
-                                    <option value="all">Everyone</option>
-                                    <option value="role">One role</option>
-                                    <option value="branch">One branch</option>
+                                    {user?.role !== 'hod' && <option value="all">Everyone</option>}
+                                    {user?.role !== 'hod' && <option value="role">One role</option>}
+                                    <option value="branch">{user?.role === 'hod' ? 'My branch' : 'One branch'}</option>
                                     <option value="user">One person</option>
                                 </select>
                             </div>
