@@ -14,15 +14,18 @@ export default function ProtectedRoute({ children, allowedRoles = [] }) {
         return <Navigate to="/login" state={{ from: location }} replace />;
     }
 
+    if (user.mustChangePassword && location.pathname !== '/account/password') {
+        return <Navigate to="/account/password" replace />;
+    }
+
     if (allowedRoles.length > 0 && !allowedRoles.includes(user.role)) {
         return <Navigate to="/unauthorized" replace />;
     }
 
-    if (user.status !== 'approved' && user.role !== 'admin') {
-        // Allow pending students to complete profile, view verification status, or reach student dashboard router
+    if (user.status !== 'approved' && user.role !== 'admin' && location.pathname !== '/account/password') {
+        // Allow pending students to correct their profile or reach the student dashboard, which sends them to the right page
         if (user.role === 'student' && (
             location.pathname === '/student/profile-completion' ||
-            location.pathname === '/student/verification-pending' ||
             location.pathname === '/student-dashboard'
         )) {
             return children;

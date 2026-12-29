@@ -696,7 +696,7 @@ export default function ChatLayout() {
 
                                                         {msg.attachment && (
                                                             <div style={{ marginTop: msg.text ? '10px' : '0' }}>
-                                                                {msg.attachment.match(/\.(jpeg|jpg|png|gif|webp)$/i) ? (
+                                                                {/\.(jpeg|jpg|png|gif|webp)(\?|$)/i.test(msg.attachment) ? (
                                                                     <a
                                                                         href={safeHref(msg.attachment)}
                                                                         target="_blank"

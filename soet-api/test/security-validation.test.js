@@ -11,6 +11,7 @@ import {
     signGoogleRegistrationToken,
     verifyGoogleRegistrationToken
 } from '../src/utils/google-registration.js';
+import { loginPortalError } from '../src/utils/login-portal.js';
 import { validate } from '../src/middleware/validate.js';
 import { authorize, requireApproved } from '../src/middleware/auth.js';
 
@@ -72,9 +73,15 @@ test('Google login validation requires a bounded ID token', () => {
     assert.equal(invalid.statusCode, 400);
 });
 
-test('Google student registration requires a signed registration token and a valid branch ID', () => {
+const studentDetails = {
+    role: 'student', name: 'Ram Sharma', branch: '507f1f77bcf86cd799439011', enrollmentNo: 'EN1',
+    fatherName: 'Shyam', course: 'B.Tech', department: 'CSE', sessionBatch: '2024-2028',
+    phone: '9893295134', validUntil: '2028-06-30', currentYear: '1', semester: '1'
+};
+
+test('Google registration requires a token and the full student details', () => {
     const valid = runSchema(googleRegistrationSchema, {
-        body: { registrationToken: 'signed-token', branch: '507f1f77bcf86cd799439011' },
+        body: { registrationToken: 'signed-token', ...studentDetails },
         query: {},
         params: {}
     });
@@ -87,6 +94,21 @@ test('Google student registration requires a signed registration token and a val
     });
     assert.equal(invalid.nextCalled, false);
     assert.equal(invalid.statusCode, 400);
+
+    const { fatherName, ...incomplete } = studentDetails;
+    const missing = runSchema(googleRegistrationSchema, { body: { registrationToken: 'signed-token', ...incomplete } });
+    assert.equal(missing.body.details[0].message, "Father's name is required");
+});
+
+test('each login tab accepts only its own roles', () => {
+    for (const role of ['admin', 'hod', 'teacher', 'tpo']) {
+        assert.equal(loginPortalError(role, 'staff'), null);
+        assert.match(loginPortalError(role, 'student'), /Faculty, HOD or Admin/);
+        assert.match(loginPortalError(role, 'alumni'), /Faculty, HOD or Admin/);
+    }
+    assert.equal(loginPortalError('student', 'student'), null);
+    assert.match(loginPortalError('student', 'staff'), /"Student"/);
+    assert.match(loginPortalError('alumni', 'student'), /"Alumni"/);
 });
 
 test('Google registration ticket is signed, short-lived, and bound to the registration purpose', () => {
@@ -118,7 +140,7 @@ test('registration validation rejects privileged roles and incomplete payloads',
     assert.equal(invalidRole.statusCode, 400);
 
     const incomplete = runSchema(registerSchema, {
-        body: {},
+        body: { role: 'teacher' },
         query: {},
         params: {}
     });

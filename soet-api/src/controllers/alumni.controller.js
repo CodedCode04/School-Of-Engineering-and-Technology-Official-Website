@@ -5,6 +5,8 @@ import SuccessStory from '../models/SuccessStory.js';
 import Notification from '../models/Notification.js';
 import { uploadImage } from '../services/cloudinary.service.js';
 import User from '../models/User.js';
+import Branch from '../models/Branch.js';
+import { createAuditLog } from '../utils/audit.js';
 import { escapeRegex } from '../utils/pagination.js';
 import { toWebUrl } from '../utils/safe-url.js';
 
@@ -24,6 +26,20 @@ export const submitProfile = async (req, res, next) => {
         const { enrollmentNo, branch, passingYear, company, role, location, email, phone } = req.body;
         const linkedin = toWebUrl(req.body.linkedin, 'LinkedIn profile');
 
+        const existingProfile = await AlumniProfile.findOne({ user: req.user._id });
+        const isApproved = req.user.status === 'approved';
+        // These are what the admin checked when approving the account.
+        if (isApproved && existingProfile && (
+            existingProfile.enrollmentNo !== enrollmentNo ||
+            existingProfile.passingYear !== passingYear ||
+            !existingProfile.branch.equals(branch)
+        )) {
+            return res.status(403).json({ error: 'Enrolment number, passing year and branch were checked by the school. Contact the office to change them.' });
+        }
+        if (!(await Branch.exists({ _id: branch }))) {
+            return res.status(400).json({ error: 'Select a valid branch' });
+        }
+
         // Upload photo to Cloudinary
         let photoUrl = '';
         if (req.file) {
@@ -31,7 +47,7 @@ export const submitProfile = async (req, res, next) => {
             photoUrl = url;
         }
 
-        const existingProfile = await AlumniProfile.findOne({ user: req.user._id });
+        if (!isApproved) await User.updateOne({ _id: req.user._id }, { $set: { branch } });
 
         if (existingProfile) {
             existingProfile.enrollmentNo = enrollmentNo;
@@ -72,7 +88,9 @@ export const getDirectory = async (req, res, next) => {
         if (company) query.company = { $regex: escapeRegex(company), $options: 'i' };
         if (location) query.location = { $regex: escapeRegex(location), $options: 'i' };
 
-        const alumni = await AlumniProfile.find(query).populate('user', 'name status').populate('branch');
+        const alumni = await AlumniProfile.find(query)
+            .select('-email -phone -enrollmentNo') // contact goes through mentorship requests
+            .populate('user', 'name status').populate('branch');
         const verifiedAlumni = alumni.filter(a => a.user && a.user.status === 'approved');
         res.json(verifiedAlumni);
     } catch (error) {
@@ -102,6 +120,20 @@ export const createJobReferral = async (req, res, next) => {
             title, company, description, link, branch, expiresAt
         });
         res.status(201).json({ message: 'Job referral created', referral });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// People remove their own posts; the admin can remove any.
+export const deleteJobReferral = async (req, res, next) => {
+    try {
+        const query = { _id: req.params.id };
+        if (req.user.role !== 'admin') query.alumni = req.user._id;
+        const referral = await JobReferral.findOneAndDelete(query);
+        if (!referral) return res.status(404).json({ error: 'Job post not found, or it is not yours' });
+        await createAuditLog(req.user._id, 'DELETE', 'JobReferral', referral._id, { title: referral.title, company: referral.company }, null);
+        res.json({ message: 'Job post deleted' });
     } catch (error) {
         next(error);
     }

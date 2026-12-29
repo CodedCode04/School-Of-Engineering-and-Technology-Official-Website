@@ -105,7 +105,10 @@ const studentProfileSchema = new mongoose.Schema({
   resumeFile: { type: String },
   linkedin: { type: String },
   github: { type: String },
-  currentCgpa: { type: Number, default: 0 }
+  currentCgpa: { type: Number, default: 0 },
+  // Students enter their CGPA and placement themselves. These say whether staff confirmed them.
+  cgpaChecked: { type: Boolean, default: false },
+  placementChecked: { type: Boolean, default: false }
 }, { timestamps: true });
 
 // Requested Indexes for TPO search & filter

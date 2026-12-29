@@ -3,7 +3,8 @@ import multer from 'multer';
 import { httpError } from '../utils/http-error.js';
 import { authenticate, requireApproved } from '../middleware/auth.js';
 import { getRooms, getMessages, sendMessage, deleteMessage } from '../controllers/chat.controller.js';
-import { uploadFile } from '../services/supabase.service.js';
+import { uploadPrivateFile } from '../services/private-files.js';
+import { chatFolder } from '../utils/chat-content.js';
 
 const router = express.Router();
 
@@ -38,19 +39,13 @@ router.get('/rooms/:roomId/messages', getMessages);
 router.post('/rooms/:roomId/messages', sendMessage);
 router.delete('/messages/:messageId', deleteMessage);
 
-// File attachment upload — uploads to Supabase, returns public URL
+// File attachment upload — kept in private storage
 router.post('/upload', upload.single('attachment'), async (req, res, next) => {
     try {
         if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
 
-        const { publicUrl, storageKey } = await uploadFile({
-            buffer: req.file.buffer,
-            mimetype: req.file.mimetype,
-            originalname: req.file.originalname,
-            folder: 'chat'
-        });
-
-        res.json({ url: publicUrl, key: storageKey });
+        // The sender passes this reference on with the message.
+        res.json({ url: await uploadPrivateFile(req.file, chatFolder(req.user._id)) });
     } catch (error) {
         next(error);
     }

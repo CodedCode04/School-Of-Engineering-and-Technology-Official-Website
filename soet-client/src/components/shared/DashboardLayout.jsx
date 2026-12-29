@@ -179,6 +179,9 @@ export default function DashboardLayout({
                             {roleName}
                         </span>
                     </div>
+                    <Link to="/account/password" className="soet-dash-logout-btn" title="Change password" aria-label="Change password">
+                        <i className="fas fa-key" aria-hidden="true"></i>
+                    </Link>
                     <button
                         type="button"
                         onClick={logout}

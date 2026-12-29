@@ -87,16 +87,28 @@ export const AuthProvider = ({ children }) => {
         loadUser();
     }, []);
 
-    const login = async (email, password) => {
-        const res = await apiInstance.post('/auth/login', { email, password });
+    // A session ends after an hour without contact. Renew it while the portal is open.
+    const isLoggedIn = Boolean(user);
+    useEffect(() => {
+        if (!isLoggedIn) return undefined;
+        const renew = () => apiInstance.get('/auth/me')
+            .then(res => setToken(res.data.token))
+            .catch(() => {}); // a 401 is handled by the interceptor
+        const timer = setInterval(renew, 20 * 60 * 1000);
+        return () => clearInterval(timer);
+    }, [isLoggedIn]);
+
+    // portal is the login tab in use; the server refuses accounts of another tab.
+    const login = async (email, password, portal) => {
+        const res = await apiInstance.post('/auth/login', { email, password, portal });
         // Token stored in memory only — NOT localStorage.
         setToken(res.data.token);
         setUser(res.data.user);
         return res.data.user;
     };
 
-    const googleLogin = async (credential) => {
-        const res = await apiInstance.post('/auth/google', { credential });
+    const googleLogin = async (credential, portal) => {
+        const res = await apiInstance.post('/auth/google', { credential, portal });
         if (res.data.user) {
             setToken(res.data.token);
             setUser(res.data.user);
@@ -107,8 +119,20 @@ export const AuthProvider = ({ children }) => {
         return res.data;
     };
 
-    const registerGoogleUser = async (registrationToken, role, branch) => {
-        const res = await apiInstance.post('/auth/google/register', { registrationToken, role, branch });
+    // Ends every other session, so the server answers with a new token.
+    const changePassword = async (values) => {
+        const res = await apiInstance.post('/auth/password', values);
+        setToken(res.data.token);
+        setUser(res.data.user);
+    };
+
+    const resendConfirmation = async (email, password) => {
+        const res = await apiInstance.post('/auth/resend-confirmation', { email, password });
+        return res.data;
+    };
+
+    const registerGoogleUser = async (userData) => {
+        const res = await apiInstance.post('/auth/google/register', userData);
         return res.data;
     };
 
@@ -129,7 +153,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ user, token, loading, login, googleLogin, registerGoogleUser, logout, register, api: apiInstance }}>
+        <AuthContext.Provider value={{ user, token, loading, login, googleLogin, registerGoogleUser, changePassword, resendConfirmation, logout, register, api: apiInstance }}>
             {children}
         </AuthContext.Provider>
     );

@@ -4,6 +4,21 @@ import StudentProfile from '../models/StudentProfile.js';
 import { getPagination } from '../utils/pagination.js';
 import { ensureChatRooms } from '../utils/ensureChatRooms.js';
 import { parseChatContent } from '../utils/chat-content.js';
+import { deleteStoredFile, toFileLink } from '../services/private-files.js';
+
+const CHAT_LINK_SECONDS = 12 * 60 * 60; // a chat can stay open all day
+
+/** The message as clients get it: a deleted one keeps its place but never its content. */
+export const toChatMessage = async (message) => {
+    const data = message.toObject();
+    if (data.deleted) {
+        delete data.text;
+        delete data.attachment;
+    } else if (data.attachment) {
+        data.attachment = await toFileLink(data.attachment, CHAT_LINK_SECONDS);
+    }
+    return data;
+};
 
 export const canAccessRoom = async (user, room) => {
     if (!user) return false;
@@ -107,15 +122,7 @@ export const getMessages = async (req, res, next) => {
             .limit(limit)
             .populate('sender', 'name role');
             
-        // A deleted message keeps its place in the thread but never its content.
-        res.json(messages.reverse().map((message) => {
-            const data = message.toObject();
-            if (data.deleted) {
-                delete data.text;
-                delete data.attachment;
-            }
-            return data;
-        }));
+        res.json(await Promise.all(messages.reverse().map(toChatMessage)));
     } catch (error) {
         next(error);
     }
@@ -124,7 +131,7 @@ export const getMessages = async (req, res, next) => {
 export const sendMessage = async (req, res, next) => {
     try {
         const { roomId } = req.params;
-        const { text, attachment, error: contentError } = parseChatContent(req.body);
+        const { text, attachment, error: contentError } = parseChatContent(req.body, req.user._id.toString());
 
         const room = await ChatRoom.findById(roomId);
         if (!room) return res.status(404).json({ error: 'Room not found' });
@@ -150,7 +157,7 @@ export const sendMessage = async (req, res, next) => {
             attachment
         });
 
-        const populated = await Message.findById(message._id).populate('sender', 'name role');
+        const populated = await toChatMessage(await Message.findById(message._id).populate('sender', 'name role'));
 
         try {
             const socketModule = await import('../socket.js');
@@ -179,8 +186,11 @@ export const deleteMessage = async (req, res, next) => {
             return res.status(403).json({ error: 'Not authorized' });
         }
         
+        const { attachment } = message;
         message.deleted = true;
+        message.attachment = undefined;
         await message.save();
+        await deleteStoredFile(attachment);
 
         try {
             const socketModule = await import('../socket.js');

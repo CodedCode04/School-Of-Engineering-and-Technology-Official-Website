@@ -41,7 +41,7 @@ export const NotificationProvider = ({ children }) => {
             });
 
             newSocket.on('update_notification', (updatedNotification) => {
-                setNotifications(prev => prev.map(n => n._id === updatedNotification._id ? updatedNotification : n));
+                setNotifications(prev => prev.map(n => n._id === updatedNotification._id ? { ...n, ...updatedNotification } : n));
             });
 
             newSocket.on('delete_notification', (deletedId) => {

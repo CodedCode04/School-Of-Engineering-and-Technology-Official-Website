@@ -4,7 +4,27 @@ import { PAGE_META, departmentMeta } from './constants/pageMeta.js';
 const CANONICAL_HOST = 'soet.ac.in';
 const PRODUCTION_WORKER_HOST = 'school-of-engineering-and-technology-official-website.soetvikramujn.workers.dev';
 
+/**
+ * What a page may load. Google is for sign-in, Turnstile for the contact form,
+ * and the API and file storage are https addresses set per deployment.
+ */
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' https://accounts.google.com https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://accounts.google.com",
+  "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com",
+  "img-src 'self' data: blob: https:",
+  "connect-src 'self' https: wss:",
+  "frame-src https://accounts.google.com https://challenges.cloudflare.com https://www.google.com https://maps.google.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  'upgrade-insecure-requests',
+].join('; ');
+
 const SECURITY_HEADERS = {
+  'Content-Security-Policy': CONTENT_SECURITY_POLICY,
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -18,13 +38,14 @@ const SAME_PAGE = { '/faculty': '/about', '/programs': '/academics', '/courses':
 // Routes in App.jsx that search engines have no reason to list. Adding a page
 // to App.jsx without adding it here or to pageMeta.js fails test/worker.test.mjs.
 const PORTAL_ROUTES = [
-  /^\/(login|admin-login|register|awaiting-approval|unauthorized)$/,
+  /^\/(login|admin-login|register|confirm-email|awaiting-approval|unauthorized)$/,
   /^\/register\/(student|teacher|hod|alumni)$/,
   /^\/verify\/[^/]+$/,
   /^\/(admin|hod|teacher|student|tpo|alumni)-dashboard$/,
   /^\/student\/(profile-completion|verification-pending|docs|portfolio)$/,
   /^\/alumni(\/(jobs|mentorship|stories|edit-profile|profile-completion))?$/,
   /^\/(manage-announcements|manage-syllabus|audit-logs|notifications|chat)$/,
+  /^\/account\/password$/,
   /^\/(notifications\/send|admin\/chat-moderation)$/,
   /^\/(alumni-directory|job-referrals|mentorship-requests)$/,
 ];

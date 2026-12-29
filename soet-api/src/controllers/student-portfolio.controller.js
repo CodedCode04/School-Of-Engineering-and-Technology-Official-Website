@@ -1,9 +1,19 @@
 import StudentProfile from '../models/StudentProfile.js';
 import AcademicRecord from '../models/AcademicRecord.js';
 import Achievement from '../models/Achievement.js';
-import { uploadImage, uploadRawFile } from '../services/cloudinary.service.js';
+import { deleteStoredFile, toFileLink, uploadPrivateFile } from '../services/private-files.js';
 import { httpError } from '../utils/http-error.js';
 import { toWebUrl } from '../utils/safe-url.js';
+
+/** Portfolio records with links that open the private files for a limited time. */
+export const withFileLinks = async ({ profile, academics, achievements }) => ({
+    profile: profile && { ...profile.toObject(), resumeFile: await toFileLink(profile.resumeFile) },
+    academics,
+    achievements: await Promise.all(achievements.map(async (achievement) => ({
+        ...achievement.toObject(),
+        certificateFile: await toFileLink(achievement.certificateFile)
+    })))
+});
 
 // Lists arrive as JSON text because the form is sent as multipart data.
 const parseList = (value, label) => {
@@ -26,7 +36,7 @@ export const getPortfolio = async (req, res, next) => {
         const academics = await AcademicRecord.find({ student: studentId }).sort({ semester: 1 });
         const achievements = await Achievement.find({ student: studentId }).sort({ date: -1 });
         
-        res.json({ profile, academics, achievements });
+        res.json(await withFileLinks({ profile, academics, achievements }));
     } catch (error) {
         next(error);
     }
@@ -41,15 +51,16 @@ export const updateProfileExtras = async (req, res, next) => {
         if (projects) updates.projects = parseList(projects, 'Projects')
             .map(project => ({ ...project, link: toWebUrl(project?.link, 'Project link') }));
         if (internships) updates.internships = parseList(internships, 'Internships');
-        if (placementStatus) updates.placementStatus = placementStatus;
+        const previous = await StudentProfile.findOne({ user: req.user._id }).select('placementStatus resumeFile');
+        if (!previous) return res.status(404).json({ error: 'Profile not found' });
+        if (placementStatus && placementStatus !== previous.placementStatus) {
+            updates.placementStatus = placementStatus;
+            updates.placementChecked = false;
+        }
         if (linkedin !== undefined) updates.linkedin = toWebUrl(linkedin, 'LinkedIn profile');
         if (github !== undefined) updates.github = toWebUrl(github, 'GitHub profile');
 
-        // Upload resume to Cloudinary (raw resource — preserves PDF)
-        if (req.file) {
-            const { url } = await uploadRawFile(req.file, 'resumes');
-            updates.resumeFile = url;
-        }
+        if (req.file) updates.resumeFile = await uploadPrivateFile(req.file, 'resumes');
 
         const profile = await StudentProfile.findOneAndUpdate(
             { user: req.user._id },
@@ -57,7 +68,10 @@ export const updateProfileExtras = async (req, res, next) => {
             { new: true, runValidators: true }
         );
 
-        res.json(profile);
+        if (req.file) await deleteStoredFile(previous.resumeFile);
+
+        const { profile: result } = await withFileLinks({ profile, achievements: [] });
+        res.json(result);
     } catch (error) {
         next(error);
     }
@@ -90,7 +104,7 @@ export const updateAcademicRecord = async (req, res, next) => {
     try {
         const record = await AcademicRecord.findOneAndUpdate(
             { _id: req.params.id, student: req.user._id },
-            { $set: req.body },
+            { $set: req.body, $unset: { checkedAt: 1, checkedBy: 1 } },
             { new: true, runValidators: true }
         );
         if (!record) return res.status(404).json({ error: 'Record not found' });
@@ -112,10 +126,11 @@ export const deleteAcademicRecord = async (req, res, next) => {
     }
 };
 
-const updateProfileCurrentCgpa = async (studentId) => {
+export const updateProfileCurrentCgpa = async (studentId) => {
     const records = await AcademicRecord.find({ student: studentId }).sort({ semester: -1 }).limit(1);
     const currentCgpa = records.length > 0 ? records[0].cgpa : 0;
-    await StudentProfile.findOneAndUpdate({ user: studentId }, { currentCgpa });
+    const cgpaChecked = Boolean(records[0]?.checkedAt);
+    await StudentProfile.findOneAndUpdate({ user: studentId }, { currentCgpa, cgpaChecked });
 };
 
 // ── Achievements ──────────────────────────────────────────────────────────────
@@ -124,15 +139,7 @@ export const addAchievement = async (req, res, next) => {
     try {
         const { title, category, date, description } = req.body;
 
-        // Upload certificate to Cloudinary if provided (auto detects image or PDF)
-        let certificateFile = null;
-        if (req.file) {
-            const isPdf = req.file.mimetype === 'application/pdf';
-            const result = isPdf
-                ? await uploadRawFile(req.file, 'certificates')
-                : await uploadImage(req.file, 'achievements');
-            certificateFile = result.url;
-        }
+        const certificateFile = req.file ? await uploadPrivateFile(req.file, 'certificates') : null;
 
         const achievement = new Achievement({
             student: req.user._id,
@@ -143,7 +150,7 @@ export const addAchievement = async (req, res, next) => {
             certificateFile
         });
         await achievement.save();
-        res.status(201).json(achievement);
+        res.status(201).json((await withFileLinks({ achievements: [achievement] })).achievements[0]);
     } catch (error) {
         next(error);
     }
@@ -156,13 +163,9 @@ export const updateAchievement = async (req, res, next) => {
             if (req.body[field] !== undefined) updates[field] = req.body[field];
         }
 
-        if (req.file) {
-            const isPdf = req.file.mimetype === 'application/pdf';
-            const result = isPdf
-                ? await uploadRawFile(req.file, 'certificates')
-                : await uploadImage(req.file, 'achievements');
-            updates.certificateFile = result.url;
-        }
+        const previous = await Achievement.findOne({ _id: req.params.id, student: req.user._id }).select('certificateFile');
+        if (!previous) return res.status(404).json({ error: 'Achievement not found' });
+        if (req.file) updates.certificateFile = await uploadPrivateFile(req.file, 'certificates');
 
         const achievement = await Achievement.findOneAndUpdate(
             { _id: req.params.id, student: req.user._id },
@@ -170,7 +173,8 @@ export const updateAchievement = async (req, res, next) => {
             { new: true, runValidators: true }
         );
         if (!achievement) return res.status(404).json({ error: 'Achievement not found' });
-        res.json(achievement);
+        if (req.file) await deleteStoredFile(previous.certificateFile);
+        res.json((await withFileLinks({ achievements: [achievement] })).achievements[0]);
     } catch (error) {
         next(error);
     }
@@ -180,6 +184,7 @@ export const deleteAchievement = async (req, res, next) => {
     try {
         const achievement = await Achievement.findOneAndDelete({ _id: req.params.id, student: req.user._id });
         if (!achievement) return res.status(404).json({ error: 'Achievement not found' });
+        await deleteStoredFile(achievement.certificateFile);
         res.json({ message: 'Achievement deleted' });
     } catch (error) {
         next(error);

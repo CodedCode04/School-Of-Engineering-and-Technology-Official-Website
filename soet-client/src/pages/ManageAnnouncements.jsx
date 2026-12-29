@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.snow.css';
+import ReactQuill from 'react-quill-new';
+import 'react-quill-new/dist/quill.snow.css';
 import { useAuth } from '../context/AuthContext';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import Card from '../components/shared/Card';
+import { toPlainHtml } from '../utils/quillHtml';
 import { fetchAllPages } from '../utils/fetchAllPages';
 import { getRoleNavItems, getRoleDashboardRoute } from '../utils/dashboardNav';
 
@@ -119,7 +120,7 @@ export default function ManageAnnouncements() {
 
         const data = new FormData();
         data.append('title', formData.title);
-        data.append('body', formData.body);
+        data.append('body', toPlainHtml(formData.body));
         data.append('category', formData.category);
         data.append('branch', formData.branch);
         data.append('isImportant', formData.isImportant);
@@ -149,6 +150,11 @@ export default function ManageAnnouncements() {
             toast.error(error.response?.data?.error || 'Failed to save announcement');
         }
     };
+
+    // An HOD changes only their own announcements; the server checks this too.
+    const canEdit = (item) => user?.role === 'admin' ||
+        (user?.role === 'hod' && item.createdBy?._id === user._id) ||
+        (user?.role === 'tpo' && item.category === 'Placement');
 
     const modules = {
         toolbar: [
@@ -455,7 +461,7 @@ export default function ManageAnnouncements() {
                                                 )}
                                             </td>
                                             <td style={{ padding: '12px 14px', textAlign: 'right' }}>
-                                                <div style={{ display: 'inline-flex', gap: '6px' }}>
+                                                {canEdit(item) && <div style={{ display: 'inline-flex', gap: '6px' }}>
                                                     <button
                                                         type="button"
                                                         onClick={() => handleEdit(item)}
@@ -488,7 +494,7 @@ export default function ManageAnnouncements() {
                                                     >
                                                         <i className="fas fa-trash-alt"></i>
                                                     </button>
-                                                </div>
+                                                </div>}
                                             </td>
                                         </tr>
                                     ))}

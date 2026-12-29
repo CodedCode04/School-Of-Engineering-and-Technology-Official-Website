@@ -1,7 +1,7 @@
 import StudentProfile from '../models/StudentProfile.js';
 import User from '../models/User.js';
 import Notification from '../models/Notification.js';
-import { getIO } from '../socket.js';
+import { disconnectUser, getIO } from '../socket.js';
 import { ensureVerificationCode } from '../utils/id-card-verification.js';
 import { createAuditLog } from '../utils/audit.js';
 import { canHodAccessBranch, isBranchScopedHod } from '../utils/studentVerificationScope.js';
@@ -30,7 +30,9 @@ const approveAccount = (userId) =>
 
 export const getPendingStudents = async (req, res, next) => {
     try {
-        const query = { verificationStatus: 'pending' };
+        // Registrations whose email is not confirmed yet may not be from the student at all.
+        const unconfirmed = await User.find({ role: 'student', emailVerified: false }).distinct('_id');
+        const query = { verificationStatus: 'pending', user: { $nin: unconfirmed } };
         
         // HOD sees only their own branch
         if (isBranchScopedHod(req.user)) {
@@ -84,7 +86,10 @@ export const verifyStudent = async (req, res, next) => {
             return res.status(403).json({ error: 'You can only verify students from your branch' });
         }
 
-        const account = await User.findById(profile.user).select('status');
+        const account = await User.findById(profile.user).select('status emailVerified');
+        if (status === 'verified' && account?.emailVerified === false) {
+            return res.status(409).json({ error: 'This student has not confirmed their email yet' });
+        }
         if (status === 'verified' && (!account || account.status === 'blocked')) {
             return res.status(409).json({ error: 'This account is blocked. An admin has to unblock it first.' });
         }
@@ -103,11 +108,15 @@ export const verifyStudent = async (req, res, next) => {
 
         if (status === 'verified') {
             await approveAccount(profile.user);
+        } else {
+            // A student who was approved before loses access until the details are right.
+            await User.updateOne({ _id: profile.user, status: 'approved' }, { $set: { status: 'pending' } });
         }
         await createAuditLog(req.user._id, 'UPDATE', 'StudentProfile', profile._id, { status: previousStatus }, { status, name: profile.name, enrollmentNo: profile.enrollmentNo, reason });
 
         // Notification Hook
         await sendNotification(profile.user, req.user._id, `Your profile verification has been ${status}.`);
+        if (status === 'rejected') disconnectUser(profile.user);
 
         res.json({ message: `Student profile ${status} successfully`, profile });
     } catch (error) {
@@ -129,8 +138,8 @@ export const bulkVerifyStudents = async (req, res, next) => {
             query.branch = req.user.branch;
         }
 
-        const pending = await StudentProfile.find(query).populate('user', 'status');
-        const profiles = pending.filter(profile => profile.user && profile.user.status !== 'blocked');
+        const pending = await StudentProfile.find(query).populate('user', 'status emailVerified');
+        const profiles = pending.filter(profile => profile.user && profile.user.status !== 'blocked' && profile.user.emailVerified !== false);
 
         const updatePromises = profiles.map(async (profile) => {
             profile.verificationStatus = 'verified';

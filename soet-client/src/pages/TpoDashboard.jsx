@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
-import * as XLSX from 'xlsx';
+import { exportCsv, exportXlsx } from '../utils/exportTable';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import { getRoleNavItems } from '../utils/dashboardNav';
 import { resolveAssetUrl } from '../utils/assetUrl';
@@ -13,6 +13,20 @@ const COLUMN_LABELS = {
     enrollmentNo: 'Enrolment no.', name: 'Name', branch: 'Branch', currentYear: 'Year', cgpa: 'CGPA',
     placementStatus: 'Placement', email: 'Email', phone: 'Phone', skills: 'Skills',
 };
+
+const NotChecked = () => (
+    <div style={{ fontSize: '12px', color: 'var(--warn-700)' }} title="Entered by the student">not checked</div>
+);
+
+const CheckButton = ({ confirmed, onClick }) => (
+    <button
+        type="button"
+        onClick={onClick}
+        style={{ padding: '3px 8px', fontSize: '12px', fontWeight: 600, borderRadius: '6px', cursor: 'pointer', border: '1px solid var(--line-strong)', background: confirmed ? 'var(--ok-100)' : '#fff', color: confirmed ? 'var(--ok-700)' : 'var(--indigo-800)' }}
+    >
+        {confirmed ? 'Checked ✓' : 'Mark as checked'}
+    </button>
+);
 
 export default function TpoDashboard() {
     const { api } = useAuth();
@@ -99,7 +113,7 @@ export default function TpoDashboard() {
     };
 
     const exportData = (type) => {
-        fetchAllPages(params => api.get('/tpo/students', { params: { ...filters, ...params } })).then(records => {
+        fetchAllPages(params => api.get('/tpo/students', { params: { ...filters, ...params } })).then(async records => {
             const data = records.map(s => ({
                 'Enrollment No': s.enrollmentNo,
                 'Name': s.name,
@@ -110,21 +124,27 @@ export default function TpoDashboard() {
                 'Semester': s.semester,
                 'Session': s.sessionBatch,
                 'CGPA': s.currentCgpa,
+                'CGPA checked': s.cgpaChecked ? 'Yes' : 'No',
                 'Placement Status': s.placementStatus,
+                'Placement checked': s.placementChecked ? 'Yes' : 'No',
                 'Skills': (s.skills || []).join(', ')
             }));
             
-            const ws = XLSX.utils.json_to_sheet(data);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Students");
-            
-            if (type === 'csv') {
-                XLSX.writeFile(wb, 'students_export.csv');
-            } else {
-                XLSX.writeFile(wb, 'students_export.xlsx');
-            }
+            if (type === 'csv') exportCsv(data, 'students_export');
+            else await exportXlsx(data, 'students_export');
             toast.success(`Exported ${data.length} records`);
         }).catch(() => toast.error('Export failed'));
+    };
+
+    // Students enter these themselves; staff confirm them against the official papers.
+    const confirmDetail = async (path, confirmed) => {
+        try {
+            await api.put(`/tpo/students/${selectedStudent}/${path}`, { confirmed });
+            await openStudentDetails(selectedStudent);
+            fetchStudents();
+        } catch (error) {
+            toast.error(error.response?.data?.error || 'Could not save');
+        }
     };
 
     const openStudentDetails = async (id) => {
@@ -459,6 +479,7 @@ export default function TpoDashboard() {
                                             <span style={{ fontWeight: 800, color: (s.currentCgpa || 0) >= 8 ? 'var(--ok-700)' : (s.currentCgpa || 0) >= 6.5 ? 'var(--indigo-900)' : 'var(--danger-700)' }}>
                                                 {s.currentCgpa ? s.currentCgpa.toFixed(2) : 'N/A'}
                                             </span>
+                                            {Boolean(s.currentCgpa) && !s.cgpaChecked && <NotChecked />}
                                         </td>
                                     )}
                                     {columns.placementStatus && (
@@ -476,6 +497,7 @@ export default function TpoDashboard() {
                                             >
                                                 {s.placementStatus || 'Unplaced'}
                                             </span>
+                                            {s.placementStatus === 'Placed' && !s.placementChecked && <NotChecked />}
                                         </td>
                                     )}
                                     {columns.email && <td style={{ padding: '14px 20px', color: 'var(--text-body)' }}>{s.email}</td>}
@@ -595,7 +617,7 @@ export default function TpoDashboard() {
                                     Student profile
                                 </h2>
                                 <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-                                    Verified training &amp; placement background check
+                                    Marks, placement and achievements are entered by the student
                                 </span>
                             </div>
                             <button
@@ -648,6 +670,10 @@ export default function TpoDashboard() {
                                         <p style={{ margin: '0 0 8px 0', fontSize: '14px', color: 'var(--text-muted)' }}>
                                             Email: {studentDetails.profile?.email} | Phone: {studentDetails.profile?.phone}
                                         </p>
+                                        <p style={{ margin: '0 0 8px 0', fontSize: '14px' }}>
+                                            Placement: <strong>{studentDetails.profile?.placementStatus || 'Unplaced'}</strong>{' '}
+                                            <CheckButton confirmed={Boolean(studentDetails.profile?.placementChecked)} onClick={() => confirmDetail('placement', !studentDetails.profile?.placementChecked)} />
+                                        </p>
                                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                                             {studentDetails.profile?.resumeFile && (
                                                 <a href={resolveAssetUrl(studentDetails.profile.resumeFile)} target="_blank" rel="noreferrer" style={{ background: 'var(--indigo-900)', color: '#fff', padding: '5px 12px', borderRadius: '6px', textDecoration: 'none', fontSize: '13px', fontWeight: 600 }}>
@@ -684,10 +710,13 @@ export default function TpoDashboard() {
                                                         <td style={{ padding: '6px 4px', color: a.backlogs > 0 ? 'var(--danger-700)' : 'var(--ok-700)' }}>
                                                             Backlogs: {a.backlogs}
                                                         </td>
+                                                        <td style={{ padding: '6px 4px', textAlign: 'right' }}>
+                                                            <CheckButton confirmed={Boolean(a.checkedAt)} onClick={() => confirmDetail(`academics/${a._id}`, !a.checkedAt)} />
+                                                        </td>
                                                     </tr>
                                                 ))}
                                                 {studentDetails.academics.length === 0 && (
-                                                    <tr><td colSpan="4" style={{ padding: '12px 0', color: 'var(--text-muted)' }}>No academic records on file.</td></tr>
+                                                    <tr><td colSpan="5" style={{ padding: '12px 0', color: 'var(--text-muted)' }}>No academic records on file.</td></tr>
                                                 )}
                                             </tbody>
                                         </table>
@@ -721,7 +750,7 @@ export default function TpoDashboard() {
                                 {/* Achievements */}
                                 <div style={{ background: '#ffffff', border: '1px solid var(--line)', borderRadius: '6px', padding: '16px' }}>
                                     <h4 style={{ margin: '0 0 12px 0', fontSize: '15px', fontWeight: 700, color: 'var(--indigo-900)', borderBottom: '1px solid var(--line)', paddingBottom: '8px' }}>
-                                        Verified achievements
+                                        Achievements (entered by the student)
                                     </h4>
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
                                         {studentDetails.achievements.map(ach => (
@@ -739,7 +768,7 @@ export default function TpoDashboard() {
                                             </div>
                                         ))}
                                         {studentDetails.achievements.length === 0 && (
-                                            <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0 }}>No verified achievements on file.</p>
+                                            <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0 }}>No achievements on file.</p>
                                         )}
                                     </div>
                                 </div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Routes, Route, useLocation, useNavigate, Link } from 'react-router-dom';
+import { Navigate, Routes, Route, useLocation, useNavigate, Link } from 'react-router-dom';
 import DashboardLayout from '../components/shared/DashboardLayout';
 import { getRoleNavItems } from '../utils/dashboardNav';
 
@@ -11,7 +11,7 @@ import MentorshipRequests from './MentorshipRequests';
 import SuccessStories from './SuccessStories';
 
 export default function AlumniDashboard() {
-    const { user, logout, api } = useAuth();
+    const { user, api } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
     const [profile, setProfile] = useState(null);
@@ -58,36 +58,7 @@ export default function AlumniDashboard() {
     }
 
     if (user?.status !== 'approved') {
-        return (
-            <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--cream-50)', padding: '20px' }}>
-                <div style={{ background: '#ffffff', borderRadius: '6px', border: '1px solid var(--line)', padding: '40px', maxWidth: '500px', width: '100%', textAlign: 'center', boxShadow: '0 10px 25px rgba(0,0,0,0.05)' }}>
-                    <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'var(--warn-100)', color: 'var(--warn-700)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', margin: '0 auto 16px auto' }}>
-                        <i className="fas fa-clock" />
-                    </div>
-                    <h2 style={{ color: 'var(--indigo-900)', margin: '0 0 10px 0', fontSize: '22px', fontWeight: 800 }}>
-                        Waiting for verification
-                    </h2>
-                    <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.5, margin: '0 0 24px 0' }}>
-                        Your alumni registration has been submitted and is awaiting administrator verification. You will receive access to the portal once approved.
-                    </p>
-                    <button
-                        onClick={logout}
-                        style={{
-                            padding: '10px 24px',
-                            background: 'var(--danger-700)',
-                            color: '#ffffff',
-                            border: 'none',
-                            borderRadius: '6px',
-                            fontWeight: 600,
-                            fontSize: '15px',
-                            cursor: 'pointer'
-                        }}
-                    >
-                        Logout
-                    </button>
-                </div>
-            </div>
-        );
+        return <Navigate to="/awaiting-approval" replace />;
     }
 
     return (

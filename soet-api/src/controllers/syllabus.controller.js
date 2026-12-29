@@ -2,6 +2,11 @@ import Syllabus from '../models/Syllabus.js';
 import { uploadFile, deleteFile } from '../services/supabase.service.js';
 import { createAuditLog } from '../utils/audit.js';
 
+// An HOD manages the syllabus of their own branch only.
+const canEditBranch = (user, branch) => user.role === 'admin' ||
+    (Boolean(user.branch) && user.branch.toString() === branch?.toString());
+const BRANCH_ERROR = { error: 'You can change the syllabus of your own branch only' };
+
 // GET: Students/Teachers (own branch), Admin/HOD (all or specific)
 export const getSyllabi = async (req, res, next) => {
     try {
@@ -41,6 +46,7 @@ export const createSyllabus = async (req, res, next) => {
         }
 
         const { branch, semester, subjectName, subjectCode, content } = req.body;
+        if (!canEditBranch(req.user, branch)) return res.status(403).json(BRANCH_ERROR);
 
         // Upload PDF to Supabase
         const { publicUrl, storageKey } = await uploadFile({
@@ -86,6 +92,9 @@ export const updateSyllabus = async (req, res, next) => {
 
         const syllabus = await Syllabus.findById(req.params.id);
         if (!syllabus) return res.status(404).json({ error: 'Syllabus not found' });
+        if (!canEditBranch(req.user, syllabus.branch) || !canEditBranch(req.user, req.body.branch)) {
+            return res.status(403).json(BRANCH_ERROR);
+        }
 
         const beforeSummary = {
             branch: syllabus.branch,
@@ -146,6 +155,7 @@ export const deleteSyllabus = async (req, res, next) => {
 
         const syllabus = await Syllabus.findById(req.params.id);
         if (!syllabus) return res.status(404).json({ error: 'Syllabus not found' });
+        if (!canEditBranch(req.user, syllabus.branch)) return res.status(403).json(BRANCH_ERROR);
 
         const beforeSummary = {
             branch: syllabus.branch,

@@ -9,6 +9,9 @@ import './shared.css';
  * - Helper text: 13px muted below control
  * - Error text: 13px maroon-700 below control (role="alert")
  */
+// A wrapper such as <div> around the control keeps its own id; two equal ids would break the label.
+const isControl = ({ type }) => typeof type !== 'string' || ['input', 'select', 'textarea'].includes(type);
+
 export default function Field({
     label,
     id,
@@ -32,7 +35,7 @@ export default function Field({
                 </label>
             )}
 
-            {React.isValidElement(children)
+            {React.isValidElement(children) && isControl(children)
                 ? React.cloneElement(children, {
                     id: id || children.props.id,
                     required: required || children.props.required,

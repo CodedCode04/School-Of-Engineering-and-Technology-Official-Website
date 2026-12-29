@@ -8,10 +8,30 @@ import StudentVerificationList from '../components/StudentVerificationList';
 import EnquiryInbox from '../components/EnquiryInbox';
 import SuccessStories from './SuccessStories';
 import Dialog from '../components/shared/Dialog';
-import { deleteUser } from '../services/admin.service';
+import { deleteUser, resetPassword, waiveEmail } from '../services/admin.service';
 
 // Accounts the admin can delete from this page, with the label used in the dialog.
 const DELETABLE_ROLES = { student: 'student', alumni: 'alumni', teacher: 'teacher' };
+
+/** What the admin needs to check who is asking for access. */
+function UserDetails({ user }) {
+    const d = { ...user, ...user.details };
+    const facts = [
+        ['Enrolment no.', d.enrollmentNo],
+        ['Passing year', d.passingYear],
+        ['Employee ID', d.employeeId],
+        ['Designation', d.designation],
+        ['Works at', [user.details?.role, d.company].filter(Boolean).join(', ')],
+        ['Phone', d.phone]
+    ].filter(([, value]) => value);
+    return (
+        <div style={{ fontSize: '13px', color: 'var(--text-body)', marginTop: '4px' }}>
+            {facts.length > 0
+                ? facts.map(([label, value]) => <div key={label}>{label}: <strong>{value}</strong></div>)
+                : 'No details sent'}
+        </div>
+    );
+}
 
 export default function AdminDashboard() {
     const { user, api } = useAuth();
@@ -26,6 +46,9 @@ export default function AdminDashboard() {
     const [loadingUsers, setLoadingUsers] = useState(false);
     const [userToDelete, setUserToDelete] = useState(null);
     const [deleting, setDeleting] = useState(false);
+    // The user whose password is being reset, then also their temporaryPassword.
+    const [passwordReset, setPasswordReset] = useState(null);
+    const [resetting, setResetting] = useState(false);
 
     // Sync tab when search params change
     useEffect(() => {
@@ -53,11 +76,11 @@ export default function AdminDashboard() {
 
     const handleStatusUpdate = async (id, status) => {
         try {
-            await api.put(`/admin/users/${id}/status`, { status });
-            toast.success(`User marked as ${status}`);
+            const res = await api.put(`/admin/users/${id}/status`, { status });
+            toast.success(`User marked as ${res.data.user.status}`);
             fetchUsers(userRoleTab);
-        } catch {
-            toast.error('Status update failed');
+        } catch (error) {
+            toast.error(error.response?.data?.error || 'Status update failed');
         }
     };
 
@@ -73,6 +96,28 @@ export default function AdminDashboard() {
             toast.error(error.response?.data?.error || 'Failed to delete user');
         } finally {
             setDeleting(false);
+        }
+    };
+
+    const handleWaiveEmail = async (person) => {
+        try {
+            await waiveEmail(api, person._id);
+            toast.success(`${person.name} no longer has to confirm the email`);
+            fetchUsers(userRoleTab);
+        } catch (error) {
+            toast.error(error.response?.data?.error || 'Could not save');
+        }
+    };
+
+    const handleResetPassword = async () => {
+        setResetting(true);
+        try {
+            const { data } = await resetPassword(api, passwordReset._id);
+            setPasswordReset(prev => ({ ...prev, temporaryPassword: data.temporaryPassword }));
+        } catch (error) {
+            toast.error(error.response?.data?.error || 'Failed to reset the password');
+        } finally {
+            setResetting(false);
         }
     };
 
@@ -383,9 +428,23 @@ export default function AdminDashboard() {
                                                 <td style={{ padding: '14px 20px' }}>
                                                     <div style={{ fontWeight: 700, color: 'var(--indigo-900)', fontSize: '15px' }}>{u.name}</div>
                                                     <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>ID: {u._id}</div>
+                                                    <UserDetails user={u} />
                                                 </td>
                                                 <td data-label="Email" style={{ padding: '14px 20px', color: 'var(--text-body)' }}>
                                                     {u.email}
+                                                    <div style={{ fontSize: '13px', color: u.emailVerified ? 'var(--ok-700)' : 'var(--warn-700)' }}>
+                                                        {u.emailVerified ? 'Email confirmed' : u.awaitingEmail ? 'Waiting for the person to confirm' : 'Email not confirmed'}
+                                                    </div>
+                                                    {u.awaitingEmail && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handleWaiveEmail(u)}
+                                                            title="Only if you know this person and they cannot get the email"
+                                                            style={{ marginTop: '4px', padding: '3px 8px', background: '#fff', border: '1px solid var(--line-strong)', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: 600 }}
+                                                        >
+                                                            Allow without email
+                                                        </button>
+                                                    )}
                                                 </td>
                                                 <td data-label="Department" style={{ padding: '14px 20px', color: 'var(--text-body)' }}>
                                                     <span style={{ background: 'var(--indigo-100)', color: 'var(--indigo-800)', padding: '3px 8px', borderRadius: '6px', fontSize: '13px', fontWeight: 600 }}>
@@ -433,7 +492,26 @@ export default function AdminDashboard() {
                                                                 {u.canVerifyAllBranches ? 'Restrict to assigned branch' : 'Allow all branches'}
                                                             </button>
                                                         )}
-                                                        {u.status !== 'approved' && (
+                                                        {/* Students are approved once, in Student checks, where their details are shown. */}
+                                                        {u.role === 'student' && u.status === 'pending' && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => handleTabChange('student-verification')}
+                                                                style={{
+                                                                    padding: '6px 12px',
+                                                                    background: 'var(--indigo-800)',
+                                                                    color: '#fff',
+                                                                    border: 'none',
+                                                                    borderRadius: '6px',
+                                                                    cursor: 'pointer',
+                                                                    fontSize: '13px',
+                                                                    fontWeight: 600
+                                                                }}
+                                                            >
+                                                                Check details
+                                                            </button>
+                                                        )}
+                                                        {u.status !== 'approved' && (u.role !== 'student' || u.status === 'rejected') && (
                                                             <button
                                                                 onClick={() => handleStatusUpdate(u._id, 'approved')}
                                                                 style={{
@@ -453,7 +531,7 @@ export default function AdminDashboard() {
                                                                 <i className="fas fa-check" /> Approve
                                                             </button>
                                                         )}
-                                                        {u.status !== 'rejected' && (
+                                                        {u.status !== 'rejected' && u.role !== 'student' && (
                                                             <button
                                                                 onClick={() => handleStatusUpdate(u._id, 'rejected')}
                                                                 style={{
@@ -512,6 +590,23 @@ export default function AdminDashboard() {
                                                                 <i className="fas fa-unlock" /> Unblock
                                                             </button>
                                                         )}
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setPasswordReset(u)}
+                                                            aria-label={`Reset password of ${u.name}`}
+                                                            style={{
+                                                                padding: '6px 12px',
+                                                                background: '#fff',
+                                                                color: 'var(--indigo-800)',
+                                                                border: '1px solid var(--indigo-800)',
+                                                                borderRadius: '6px',
+                                                                cursor: 'pointer',
+                                                                fontSize: '13px',
+                                                                fontWeight: 600
+                                                            }}
+                                                        >
+                                                            Reset password
+                                                        </button>
                                                         {DELETABLE_ROLES[u.role] && (
                                                             <button
                                                                 type="button"
@@ -596,6 +691,28 @@ export default function AdminDashboard() {
                     This removes the account and its profile records, and cannot be undone.
                     To stop access but keep the records, use Block instead.
                 </p>
+            </Dialog>
+
+            <Dialog
+                isOpen={Boolean(passwordReset)}
+                onClose={() => { if (!resetting) setPasswordReset(null); }}
+                title={passwordReset?.temporaryPassword ? 'Temporary password' : 'Reset this password?'}
+                cancelText={passwordReset?.temporaryPassword ? 'Done' : 'Cancel'}
+                confirmText="Reset password"
+                onConfirm={passwordReset?.temporaryPassword ? undefined : handleResetPassword}
+                loading={resetting}
+            >
+                <p style={{ margin: '0 0 12px 0' }}>
+                    <strong>{passwordReset?.name}</strong> ({passwordReset?.email})
+                </p>
+                {passwordReset?.temporaryPassword ? (
+                    <p style={{ margin: 0 }}>
+                        <code style={{ fontSize: '18px', userSelect: 'all' }}>{passwordReset.temporaryPassword}</code><br />
+                        It is shown only now. Give it to the person yourself; they choose a new one after logging in.
+                    </p>
+                ) : (
+                    <p style={{ margin: 0 }}>Make sure the request really comes from this person. Their old password stops working and they are logged out.</p>
+                )}
             </Dialog>
         </DashboardLayout>
     );

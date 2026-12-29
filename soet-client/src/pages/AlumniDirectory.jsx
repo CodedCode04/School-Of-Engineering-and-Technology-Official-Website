@@ -293,7 +293,7 @@ export default function AlumniDirectory({ isEmbedded = false }) {
                             <textarea
                                 required
                                 placeholder="Hi, I am currently studying in Semester 4 CSE at SoET. I would love some guidance on..."
-                                value={mentorshipMessage}
+                                value={mentorshipMessage} maxLength={2000}
                                 onChange={e => setMentorshipMessage(e.target.value)}
                                 style={{
                                     width: '100%',

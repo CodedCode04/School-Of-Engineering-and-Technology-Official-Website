@@ -190,9 +190,12 @@ Authorization: Bearer <jwt_token>
 | POST | `/auth/register` | Public | Register (student/hod/teacher/alumni) |
 | POST | `/auth/login` | Public | Login → returns JWT |
 | POST | `/auth/google` | Public | Verify Google ID token; sign in student or alumni, or issue registration ticket |
-| POST | `/auth/google/register` | Public | Create student or alumni account (pending approval) from a verified Google registration ticket, role and branch |
+| POST | `/auth/google/register` | Public | Create student or alumni account (pending approval) from a verified Google registration ticket and the full profile details |
 | GET | `/verify/:code` | Public | Check a student ID card from its QR code (no phone, email or father's name) |
-| POST | `/auth/logout` | Public | Clear session |
+| POST | `/auth/confirm-email` | Public | Confirm an email address with the emailed token |
+| POST | `/auth/resend-confirmation` | Email + password | Send the confirmation link again |
+| POST | `/auth/logout` | Public | End the session; its token stops working |
+| POST | `/auth/password` | 🔐 Any | Change password (confirm with the old password or Google) |
 | GET | `/auth/me` | 🔐 Any | Get own user object |
 
 ### Admin
@@ -201,6 +204,7 @@ Authorization: Bearer <jwt_token>
 | GET | `/admin/users` | 🔐 Admin | List all users (filter by role/status) |
 | PUT | `/admin/users/:id/status` | 🔐 Admin | Approve / reject / block user |
 | PUT | `/admin/users/:id/chat-block` | 🔐 Admin | Block/unblock user from chat |
+| POST | `/admin/users/:id/reset-password` | 🔐 Admin | Create a temporary password |
 | DELETE | `/admin/users/:id` | 🔐 Admin | Delete user |
 | POST | `/admin/users/tpo` | 🔐 Admin | Create a TPO account |
 | GET | `/admin/enquiries` | 🔐 Admin | View contact form submissions |
@@ -251,7 +255,9 @@ Authorization: Bearer <jwt_token>
 | Method | Path | Auth | Description |
 |--------|------|------|-------------|
 | GET | `/tpo/students` | 🔐 TPO, Admin, HOD | Paginated/filtered student list |
-| GET | `/tpo/students/:userId` | 🔐 TPO, Admin, HOD | Full student detail |
+| GET | `/tpo/students/:userId` | 🔐 TPO, Admin, HOD (own branch) | Full student detail |
+| PUT | `/tpo/students/:userId/placement` | 🔐 TPO, Admin, HOD (own branch) | Confirm the placement a student entered |
+| PUT | `/tpo/students/:userId/academics/:recordId` | 🔐 TPO, Admin, HOD (own branch) | Confirm a semester result |
 
 ### Alumni
 | Method | Path | Auth | Description |
@@ -260,7 +266,8 @@ Authorization: Bearer <jwt_token>
 | POST | `/alumni/profile` | 🔐 Alumni | Submit/update profile |
 | GET | `/alumni/directory` | 🔐 All | Alumni directory (approved only) |
 | GET | `/alumni/jobs` | 🔐 All | Job referrals |
-| POST | `/alumni/jobs` | 🔐 Alumni (approved) | Post job referral |
+| POST | `/alumni/jobs` | 🔐 Alumni (approved), TPO, Admin | Post job referral |
+| DELETE | `/alumni/jobs/:id` | 🔐 Author or Admin | Delete job referral |
 | GET | `/alumni/mentorship` | 🔐 Student, Alumni | Mentorship requests |
 | POST | `/alumni/mentorship` | 🔐 Student (approved) | Send mentorship request |
 | PUT | `/alumni/mentorship/:id` | 🔐 Alumni (approved) | Accept/decline request |
@@ -393,7 +400,7 @@ settings; never commit them. Do not run seed scripts against production.
 2. Build command: `npm run build`; output directory: `dist`.
 3. In **Settings → Variables and Secrets**, add these build variables for the
    Production environment:
-   - `VITE_API_BASE_URL=https://api.soet.ac.in` (use your Render API URL)
+   - `VITE_API_BASE_URL=https://api.soet.ac.in` (a custom domain on the Render service. On an `onrender.com` address Safari blocks the login cookie, so people are logged out on every refresh)
    - `VITE_GOOGLE_CLIENT_ID` set to the same Google OAuth Web client ID as the API.
 4. Add the deployed site origins (including any Pages preview domain you use)
    to the Google OAuth client's authorized JavaScript origins.

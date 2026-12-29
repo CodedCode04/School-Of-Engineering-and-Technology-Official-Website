@@ -11,7 +11,7 @@ export const signGoogleRegistrationToken = (profile, secret = process.env.JWT_SE
     emailVerified: true
 }, secret, {
     algorithm: 'HS256',
-    expiresIn: '10m',
+    expiresIn: '1h', // long enough to fill in the full registration form
     issuer,
     audience
 });

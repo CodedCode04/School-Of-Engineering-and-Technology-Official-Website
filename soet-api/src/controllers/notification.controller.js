@@ -1,14 +1,39 @@
 import Notification from '../models/Notification.js';
-import { getIO } from '../socket.js';
+import User from '../models/User.js';
+import { APPROVED_ROOM, getIO } from '../socket.js';
 import { getPagination } from '../utils/pagination.js';
+
+// Which notices a person may read. Until the account is approved, only personal ones.
+const recipientScopes = (user) => {
+    const scopes = [{ 'target.scope': 'user', 'target.user': user._id }];
+    if (user.role !== 'admin' && user.status !== 'approved') return scopes;
+    scopes.push({ 'target.scope': 'all' }, { 'target.scope': 'role', 'target.role': user.role });
+    if (user.branch) scopes.push({ 'target.scope': 'branch', 'target.branch': user.branch });
+    return scopes;
+};
+
+const ROOMS = {
+    all: () => APPROVED_ROOM,
+    role: (target) => `role:${target.role}`,
+    branch: (target) => `branch:${target.branch}`,
+    user: (target) => target.user.toString()
+};
+const emitTo = (target, event, data) => getIO().to(ROOMS[target.scope](target)).emit(event, data);
+
+/** An HOD writes to their own branch or to one person in it. */
+const hodMayTarget = async (hod, target) => {
+    if (!hod.branch) return false;
+    if (target.scope === 'branch') return target.branch === hod.branch.toString();
+    return target.scope === 'user' && Boolean(await User.exists({ _id: target.user, branch: hod.branch }));
+};
 
 export const createNotification = async (req, res, next) => {
     try {
         const { title, message, type, target, attachments } = req.body;
 
         // The route already limits this to approved admin, HOD and TPO accounts.
-        if (req.user.role === 'hod' && target.scope === 'branch' && target.branch !== req.user.branch?.toString()) {
-            return res.status(403).json({ error: 'HOD can only target their own branch' });
+        if (req.user.role === 'hod' && !(await hodMayTarget(req.user, target))) {
+            return res.status(403).json({ error: 'You can send notices only to your own branch or to people in it' });
         }
 
         const notification = await Notification.create({
@@ -21,19 +46,7 @@ export const createNotification = async (req, res, next) => {
             readBy: []
         });
 
-        const io = getIO();
-        const notificationData = await notification.populate('sender', 'name role');
-
-        // Emit to appropriate rooms
-        if (target.scope === 'all') {
-            io.emit('new_notification', notificationData);
-        } else if (target.scope === 'role') {
-            io.to(`role:${target.role}`).emit('new_notification', notificationData);
-        } else if (target.scope === 'branch') {
-            io.to(`branch:${target.branch}`).emit('new_notification', notificationData);
-        } else if (target.scope === 'user') {
-            io.to(target.user.toString()).emit('new_notification', notificationData);
-        }
+        emitTo(target, 'new_notification', await notification.populate('sender', 'name role'));
 
         res.status(201).json(notification);
     } catch (error) {
@@ -46,17 +59,7 @@ export const getNotifications = async (req, res, next) => {
         const { unread } = req.query;
         const { page, limit, skip } = getPagination(req.query, 20);
 
-        const query = {
-            $or: [
-                { 'target.scope': 'all' },
-                { 'target.scope': 'role', 'target.role': req.user.role },
-                { 'target.scope': 'user', 'target.user': req.user._id }
-            ]
-        };
-
-        if (req.user.branch) {
-            query.$or.push({ 'target.scope': 'branch', 'target.branch': req.user.branch });
-        }
+        const query = { $or: recipientScopes(req.user) };
 
         if (unread === 'true') {
             query.readBy = { $ne: req.user._id };
@@ -70,8 +73,13 @@ export const getNotifications = async (req, res, next) => {
 
         const total = await Notification.countDocuments(query);
 
+        const me = req.user._id;
         res.json({
-            notifications,
+            // Who else has read a notice is nobody's business.
+            notifications: notifications.map((item) => ({
+                ...item.toObject(),
+                readBy: item.readBy.some((id) => id.equals(me)) ? [me] : []
+            })),
             total,
             page: parseInt(page),
             pages: Math.ceil(total / limit)
@@ -83,19 +91,9 @@ export const getNotifications = async (req, res, next) => {
 
 export const markRead = async (req, res, next) => {
     try {
-        const recipientScopes = [
-            { 'target.scope': 'all' },
-            { 'target.scope': 'role', 'target.role': req.user.role },
-            { 'target.scope': 'user', 'target.user': req.user._id }
-        ];
-
-        if (req.user.branch) {
-            recipientScopes.push({ 'target.scope': 'branch', 'target.branch': req.user.branch });
-        }
-
         const notification = await Notification.findOne({
             _id: req.params.id,
-            $or: recipientScopes
+            $or: recipientScopes(req.user)
         });
         if (!notification) return res.status(404).json({ error: 'Notification not found' });
 
@@ -112,20 +110,8 @@ export const markRead = async (req, res, next) => {
 
 export const markAllRead = async (req, res, next) => {
     try {
-        const query = {
-            $or: [
-                { 'target.scope': 'all' },
-                { 'target.scope': 'role', 'target.role': req.user.role },
-                { 'target.scope': 'user', 'target.user': req.user._id }
-            ],
-            readBy: { $ne: req.user._id }
-        };
-
-        if (req.user.branch) {
-            query.$or.push({ 'target.scope': 'branch', 'target.branch': req.user.branch });
-        }
-
-        await Notification.updateMany(query, { $push: { readBy: req.user._id } });
+        const query = { $or: recipientScopes(req.user), readBy: { $ne: req.user._id } };
+        await Notification.updateMany(query, { $addToSet: { readBy: req.user._id } });
 
         res.json({ message: 'All marked as read' });
     } catch (error) {
@@ -158,16 +144,11 @@ export const editNotification = async (req, res, next) => {
         notification.message = message || notification.message;
         await notification.save();
 
-        const io = getIO();
-        const notificationData = await notification.populate('sender', 'name role');
-        
-        // Broadcast update
-        if (notification.target.scope === 'all') io.emit('update_notification', notificationData);
-        else if (notification.target.scope === 'role') io.to(`role:${notification.target.role}`).emit('update_notification', notificationData);
-        else if (notification.target.scope === 'branch') io.to(`branch:${notification.target.branch}`).emit('update_notification', notificationData);
-        else if (notification.target.scope === 'user') io.to(notification.target.user.toString()).emit('update_notification', notificationData);
+        await notification.populate('sender', 'name role');
+        const { readBy, ...update } = notification.toObject();
+        emitTo(notification.target, 'update_notification', update);
 
-        res.json(notification);
+        res.json(update);
     } catch (error) {
         next(error);
     }
@@ -184,13 +165,7 @@ export const deleteNotification = async (req, res, next) => {
 
         await notification.deleteOne();
 
-        const io = getIO();
-        
-        // Broadcast delete
-        if (notification.target.scope === 'all') io.emit('delete_notification', req.params.id);
-        else if (notification.target.scope === 'role') io.to(`role:${notification.target.role}`).emit('delete_notification', req.params.id);
-        else if (notification.target.scope === 'branch') io.to(`branch:${notification.target.branch}`).emit('delete_notification', req.params.id);
-        else if (notification.target.scope === 'user') io.to(notification.target.user.toString()).emit('delete_notification', req.params.id);
+        emitTo(notification.target, 'delete_notification', req.params.id);
 
         res.json({ message: 'Deleted successfully' });
     } catch (error) {

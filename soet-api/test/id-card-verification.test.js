@@ -76,9 +76,13 @@ test('new cards need a real expiry date that has not passed', () => {
 
 test('Google registration accepts only student and alumni roles', () => {
     const parse = role => googleRegistrationSchema.safeParse({
-        body: { registrationToken: 'token', branch: 'a'.repeat(24), role }
+        body: {
+            registrationToken: 'token', branch: 'a'.repeat(24), role, name: 'Ram Sharma', enrollmentNo: 'EN1',
+            fatherName: 'Shyam', course: 'B.Tech', department: 'CSE', sessionBatch: '2024-2028', phone: '9893295134',
+            validUntil: '2028-06-30', currentYear: '1', semester: '1', passingYear: '2020'
+        }
     });
-    assert.equal(parse(undefined).success, true);
+    assert.equal(parse('student').data.body.role, 'student');
     assert.equal(parse('alumni').data.body.role, 'alumni');
-    for (const role of ['admin', 'hod', 'teacher', 'tpo']) assert.equal(parse(role).success, false);
+    for (const role of [undefined, 'admin', 'hod', 'teacher', 'tpo']) assert.equal(parse(role).success, false);
 });

@@ -1,36 +1,103 @@
 import { z } from 'zod';
+import { PORTAL_NAMES } from './login-portal.js';
 
 export const loginSchema = z.object({
     body: z.object({
         email: z.string().email('Invalid email address'),
-        password: z.string().min(6, 'Password must be at least 6 characters')
+        password: z.string().min(6, 'Password must be at least 6 characters'),
+        portal: z.enum(PORTAL_NAMES).optional()
     })
 });
 
 export const googleLoginSchema = z.object({
     body: z.object({
-        credential: z.string().min(1).max(8192)
+        credential: z.string().min(1).max(8192),
+        portal: z.enum(PORTAL_NAMES).optional()
     })
 });
 
+const text = (label, max = 100) => z.string({ error: `${label} is required` }).trim()
+    .min(1, `${label} is required`).max(max, `${label} is too long`);
+const branchId = z.string({ error: 'Select a branch' }).regex(/^[a-f\d]{24}$/i, 'Select a valid branch');
+const personName = z.string({ error: 'Name is required' }).trim()
+    .min(2, 'Name must be at least 2 characters').max(100, 'Name is too long');
+
+// Students and alumni send their full details together with the registration.
+const studentDetails = {
+    role: z.literal('student'),
+    name: personName,
+    branch: branchId,
+    enrollmentNo: text('Enrollment number', 50),
+    fatherName: text("Father's name"),
+    course: text('Course'),
+    department: text('Department', 150),
+    sessionBatch: text('Session / batch', 30),
+    phone: text('Phone number', 20),
+    validUntil: text('Valid until date', 30),
+    currentYear: text('Current year', 20),
+    semester: text('Semester', 20)
+};
+const alumniDetails = {
+    role: z.literal('alumni'),
+    name: personName,
+    branch: branchId,
+    enrollmentNo: text('Enrollment number', 50),
+    passingYear: z.coerce.number({ error: 'Enter a valid passing year' }).int().min(1950, 'Enter a valid passing year').max(2100, 'Enter a valid passing year'),
+    phone: text('Phone number', 20),
+    company: z.string().trim().max(150).optional(),
+    jobTitle: z.string().trim().max(150).optional(),
+    location: z.string().trim().max(150).optional(),
+    linkedin: z.string().trim().max(300).optional()
+};
+// The admin uses these to check that the person really works here.
+const staffDetails = {
+    name: personName,
+    branch: branchId,
+    employeeId: text('Employee ID', 50),
+    designation: text('Designation'),
+    phone: text('Phone number', 20)
+};
+const newPassword = z.string({ error: 'Password is required' })
+    .min(8, 'Password must be at least 8 characters')
+    .refine((value) => Buffer.byteLength(value) <= 72, 'Password is too long');
+const credentials = {
+    email: z.string({ error: 'Email is required' }).email('Invalid email address'),
+    password: newPassword
+};
+const googleTicket = { registrationToken: z.string().min(1).max(4096) };
+
 export const googleRegistrationSchema = z.object({
-    body: z.object({
-        registrationToken: z.string().min(1).max(4096),
-        role: z.enum(['student', 'alumni']).optional(),
-        branch: z.string().regex(/^[a-f\d]{24}$/i, 'Select a valid branch')
-    })
+    body: z.discriminatedUnion('role', [
+        z.object({ ...studentDetails, ...googleTicket }),
+        z.object({ ...alumniDetails, ...googleTicket })
+    ])
 });
 
 export const registerSchema = z.object({
+    body: z.discriminatedUnion('role', [
+        z.object({ ...studentDetails, ...credentials }),
+        z.object({ ...alumniDetails, ...credentials }),
+        z.object({ role: z.enum(['teacher', 'hod']), ...staffDetails, ...credentials })
+    ])
+});
+
+export const changePasswordSchema = z.object({
     body: z.object({
-        name: z.string().min(2, 'Name must be at least 2 characters').max(100),
-        email: z.string().email('Invalid email address'),
-        password: z.string().min(6, 'Password must be at least 6 characters'),
-        role: z.enum(['hod', 'teacher', 'student', 'alumni'], {
-            errorMap: () => ({ message: 'Invalid role' })
-        }),
-        branch: z.string().optional()
+        currentPassword: z.string().max(200).optional(),
+        credential: z.string().max(8192).optional(),
+        newPassword
     })
+});
+
+const { role: _studentRole, ...studentProfile } = studentDetails;
+export const studentProfileSchema = z.object({
+    body: z.object({ ...studentProfile, email: credentials.email })
+});
+
+// Here `role` is the job title, as it is stored in the alumni profile.
+const { role: _alumniRole, name: _alumniName, jobTitle, ...alumniProfile } = alumniDetails;
+export const alumniProfileSchema = z.object({
+    body: z.object({ ...alumniProfile, role: jobTitle, email: credentials.email })
 });
 
 export const presignSchema = z.object({
@@ -123,4 +190,38 @@ export const notificationSchema = z.object({
             url: z.string().regex(/^https:\/\//i, 'Attachments must be https links')
         })).max(10).optional()
     })
+});
+
+export const notificationEditSchema = z.object({
+    body: z.object({
+        title: z.string().trim().min(1, 'Title is required').max(200).optional(),
+        message: z.string().trim().min(1, 'Message is required').max(5000).optional()
+    })
+});
+
+export const placementCheckSchema = z.object({
+    body: z.object({ confirmed: z.boolean() })
+});
+
+export const confirmEmailSchema = z.object({
+    body: z.object({ token: z.string().min(1).max(2048) })
+});
+
+export const jobReferralSchema = z.object({
+    body: z.object({
+        title: text('Job title', 150),
+        company: text('Company', 150),
+        description: text('Description', 5000),
+        link: text('Application link', 500),
+        branch: z.union([z.literal(''), branchId]).optional(),
+        expiresAt: z.coerce.date({ error: 'Enter a valid closing date' })
+    })
+});
+
+export const successStorySchema = z.object({
+    body: z.object({ title: text('Title', 150), body: text('Story', 10000) })
+});
+
+export const mentorshipSchema = z.object({
+    body: z.object({ alumniId: objectId, message: text('Message', 2000) })
 });

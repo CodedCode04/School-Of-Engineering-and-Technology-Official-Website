@@ -10,12 +10,13 @@
 import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
 import path from 'path';
+import { assertFileContent } from '../utils/file-type.js';
 import { httpError } from '../utils/http-error.js';
 
-const BUCKET = process.env.SUPABASE_BUCKET || 'soet-assets';
+export const BUCKET = process.env.SUPABASE_BUCKET || 'soet-assets';
 let supabaseClient;
 
-const getSupabaseClient = () => {
+export const getSupabaseClient = () => {
     if (supabaseClient) {
         return supabaseClient;
     }
@@ -57,7 +58,7 @@ const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20 MB
  * @param {string}  options.folder      – Bucket sub-folder: 'syllabus' | 'announcements' | 'alumni' | 'chat'
  * @returns {Promise<{ publicUrl: string, storageKey: string }>}
  */
-export const uploadFile = async ({ buffer, mimetype, originalname, folder = 'general' }) => {
+export const uploadFile = async ({ buffer, mimetype, originalname, folder = 'general', bucket = BUCKET }) => {
     if (!ALLOWED_MIME_TYPES.has(mimetype)) {
         throw httpError(400, `File type "${mimetype}" is not allowed`);
     }
@@ -65,13 +66,15 @@ export const uploadFile = async ({ buffer, mimetype, originalname, folder = 'gen
         throw httpError(413, 'File exceeds the 20 MB size limit');
     }
 
+    assertFileContent({ buffer, mimetype });
+
     const ext = path.extname(originalname).toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
     const year = new Date().getFullYear();
     const storageKey = `${folder}/${year}/${crypto.randomUUID()}.${ext}`;
 
     const supabase = getSupabaseClient();
     const { error } = await supabase.storage
-        .from(BUCKET)
+        .from(bucket)
         .upload(storageKey, buffer, {
             contentType: mimetype,
             upsert: false
@@ -81,7 +84,7 @@ export const uploadFile = async ({ buffer, mimetype, originalname, folder = 'gen
         throw new Error(`Supabase upload failed: ${error.message}`);
     }
 
-    const { data } = supabase.storage.from(BUCKET).getPublicUrl(storageKey);
+    const { data } = supabase.storage.from(bucket).getPublicUrl(storageKey);
     return { publicUrl: data.publicUrl, storageKey };
 };
 
@@ -91,10 +94,10 @@ export const uploadFile = async ({ buffer, mimetype, originalname, folder = 'gen
  *
  * @param {string} storageKey
  */
-export const deleteFile = async (storageKey) => {
+export const deleteFile = async (storageKey, bucket = BUCKET) => {
     if (!storageKey) return;
     const supabase = getSupabaseClient();
-    const { error } = await supabase.storage.from(BUCKET).remove([storageKey]);
+    const { error } = await supabase.storage.from(bucket).remove([storageKey]);
     if (error) {
         console.error(`Supabase cleanup failed for ${storageKey}:`, error.message);
     }

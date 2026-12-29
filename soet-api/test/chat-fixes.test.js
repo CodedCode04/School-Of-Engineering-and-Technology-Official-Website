@@ -27,10 +27,15 @@ test('auth me controller re-issues a signed JWT token alongside user', async () 
             email: 'student@soet.ac.in',
             role: 'student',
             name: 'Test Student'
-        }
+        },
+        session: { sid: 'session-1', start: Math.floor(Date.now() / 1000) }
     };
     let payload;
+    let cookie;
     const res = {
+        cookie(name, value) {
+            cookie = value;
+        },
         json(body) {
             payload = body;
         }
@@ -43,6 +48,8 @@ test('auth me controller re-issues a signed JWT token alongside user', async () 
     assert.equal(payload.user, req.user);
     assert.ok(payload.token);
     const decoded = jwt.verify(payload.token, process.env.JWT_SECRET);
+    assert.equal(decoded.sid, 'session-1');
+    assert.equal(cookie, payload.token);
     assert.equal(decoded.id, req.user._id);
     assert.equal(decoded.role, req.user.role);
 
