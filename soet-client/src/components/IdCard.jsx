@@ -299,7 +299,7 @@ export default function IdCard({ student = {} }) {
                   <div className="detail-row">
                     <div className="detail-label">Address</div>
                     <div className="detail-separator">:</div>
-                    <div className="detail-value">Samrat Vikramaditya University Campus, Dewas Road, Ujjain, Madhya Pradesh 456010</div>
+                    <div className="detail-value">School of Engineering and Technology (SoET), Samrat Vikramaditya University Campus, Dewas Road, Ujjain, Madhya Pradesh 456010</div>
                   </div>
                   <p className="card-back-note">
                     This card is the property of the college. If found, please return it to the address above.
